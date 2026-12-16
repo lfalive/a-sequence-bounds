@@ -2,7 +2,7 @@
 
 **已证明**　存在无限正整数集合，任何一项都不能写成若干个互不相同且更小的项之和，其倒数级数收敛到一个严格大于 **2.0661062616** 的实数。
 
-[Erdős 876](https://www.erdosproblems.com/876) 的倒数和问题询问上确界。研究台另定了严格超过 2.1 的目标。这里的构造尚未达到这一目标。[Weisstein 的 A-Sequence 条目](https://sanweb.lib.msu.edu/crcmath/math/math/a/a002.htm)和 [Finch 第 2.20 节](https://lib.ysu.am/disciplines_bk/8d6a1692e567ede24330d574ac30044b.pdf#page=180)记载了早期的 2.0649。这里提高了该参考数值，没有据此判断当前最佳纪录。
+[Erdős 876](https://www.erdosproblems.com/876) 的倒数和问题询问上确界。研究台另定的 2.1 目标仍未达到。Abbott 在 1987 年已使用同一起始集合和步长。杨仕椿 2009 年的[期刊摘要](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1)明确给出严格下界 2.065436491。本文的下界比该数值高 0.0006697706。两个下界的差不能代替两个构造实际倒数和的差。我们尚未取得该文全文，无法据此认定世界纪录或方法首创。详见[文献核查记录](literature.md)及[英文研究稿](../paper/note.pdf)。
 
 ## 明确构造
 

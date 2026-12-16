@@ -8,7 +8,9 @@ $$R > 2.0661062616.$$
 
 The witness has a finite part of 16,297 terms and an infinite geometric tail. The theorem proves existence, the subset-sum restriction, convergence and the strict numerical inequality together. It does not determine $R$ or reach the separate research desk target of $2.1$. Priority remains unverified.
 
-[中文构造与证明](docs/zh.md) · [Lean source](ReciprocalBest.lean) · [Independent integer check](scripts/verify.py)
+[English research note](paper/note.pdf) · [Literature check](docs/literature.md) · [中文构造与证明](docs/zh.md) · [Lean source](ReciprocalBest.lean) · [Independent integer check](scripts/verify.py)
+
+The numerical threshold exceeds the one stated in [Yang's 2009 abstract](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1) by 0.0006697706. The comparison concerns the published inequalities. We have not verified the exact sum of Yang’s example.
 
 ## Reproduce the proof
 
