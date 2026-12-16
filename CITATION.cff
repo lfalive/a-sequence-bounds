@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Private research draft. For internal citations, identify the manuscript and the exact proof commit."
+type: software
+title: "Lean proofs for reciprocal sums of A-sequences"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/a-sequence-bounds"
+keywords:
+  - "Lean 4"
+  - "A-sequences"
+  - "reciprocal sums"
+  - "additive number theory"
+preferred-citation:
+  type: unpublished
+  title: "An A-sequence with reciprocal sum exceeding 2.0661062616"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  notes: "Private manuscript, 17 December 2026. Includes a Lean 4 formalization."

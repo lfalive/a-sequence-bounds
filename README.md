@@ -28,10 +28,11 @@ Install Lean with [elan](https://github.com/leanprover/elan). Run from the repos
 ```sh
 lake exe cache get
 lake build
+lake env lean scripts/Check.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxHeartbeats=4000000 ReciprocalBest.lean
 ```
 
-The [toolchain](lean-toolchain) pins Lean 4.36.0. The [Lake manifest](lake-manifest.json) pins Mathlib and its dependencies. Each of the three `#print axioms` commands should report only `propext`, `Classical.choice` and `Quot.sound`. Lean checks the arithmetic certificates by kernel reduction and uses no output from the Python scripts.
+The [toolchain](lean-toolchain) pins Lean 4.36.0. The [Lake manifest](lake-manifest.json) pins Mathlib and its dependencies. The [external check](scripts/Check.lean) imports the built module and restates the infinite-sequence question with the exact threshold $1033/500$. Each of the three `#print axioms` commands should report only `propext`, `Classical.choice` and `Quot.sound`. Lean checks the arithmetic certificates by kernel reduction and uses no output from the Python scripts.
 
 | Proof step | Declarations in `ReciprocalBlocks` |
 | --- | --- |
@@ -64,4 +65,4 @@ Run `tectonic paper/note.tex` from the repository root. The source uses standard
 
 ## Provenance
 
-Maintained by lfalive. OpenAI Codex assisted with the construction, formalization, computation and writing. The repository is private. There has been no peer review or public release.
+Maintained by lfalive. OpenAI Codex assisted with the construction, formalization, computation and writing. The repository is private. There has been no peer review or public release. [Citation metadata](CITATION.cff) describes the manuscript as unpublished.
