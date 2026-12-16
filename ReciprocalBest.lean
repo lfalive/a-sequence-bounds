@@ -1,12 +1,30 @@
-import Mathlib
+module
+
+public import Mathlib
+
+/-!
+# An A-sequence with reciprocal sum exceeding 2.0661062616
+
+The question on page 755 of S. C. Yang (2009) asks for a reciprocal sum
+above 2.066. The small certificate in `yang_prefix` and the extension in
+`yang_question` suffice for that question. The longer construction gives
+`erdos_partial`, a lower bound for the supremum in Erdős problem 876.
+
+The two main combinatorial lemmas are `add_rows` and `lift_gaps`.
+All numerical certificates are checked by reduction in the kernel.
+-/
+
+@[expose] public section
 
 open Finset
 
 namespace ReciprocalBlocks
 
+/-- No element is a subset sum of strictly smaller elements. -/
 def Free (A : Finset ℕ) : Prop :=
   ∀ x ∈ A, ∀ T : Finset ℕ, T ⊆ A → (∀ y ∈ T, y < x) → ∑ y ∈ T, y ≠ x
 
+/-- Positive offset differences avoid all subset sums of the old set. -/
 def Gaps (A L : Finset ℕ) : Prop :=
   ∀ x ∈ L, ∀ y ∈ L, y < x → ∀ U : Finset ℕ, U ⊆ A → (∑ z ∈ U, z) + y ≠ x
 
@@ -16,6 +34,7 @@ def spanRows (D b m : ℕ) (L : Finset ℕ) : Finset ℕ :=
 def Dom (D b : ℕ) (L : Finset ℕ) : Prop :=
   (∀ z ∈ L, z < b ∧ b+z < D) ∧ 0 < b
 
+/-- Bound the residue sum when the sum of the row numbers is below `m`. -/
 def Budget (D m C : ℕ) (F : Finset ℕ) : Prop :=
   ∀ V : Finset ℕ, V ⊆ F → (∑ y ∈ V, y / D) < m → (∑ y ∈ V, y % D) ≤ C
 
@@ -578,6 +597,83 @@ let subsetSumFree (A : Set ℕ) : Prop :=
   ∃ s : ℝ, HasSum (fun a : A ↦ (1 : ℝ) / (a : ℕ)) s ∧ 2.0661062616 < s
 ) := constructive_lower
 
+/- The first 428 terms already answer Yang's question (2009, p. 755).
+   A separate certificate makes this implication independent of layer C. -/
+section Short
+set_option maxRecDepth 4096
+
+def eight := spanRows 52566 1081 8 offsets
+def shortPrefix := insert 474175 (first ∪ eight)
+
+lemma shortSub : shortPrefix ⊆ second := by
+  intro x hx
+  simp only [shortPrefix,second,mem_insert,mem_union] at hx ⊢
+  rcases hx with rfl|h|h
+  · exact Or.inr (row_mem.mpr ⟨8,by decide,0,
+      (offsets_iff 0).mpr (by decide),by decide⟩)
+  · exact Or.inl h
+  obtain ⟨i,hi,z,hz,rfl⟩ := (row_mem (D:=52566) (b:=1081) (m:=8) (L:=offsets)).mp h
+  exact Or.inr (row_mem.mpr ⟨i,by omega,z,hz,rfl⟩)
+
+lemma shortNew : 474175 ∉ first ∪ eight := by
+  intro h
+  rw [mem_union] at h
+  rcases h with h|h
+  · have t : 474175 ≤ ∑ x ∈ first, x :=
+      single_le_sum (f := fun t => t) (fun _ _ => Nat.zero_le _) h
+    rw [sum_first] at t
+    omega
+  obtain ⟨i,hi,z,hz,eq⟩ := (row_mem (D:=52566) (b:=1081) (m:=8) (L:=offsets)).mp h
+  have := bound_offsets z hz
+  omega
+
+lemma disjointEight : Disjoint first eight :=
+  sep (by rw [sum_first];decide : (∑ x ∈ first, x) < 52566+1081) 8 offsets
+
+lemma shortCard : shortPrefix.card = 428 := by
+  have cardRows {D b : ℕ} {L : Finset ℕ} (hd : Dom D b L) (m : ℕ) :
+      (spanRows D b m L).card = m*L.card := by
+    simpa using row_sum hd (fun _ => (1:ℕ)) m
+  have h : (∑ x ∈ base, x) < 24+1 := by rw [sumBase]; decide
+  rw [shortPrefix,card_insert_of_notMem shortNew,card_union_of_disjoint disjointEight,
+    first,layerA,eight,card_union_of_disjoint (sep h _ _),cardRows domA,cardRows domB,
+    count_offsets]
+  decide
+
+lemma shortCert : (∑ x ∈ shortPrefix, wt x) = 206600007068466 := by
+  have eightWt : (∑ x ∈ eight, wt x) = 233815529052 := by
+    unfold eight
+    rw [row_sum domB]
+    have inner (i : ℕ) : (∑ z ∈ offsets, wt (52566*(i+1)+(1081+z))) =
+        acc (fun j => wt (52566*(i+1)+(1081+24*j))) 46 := by
+      unfold offsets
+      rw [grid_sum init_bound]
+      simp only [one,sum_singleton,add_zero]
+      rw [acc_eq]
+    simp_rw [inner]
+    rw [acc_eq]
+    decide +kernel
+  rw [shortPrefix,sum_insert shortNew,sum_union disjointEight,certA,eightWt]
+  decide
+
+theorem yang_prefix : shortPrefix.card = 428 ∧ Free shortPrefix ∧
+    (2.066 : ℝ) < ∑ x ∈ shortPrefix, 1 / (x:ℝ) := by
+  refine ⟨shortCard,fun x hx T hT => freeB x (shortSub hx) T (hT.trans shortSub),?_⟩
+  have h : (206600007068466 : ℝ) = ∑ x ∈ shortPrefix, (wt x : ℝ) := by
+    exact_mod_cast shortCert.symm
+  have w := h.le.trans (sum_le_sum fun x _ => wt_bound x)
+  rw [← mul_sum] at w
+  unfold scale at w
+  push_cast at w
+  linarith only [w]
+
+theorem yang_question : Goal 2.066 :=
+  @extend shortPrefix yang_prefix.2.1 2.066 yang_prefix.2.2
+
+end Short
+
 end ReciprocalBlocks
 
 #print axioms ReciprocalBlocks.erdos_partial
+#print axioms ReciprocalBlocks.yang_prefix
+#print axioms ReciprocalBlocks.yang_question

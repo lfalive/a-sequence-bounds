@@ -1,45 +1,67 @@
-# Reciprocal sums of A-sequences
+# An A-sequence with reciprocal sum exceeding 2.0661062616
 
-**A Lean 4 proof of a lower bound for the reciprocal-sum question in [Erdős problem 876](https://www.erdosproblems.com/876).**
+**An affirmative answer to S. C. Yang's question on page 755 of [his 2009 paper](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1).** Private research draft by lfalive, 17 December 2026.
 
-An A-sequence is an increasing sequence of positive integers in which no term is a sum of distinct earlier terms. Let $R$ denote the supremum of the sums of their reciprocals. The theorem in this repository proves
+[Paper (PDF)](paper/note.pdf) · [LaTeX](paper/note.tex) · [中文证明](docs/zh.md) · [Lean 4 proof](ReciprocalBest.lean) · [Literature and priority](docs/literature.md)
 
-$$R > 2.0661062616.$$
+An A-sequence is a strictly increasing sequence of positive integers in which no term is a sum of distinct earlier terms. Yang asked whether its reciprocal sum can exceed **2.0660**. The answer is yes. We prove two results.
 
-The witness has a finite part of 16,297 terms and an infinite geometric tail. The theorem proves existence, the subset-sum restriction, convergence and the strict numerical inequality together. It does not determine $R$ or reach the separate research desk target of $2.1$. Priority remains unverified.
+| Witness | Formally verified guarantee | Main Lean declarations |
+| --- | --- | --- |
+| 428 terms, extendible to an infinite A-sequence | $s>2.0660$ | `yang_prefix`, `yang_question` |
+| 16,297 terms followed by an infinite geometric tail | $s>2.0661062616$ | `constructive_lower`, `erdos_partial` |
 
-[English research note](paper/note.pdf) · [Literature check](docs/literature.md) · [中文构造与证明](docs/zh.md) · [Lean source](ReciprocalBest.lean) · [Independent integer check](scripts/verify.py)
+This gives a lower bound for the supremum asked for in [Erdős problem 876](https://www.erdosproblems.com/876). The exact supremum, the separate gap-growth question, and the research desk target of 2.1 remain outside these results. Historical priority remains unverified.
 
-The numerical threshold exceeds the one stated in [Yang's 2009 abstract](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1) by 0.0006697706. The comparison concerns the published inequalities. We have not verified the exact sum of Yang’s example.
+## The 428-term example
 
-## Reproduce the proof
+Start with $1,2,4,8$ and $24i+1$ for $1\le i\le55$. Append
 
-Install Lean via [elan](https://github.com/leanprover/elan). Run these commands from the repository root.
+$$52566i+1081+24j,\qquad 1\le i\le8,\quad 0\le j\le45,$$
+
+then append $474175$. The reciprocal sum goes from $2.065997961760749\ldots$ to $2.066000070686778\ldots$ at this last term. Complete the sequence by adjoining $88157030\cdot2^j$ for $j\ge0$. Each new term is one more than the sum of all earlier terms. The first crossing concerns this particular ordering. We make no claim of minimal length.
+
+## Reproduce the proofs
+
+Install Lean with [elan](https://github.com/leanprover/elan). Run from the repository root.
 
 ```sh
 lake exe cache get
 lake build
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxHeartbeats=4000000 ReciprocalBest.lean
+```
+
+The [toolchain](lean-toolchain) pins Lean 4.36.0. The [Lake manifest](lake-manifest.json) pins Mathlib and its dependencies. Each of the three `#print axioms` commands should report only `propext`, `Classical.choice` and `Quot.sound`. Lean checks the arithmetic certificates by kernel reduction and uses no output from the Python scripts.
+
+| Proof step | Declarations in `ReciprocalBlocks` |
+| --- | --- |
+| Adjoining rows and propagating safe offsets | `add_rows`, `lift_gaps` |
+| Bounds for the first two families | `budgetA`, `budgetB`, `gapBudgetB`, `freeB` |
+| Certificate for the short answer | `shortSub`, `shortCard`, `shortCert`, `yang_prefix` |
+| Third family and stronger bound | `freeC`, `certA`, `certB`, `certC`, `real_bound` |
+| Infinite completion and convergence | `extend`, `yang_question`, `erdos_partial` |
+
+## Independent checks
+
+Use Python 3.10 or newer with assertions enabled. Both scripts use only the standard library.
+
+```sh
+python scripts/compare.py
 python scripts/verify.py
 ```
 
-Lean 4.36.0 and the exact Mathlib revision are fixed by the toolchain and Lake manifest. The Python program requires Python 3.10 or newer and the standard library. Leave assertions enabled. Lean does not call the Python program or trust its output.
+[compare.py](scripts/compare.py) reconstructs both examples in Yang's paper from their printed parameters. It checks admissibility by subset-sum enumeration and compares the finite reciprocal sums with exact rational arithmetic. The larger 196-term example in the concluding remark sums to $2.065445162567071\ldots$ in reciprocals.
 
-The final command in the Lean file prints the dependencies of `ReciprocalBlocks.erdos_partial`. The expected list is `[propext, Classical.choice, Quot.sound]`. The proof uses kernel reduction for its finite certificates.
-
-| What to inspect | Declarations in the Lean file |
-| --- | --- |
-| Adding blocks without introducing forbidden sums | `add_rows`, `lift_gaps` |
-| The explicit prefix and its admissibility | `first`, `second`, `third`, `freeC` |
-| Integer lower certificate | `certA`, `certB`, `certC`, `cert`, `real_bound` |
-| Infinite completion and final statement | `extend`, `constructive_lower`, `erdos_partial` |
-
-The Python cross-check directly enumerates reachable sums up to the largest of the first 473 terms, checks the 682 distinct positive offset differences used in the final block, and bounds the entire reciprocal sum by outward rounding. It gives
+[verify.py](scripts/verify.py) checks the first 473 terms, all 682 positive offset differences for the last family, the final residue bound and the integer certificate. Rounding down each finite reciprocal and the whole tail at scale $10^{32}$ encloses our longer example's sum in
 
 $$2.06610626730174687757275688206374 \le s < 2.06610626730174687757275688222672.$$
 
-This sharper numerical interval is a cross-check for this witness. The formal theorem claims the earlier strict lower bound.
+These extra digits are an independent calculation. The formal bound is the one in the title.
+
+## Rebuild the paper
+
+Run `tectonic paper/note.tex` from the repository root. The source uses standard LaTeX packages and a self-contained bibliography. The first run may download font and package files. No copy of Yang's paper is required.
 
 ## Provenance
 
-This is a private research draft maintained by lfalive. The construction, code and exposition were developed with OpenAI Codex. The machine-checked claim concerns the construction. It carries no claim of peer review, priority or an optimal constant. The reference point is the reciprocal-sum question, independent of the gap-growth question on the same problem page.
+Maintained by lfalive. OpenAI Codex assisted with the construction, formalization, computation and writing. The repository is private. There has been no peer review or public release.
