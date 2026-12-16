@@ -1,6 +1,6 @@
 # An A-sequence with reciprocal sum exceeding 2.0661062616
 
-**An affirmative answer to S. C. Yang's question on page 755 of [his 2009 paper](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1).** Private research draft by lfalive, 17 December 2026.
+**An affirmative answer to S. C. Yang's question on page 755 of [his 2009 paper](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1).** Preprint by lfalive, 17 December 2026.
 
 [Paper (PDF)](paper/note.pdf) · [LaTeX](paper/note.tex) · [中文证明](docs/zh.md) · [Lean 4 proof](ReciprocalBest.lean) · [Literature and priority](docs/literature.md)
 
@@ -65,4 +65,4 @@ Run `tectonic paper/note.tex` from the repository root. The source uses standard
 
 ## Provenance
 
-Maintained by lfalive. OpenAI Codex assisted with the construction, formalization, computation and writing. The repository is private. There has been no peer review or public release. [Citation metadata](CITATION.cff) describes the manuscript as unpublished.
+Maintained by lfalive. OpenAI Codex assisted with the construction, formalization, computation and writing. This preprint has not been peer reviewed. See [citation metadata](CITATION.cff) for the manuscript details.

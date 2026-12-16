@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Private research draft. For internal citations, identify the manuscript and the exact proof commit."
+message: "Please cite the preprint below and identify the exact proof commit when reproducing the results."
 type: software
 title: "Lean proofs for reciprocal sums of A-sequences"
 authors:
@@ -16,4 +16,5 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  notes: "Private manuscript, 17 December 2026. Includes a Lean 4 formalization."
+  url: "https://github.com/lfalive/a-sequence-bounds/blob/main/paper/note.pdf"
+  notes: "Preprint, 17 December 2026. Includes a Lean 4 formalization."
