@@ -2,7 +2,7 @@
 
 lfalive · 2026 年 12 月 17 日 · 未经同行评议的研究预印本
 
-[英文论文](../paper/thin-primes/thin-primes.pdf) · [LaTeX](../paper/thin-primes/thin-primes.tex) · [形式化证明](../ThinPrimes.lean) · [核验范围](../paper/thin-primes/README.md)
+[英文论文](paper.pdf) · [LaTeX](paper.tex) · [形式化证明](lean/ThinPrimes.lean) · [核验范围](README.md)
 
 ## 哪些条件可以同时满足
 

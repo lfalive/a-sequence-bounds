@@ -12,9 +12,9 @@ S. C. Yang, [Note on the Reciprocal Sum of a Sum-Free Sequence](http://jmre.ijou
 
 ## What was computed
 
-Both constructions begin with 1, 2, 4, 8 and the 55 terms $24i+1$ for $1\le i\le55$. Yang then uses $38257+24j$ for $1\le j\le46$ and $75504+24k$ for $1\le k\le45$. The concluding remark appends $5304261+24r$ for $1\le r\le46$. Our construction diverges at term 60. It uses nine rows of 46 terms, then 43 rows of 368 terms, with the offsets and residue bounds in [the note](../paper/note.pdf).
+Both constructions begin with 1, 2, 4, 8 and the 55 terms $24i+1$ for $1\le i\le55$. Yang then uses $38257+24j$ for $1\le j\le46$ and $75504+24k$ for $1\le k\le45$. The concluding remark appends $5304261+24r$ for $1\le r\le46$. Our construction diverges at term 60. It uses nine rows of 46 terms, then 43 rows of 368 terms, with the offsets and residue bounds in [the note](../paper.pdf).
 
-[compare.py](../scripts/compare.py) verifies admissibility of both printed prefixes by subset-sum enumeration and evaluates the following intervals. Each displayed value is rounded down with error less than $10^{-18}$.
+[compare.py](compare.py) verifies admissibility of both printed prefixes by subset-sum enumeration and evaluates the following intervals. Each displayed value is rounded down with error less than $10^{-18}$.
 
 | Construction | Terms | Reciprocal sum |
 | --- | ---: | ---: |

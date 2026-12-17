@@ -1,0 +1,405 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={A fixed Sidon set of small prime summands},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE NUMBER THEORY \enspace / \enspace SMALL PRIME SUMMANDS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note \enspace / \enspace 17 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\sg}{\mathfrak S}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\se}{\sum_{\substack{1\le n\le X\\2\mid n}}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\allowdisplaybreaks
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\huge\bfseries\color{ink}A fixed Sidon set of small prime summands\par}
+\vspace{5pt}
+{\large lfalive}\quad 17 December 2026
+\end{center}
+
+\begin{abstract}\noindent
+How few primes does one need to keep on the small side of a Goldbach
+representation? We give a deterministic selection theorem. A bound for
+the number of even integers with few short representations yields one
+Sidon set of primes with counting function $O(\log^2 x)$. We control a
+weighted sum that detects small representation counts, uniformly in the
+allowed size of the small summand. We establish the input under the
+generalized Riemann hypothesis for Dirichlet $L$-functions. The transfer
+from the input to the sparse set is formalized in Lean 4.
+\end{abstract}
+
+\section{One set for many search limits}
+Write $L(x)=\log x+2$ for $x\ge1$. For $A\subseteq\PP$ put
+\[
+ r_A(n,H)=\#\{p\in A:p\le H,\ n-p\in\PP\setminus A\}.
+\]
+Each such representation uses a different pair of primes, and the pairs
+for a fixed $n$ have disjoint endpoints. We call $A$ Sidon if $a+b=c+d$
+in $A$ forces equality of the unordered pairs, allowing repetitions.
+Our baseline number of pairs is
+\[
+ b(n)=\left\lceil\log_2\!\left(
+ \left\lfloor\lceil\log_2 n\rceil/2\right\rfloor+2\right)\right\rceil .
+\]
+An integer $s\ge0$ measures the additional pairs requested. For a positive
+function $F$, let $E_A(X,F,s)$ count the positive even integers $n\le X$
+with $r_A(n,F(n))<b(n)+s$.
+
+\begin{thm}\label{main}
+Assume Dirichlet GRH. Fix $0<\ep\le1$. There is a Sidon set
+$A\subseteq\PP$, with $|A\cap[1,x]|\ll_\ep L(x)^2$, such that
+\begin{align}
+ E_A(X,n\mapsto n^\theta,s)&\ll_\ep
+ 2^s X^{3/2-\theta}L(X)^{3+\ep},\quad 0\le\theta\le1,\label{power}\\
+ E_A(X,n\mapsto\sqrt n\, L(n)^{3+\ep+d},s)&\ll_{\ep,d}
+ 2^s X/L(X)^d,\qquad d>0.\label{root}
+\end{align}
+The same $A$ works for all $\theta,d,s$. All counting bounds are stated
+for integer $X\ge1$.
+\end{thm}
+
+For instance, take $\theta=3/4$ and $s=\lfloor(\log_2 X)/8\rfloor$.
+Equation~\eqref{power} gives $O_\ep(X^{7/8}L(X)^{3+\ep})$ failures.
+For the same set $A$, take $d=2$, $s=0$ in \eqref{root}. This gives
+a shorter search with exceptional proportion $O_\ep(L(X)^{-2})$.
+Both estimates allow exceptions.
+
+\newpage
+\section{The transfer principle}
+The ordinary density-one problem admits very small sets. Dai and
+Pan~\cite[Theorem 1.2]{dp} allow $O(\omega(x)\log x)$ primes for any
+$\omega(x)\to\infty$. Work on small summands, including
+Aquila~\cite[Corollary 3]{aq}, controls representations with the full
+supply of small primes. Here we impose a Sidon condition, keep the
+complementary prime outside $A$, and quantify both the search height and
+the lower tail of the multiplicity. We make no optimality claim for the
+size of $A$.
+
+Write $\calL(X)=\sqrt X\,L(X)^3$ and
+$W(X)=\calL(X)L(X)^\ep$. At height $Y=2^k$ set
+\[
+ R_k(n)=\{p\le Y:p,\ n-p\in\PP\},\qquad
+ U_k=\{1\le n\le Y^2:Ck^2|R_k(n)|\ge Y\}.
+\]
+We use the following input with a fixed positive integer $C$ and a
+constant $D>0$. For every $k\ge0$ and integer $Y\le X\le Y^2$ require
+\begin{equation}\label{input}
+ Y\,\#\{X/2<n\le X: 2\mid n,\ n\notin U_k\}\le D X\calL(X).
+\end{equation}
+Small scales can be absorbed in $D$. Section~\ref{analytic} gives a
+proof of \eqref{input} assuming Dirichlet GRH.
+
+Define a weight and its sum by
+\[
+ w_A(n,H)=2^{-\max(0,r_A(n,H)-b(n))},\qquad
+ M_A(X,F)=\se w_A(n,F(n)).
+\]
+In particular $E_A(X,F,s)\le 2^s M_A(X,F)$ for every $s\ge0$.
+An integer with exactly $b(n)$ representations has weight one. Each
+additional representation halves its weight.
+
+\begin{thm}[Deterministic transfer]\label{transfer}
+Suppose \eqref{input} holds. For every fixed $0<\ep\le1$ there is a
+set $A$ as in Theorem~\ref{main} satisfying \eqref{power} and
+\eqref{root} with $2^s M_A$ in place of $E_A$. Furthermore
+\begin{align}
+ H\sum_{\substack{X/2<n\le X\\2\mid n}} w_A(n,H)&\ll X W(X),
+       &&0<H\le X/2,\label{local}\\
+ M_A(X,n\mapsto t W(n))&\ll X/t+W(X),&&t>0.\label{global}
+\end{align}
+The constants may depend on $C,D,\ep$, and on $d$ in \eqref{root}.
+\end{thm}
+
+The selection has to control many partial sums at once. Choosing primes
+to reduce the total number of failures up to $Y^2$ can leave most failures
+near the lower end. We will attach a weight to each request according
+to its position in the accumulated outstanding demand.
+
+\newpage
+\section{Selecting primes at a single height}
+Start with a finite Sidon set $S$ of primes. We work at a sufficiently
+large $k$ and keep the current set $T\supseteq S$ of size at most
+$8(k+1)^5$. Allow primes in $(\sqrt Y,Y]$ and exclude $T$, all
+$a+b-c$ and all integer midpoints $(a+b)/2$ from $T$. Every available
+prime preserves the Sidon property. At most $|T|^3+|T|^2+|T|$ integers
+are excluded in this way. Chebyshev's estimate (or the prime number
+theorem) gives at most $12Y/k$ candidates. Every $n\in U_k$ still has
+at least $Y/(2Ck^2)$ available primes in $R_k(n)$, since the lower cutoff
+and the exclusions together cost $o(Y/k^2)$. Consequently an available
+prime chosen uniformly hits any fixed request with probability at least
+$1/(24Ck)$.
+
+For a finite set $T$ put $h_T(n)=|R_k(n)\cap T|$ and
+\[
+ d_T(n)=2^{\max(0,2k-h_T(n))}-1 .
+\]
+Hitting a request of positive debt at least halves its debt. Thus, for
+any fixed nonnegative weights on the requests, some legal choice
+reduces total weighted debt by a factor at most $1-1/(48Ck)$.
+In $48Ck$ steps we can at least halve it. Stop early if all debts vanish.
+
+\textbf{A rank estimate.}
+Let $E=\{n\in U_k: n\ge Y,\ 2\mid n\}$, $v(n)=1+d_S(n)$,
+$V(x)=\sum_{n\in E,\,n\le x}v(n)$ and $N=Y^4$. Here $V(Y^2)\le N$.
+Set $a(n)=1+\lfloor N/V(n)\rfloor$ for $n\in E$. The $v(n)$ ranks
+ending at $V(n)$ are disjoint as $n$ varies. Assigning each of them
+weight $1+N/j$ at rank $j$ gives
+\[
+ \sum_{n\in E}a(n)v(n)\le\sum_{j=1}^N(1+N/j)\le(4k+2)N .
+\]
+Let $\ell(k)=\lceil\log_2(k+2)\rceil$. Using these fixed weights for
+$14\ell(k)$ halvings gives a new $T$ satisfying
+$\sum_E a(n)d_T(n)\le N/(k+2)^8$. Since $a(n)V(x)\ge N$ for
+$n\le x$ in $E$, we have simultaneously for all $x$
+\begin{equation}\label{rank}
+ (k+2)^8\sum_{\substack{n\in E\\n\le x}}d_T(n)
+ \le\sum_{\substack{n\in E\\n\le x}}(1+d_S(n)).
+\end{equation}
+The argument includes the empty prefix. The cost is at most
+$672Ck\ell(k)$ new primes. We next check that this cost fits the size
+restriction throughout the construction.
+
+\newpage
+\section{Passing from one height to the next}
+Choose an integer $r\ge1/\ep$. Use the increasing sequence beginning at
+zero whose successor to $j$ is $k=j+1+\lfloor\ell(j)/r\rfloor$.
+By starting sufficiently late, the cost through the step at $k$ is at
+most $672Cr(k')^2$, where $k'$ denotes the next index. Indeed
+$r(k'-k)\ge\ell(k)$ and the differences of these squares telescope.
+This is at most $8(k+1)^5$ for large $k$. The increasing union $A$ is
+Sidon. No step with $2^k\ge x^2$ adds a prime at most $x$. Since $k'$
+is at most $2(k+1)$, the total contribution to $[1,x]$ is $O_{C,r}(L(x)^2)$.
+
+Let $Z=2^j$, $Y=2^k$, and let $S,T$ be the sets after those successive
+steps. Write $a_n=b(n)+2$, and set
+\[
+ u_{T,k}(n)=2^{-\max(0,h_T(n)-a_n)},\qquad
+ P_{T,k}(X)=\sum_{\substack{Y\le n\le X\\2\mid n}}u_{T,k}(n).
+\]
+For $n\le Y^2$ we have $2^{a_n}\le 8(k+2)$. Hence
+\[
+ Y^2u_{T,k}(n)\le 8(k+2)(d_T(n)+1),\qquad
+ 1+d_S(n)\le Y^2u_{S,j}(n)+1 ,
+\]
+where the second estimate uses $R_j(n)\subseteq R_k(n)$.
+Writing $F=(k+2)^4$ and $U=8(k+2)$, we have
+$4Y\le FZ$, $U\le F$ and $U\le16Y$. For $k\ge1$ the first inequality
+follows from $Y/Z\le4(j+2)$ and $(k+2)^3\ge16$.
+Applying \eqref{rank} yields
+\[
+ Y\sum_{\substack{n\in E\\n\le X}}u_{T,k}(n)
+ \le \frac{U}{Y}\left(\frac{Y^2P_{S,j}(X)+X}{F^2}+X\right)
+ \le \tfrac14 ZP_{S,j}(X)+17X .
+\]
+We claim $Y P_{T,k}(X)\le B X\calL(X)$ uniformly. The initial steps
+are covered by increasing $B$. For $X<Y$ the sum is empty, and for
+$X>Y^2$ use $Y<\sqrt X$. Otherwise split at $X/2$. The lower half
+costs at most $BX\calL(X)/2$ by induction on $X$. For the upper half,
+\eqref{input} and the preceding estimate cost at most
+$(D+B/4)X\calL(X)+17X$ by induction on the step. Take
+$B\ge\max(8D,136)$. These inductions start with the empty set at the
+predecessor of the first active step.
+
+\newpage
+\section{Using the same set at every search height}
+For $1<H\le X/2$ take successive ladder heights $Y\le H<Y'$. Since
+$\ell(k)=\lceil\log_2(k+2)\rceil$,
+\[
+ H/Y\le Y'/Y\le 2(2(k+2))^{1/r}\ll L(X)^\ep .
+\]
+There are at most two $p\in A$ for which $n-p\in A$, by the Sidon
+property. Thus $r_A(n,H)\ge h_T(n)-2$ for the set $T$ chosen at height
+$Y$. This explains the two spare hits in $a_n$. Every even $n$ in
+$(X/2,X]$ lies above $Y$ and has $w_A(n,H)\le u_{T,k}(n)$. The bound
+for $P_{T,k}$ proves \eqref{local}. For $H\le1$ use the trivial bound.
+
+On $X/2<n\le X$ we have $W(X)\le32W(n)$, since $L(X)\le2L(n)$
+and $\ep\le1$. Use $H=\min(X/2,tW(X)/32)$ in \eqref{local}.
+The weight is decreasing in the height, so the contribution of this
+interval to \eqref{global} is $O(X/t+W(X))$. Summing over successive
+integer halvings gives \eqref{global} since
+$W(\lfloor X/2\rfloor)\le W(X)/\sqrt2$ whenever $X\ge2$.
+
+For \eqref{root} take $t=(L(X)/2)^d$. Every $n>\sqrt X$ satisfies
+$L(n)^d\ge t$. The contribution up to $\sqrt X$ is at most $\sqrt X$,
+and $W(X)L(X)^d=o(X)$ for fixed $d$. These estimates give the claimed
+logarithmic bound. To obtain \eqref{power} use $H=uX/2$ for
+$0<u\le1$ in \eqref{local} and sum the resulting bounds. This gives
+$uM_A(X,n\mapsto un)\ll W(X)$. Put $u=X^{\theta-1}$ and note that
+$un\le n^\theta$ for $1\le n\le X$. This proves Theorem~\ref{transfer}.
+
+\section{Short representations under Dirichlet GRH}\label{analytic}
+We include the analytic argument to specify the dependence on the
+shorter length. It uses the classical explicit formula and a decomposition
+into rational arcs, as in the GRH approach to Goldbach problems
+\cite{dav,lp}. Assume GRH for all primitive Dirichlet characters,
+including the Riemann hypothesis. Let $X$ be large and
+$\sqrt X\le Y\le X$. Choose fixed smooth nonnegative functions $f,g$
+bounded by one. Take $f$ supported in $(1/8,2)$ and equal to one on
+$[1/4,1]$. Take $g$ supported in $(1/8,1/4)$ with integral $c_g>0$.
+For either weight $w$, put
+\[
+ S_{U,w}(\alpha)=\sum_{m\ge1}\Lambda(m)w(m/U)e(m\alpha),
+ \quad \widehat w(t)=\int w(x)e(tx)\,dx,\qquad e(t)=e^{2\pi it}.
+\]
+
+\newpage
+\subsection*{A uniform rational approximation}
+For $U=X$ or $Y$, $(a,q)=1$, $q\le\sqrt X$ and $|\beta|\le1$, we use
+\begin{equation}\label{explicit}
+ S_{U,w}(a/q+\beta)=
+ \frac{\mu(q)}{\varphi(q)}U\widehat w(U\beta)
+ +O_w\!\left(\sqrt{qU(1+U|\beta|)}\,L(X)\right).
+\end{equation}
+To track the logarithmic factor, set $t=U\beta$,
+$T=1+|t|$, and define
+\[ V(s)=\int_0^\infty w(x)e(tx)x^{s-1}\,dx. \]
+For a
+primitive character $\chi$ of conductor $q_0\mid q$, Mellin inversion
+against $-L'/L$ and a shift to $\Re s=-1/2$ give
+\[
+ \sum_m\Lambda(m)\chi(m)w(m/U)e(mt/U)
+ =\ind_{q_0=1}U V(1)-\sum_\rho U^\rho V(\rho)
+   +O_w\big(1+U^{-1/2}\sqrt T\,L(X)\big),
+\]
+where $\rho$ runs over nontrivial zeros with multiplicity. Indeed the
+residue at zero, if present, is bounded. On the new line the functional
+equation bounds the logarithmic derivative by
+$O(\log(2q_0(2+|\Im s|)))$. The horizontal sides may be taken along the
+usual sequence of heights avoiding zeros, using the logarithmic
+derivative estimate in \cite{dav} and rapid vertical decay for fixed $t$.
+
+For $\sigma\in\{-1/2,1/2\}$ and $|\gamma|\le C_w T$, the integral
+$V(\sigma+i\gamma)$ is $O_w(T^{-1/2})$. For large $|t|$, use the
+second derivative test on $2\pi tx+\gamma\log x$ when
+$|\gamma|\asymp_w |t|$, and integration by parts when $|\gamma|$ is
+small compared with $|t|$. For $|\gamma|>C_wT$, repeated integration
+by parts gives $O_{w,A}(|\gamma|^{-A})$ for any fixed $A>0$.
+This proves the stated line integral bound. The zero count up to
+height $V\ge1$ is $O(V\log(2q_0(V+2)))$. Under GRH the zero sum is
+therefore $O_w(\sqrt{UT}\,L(X))$, by dyadic summation for the tail.
+
+Passing to an induced character costs $O(\log(2q)\log(2U))$ from
+powers of primes dividing $q$. This is absorbed for $U\ge\sqrt X$. On the units modulo
+$q$, expand $e(am/q)$ in multiplicative characters. The principal
+coefficient is $\mu(q)/\varphi(q)$ and the sum of absolute values of
+the coefficients is at most $\sqrt{\varphi(q)}$ by Parseval and
+Cauchy--Schwarz. The nonunits cost the same prime-power error.
+This proves \eqref{explicit}.
+
+\newpage
+\subsection*{The mean square and the singular series}
+Fix a sufficiently small constant $\eta>0$ and let
+$Q=\lfloor\eta\sqrt X\rfloor$. Partition the circle into Farey arcs
+of order $Q$, using adjacent mediants as endpoints. Each arc about
+$a/q$ contains $|\beta|\le 1/(2qQ)$ and lies in
+$|\beta|\le 1/(qQ)$, up to endpoints. Denote the first terms of
+\eqref{explicit} by $M_X,M_Y$ on these arcs and abbreviate the sums
+by $S_X,S_Y$. We claim
+\begin{equation}\label{square}
+ \int_0^1 |S_X S_Y-M_X M_Y|^2\,d\alpha
+ \ll_\eta X^{3/2}Y L(X)^3.
+\end{equation}
+For $(S_X-M_X)S_Y$ use $q(1+X|\beta|)\le Q+X/Q$,
+\eqref{explicit} and $\int |S_Y|^2\ll Y L(X)$ by Chebyshev and
+Parseval. For $M_X(S_Y-M_Y)$ use rapid decay of $\widehat f$.
+The contribution to the squared norm is at most a constant times
+\[
+ X^2Y L(X)^2\sum_{q\le Q}\frac{q}{\varphi(q)}
+ \int_{\mathbb R}(1+X|\beta|)^{-4}(1+Y|\beta|)\,d\beta
+ \ll XY Q L(X)^2.
+\]
+We used $\sum_{q\le Q}q/\varphi(q)\ll Q$, obtained by expanding
+$q/\varphi(q)=\sum_{d\mid q}\mu^2(d)/\varphi(d)$.
+
+For $X/2<n\le X$, extend the main-term integral on each arc to the
+whole line. Its Fourier coefficient at $n$ becomes
+\[
+ \sum_{q\le Q}\frac{\mu^2(q)c_q(n)}{\varphi(q)^2}
+ \int_{\mathbb R} f((n-v)/X)g(v/Y)\,dv
+ = c_gY\sum_{q\le Q}\frac{\mu^2(q)c_q(n)}{\varphi(q)^2},
+\]
+where $c_q(n)$ is the Ramanujan sum. The total absolute extension
+error is
+\[
+ \ll Y\sum_{q\le Q}\frac{qQ}{X\varphi(q)}
+ \ll Y Q^2/X\le \eta^2 O(Y).
+\]
+Indeed the omitted tails have $|\beta|\ge1/(2qQ)$ and
+$|\widehat f(X\beta)|\ll(1+X|\beta|)^{-2}$. The constant is independent
+of $\eta$. For squarefree $q$ use $|c_q(n)|\le(q,n)$. From
+$\varphi(q)\gg q^{7/8}$ the singular series tail is
+\[
+ \ll\sum_{d\mid n} d\sum_{\substack{q>Q\\d\mid q}} q^{-7/4}
+ \ll \tau(n)Q^{-3/4}=o(1)
+\]
+uniformly for $n\le X$, by the divisor bound. For $d>Q$ the inner
+contribution including $d$ is $O(d^{-3/4})$.
+
+\newpage
+For even $n$ the full singular series is
+\[
+ 2\prod_{\substack{p>2\\p\nmid n}}\left(1-\frac1{(p-1)^2}\right)
+ \prod_{\substack{p>2\\p\mid n}}\left(1+\frac1{p-1}\right),
+\]
+bounded below by a fixed positive constant. Choose $\eta$ small enough
+and then $X$ sufficiently large so that the coefficient of $M_XM_Y$
+has real part at least $2cY$ for some fixed $c>0$. Bessel's inequality
+and \eqref{square} show that the coefficient of $S_XS_Y$ is at least
+$cY$ for all but $O(X^{3/2}L(X)^3/Y)$ even $n$ in the interval.
+
+The number of proper prime powers up to $2X$ is $O(\sqrt X)$, by
+separating squares from the higher powers. Their total contribution at
+a fixed $n$ is $O(\sqrt X L(X)^2)$. We may assume
+$Y\ge\sqrt X L(X)^3$, since otherwise the desired exceptional bound is
+trivial. Removing proper powers leaves at least $cY/2$ for large $X$.
+Each prime pair contributes at most $O(L(X)^2)$ and the summand
+sampled by $g$ is at most $Y$. When $Y=2^k$ and $X\le Y^2$ we have
+$L(X)\ll k$ for $k\ge1$. Taking $C$ sufficiently large now proves
+\eqref{input}. This completes the conditional proof of Theorem~\ref{main}.
+
+\section*{Verification and scope}
+The \href{https://github.com/lfalive/math-papers/tree/main/paper/sidon-banks}{companion directory}
+contains \texttt{SidonBanks.transfer} and an independent restatement
+of the power bound. The Lean proof starts from \texttt{SupplyEstimate},
+the inequality \eqref{input}. It includes the rank argument, the
+selection, the infinite union and both tail estimates. Section~\ref{analytic}
+is a paper proof under Dirichlet GRH. This note does not settle the
+binary Goldbach conjecture. OpenAI Codex assisted with the mathematics,
+formalization and writing. This preprint has not been peer reviewed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{aq} W. Aquila,
+\href{https://hexagonmath.org/pdf/2612.01859v1}{Small prime summands in binary Goldbach representations},
+Hexagon preprint 2612.01859v1, 14 December 2026.
+\bibitem{dp} L.-X. Dai and H. Pan,
+\href{https://doi.org/10.4064/aa162-3-1}{The additive complements of primes and Goldbach's problem},
+\emph{Acta Arith.} \textbf{162} (2014), 209--221.
+\bibitem{dav} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed.,
+revised by H. L. Montgomery, Springer, 2000, Chapters 12--16.
+\bibitem{lp} A. Languasco and A. Perelli,
+\href{https://doi.org/10.5802/aif.1399}{On Linnik's theorem on Goldbach numbers in short intervals and related problems},
+\emph{Ann. Inst. Fourier} \textbf{44} (1994), 307--322.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the preprint and include the proof commit for reproducibility."
+type: software
+title: "A fixed Sidon set of small prime summands in Lean 4"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "additive number theory"
+  - "Lean 4"
+  - "Sidon sets"
+  - "Goldbach representations"
+preferred-citation:
+  type: unpublished
+  title: "A fixed Sidon set of small prime summands"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/sidon-banks/paper.pdf"

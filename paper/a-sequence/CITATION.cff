@@ -16,5 +16,5 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/main/paper/note.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/a-sequence/paper.pdf"
   notes: "Preprint, 17 December 2026. Includes a Lean 4 formalization."

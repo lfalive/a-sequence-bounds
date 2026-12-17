@@ -16,5 +16,5 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/main/paper/thin-primes/thin-primes.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/thin-primes/paper.pdf"
   notes: "Preprint, 17 December 2026. The transfer and counting theorems are formalized in Lean 4."

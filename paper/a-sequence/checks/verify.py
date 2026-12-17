@@ -56,4 +56,4 @@ scale = 10**32
 a = floors(prefix,scale)+2*scale//T
 lo,hi = Decimal(a)/scale,Decimal(a+len(prefix)+1)/scale
 print("Independent enclosure with tail:",lo,"<= s <",hi)
-print("Lean file SHA256:",sha256((Path(__file__).resolve().parents[1] / "ReciprocalBest.lean").read_bytes()).hexdigest())
+print("Lean file SHA256:",sha256((Path(__file__).resolve().parents[1] / "lean" / "ReciprocalBest.lean").read_bytes()).hexdigest())

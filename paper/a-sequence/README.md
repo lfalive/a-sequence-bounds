@@ -2,7 +2,7 @@
 
 **An affirmative answer to S. C. Yang's question on page 755 of [his 2009 paper](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1).** Preprint by lfalive, 17 December 2026.
 
-[Paper (PDF)](note.pdf) · [LaTeX](note.tex) · [中文证明](../docs/zh.md) · [Lean 4 proof](../ReciprocalBest.lean) · [Literature and priority](../docs/literature.md)
+[Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [中文证明](README.zh.md) · [Lean 4 proof](lean/ReciprocalBest.lean) · [Literature and priority](checks/literature.md)
 
 An A-sequence is a strictly increasing sequence of positive integers in which no term is a sum of distinct earlier terms. Yang asked whether its reciprocal sum can exceed **2.0660**. The answer is yes. We prove two results.
 
@@ -28,11 +28,11 @@ Install Lean with [elan](https://github.com/leanprover/elan). Run from the repos
 ```sh
 lake exe cache get
 lake build ReciprocalBest
-lake env lean scripts/Check.lean
+lake env lean paper/a-sequence/checks/Check.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxHeartbeats=4000000 ReciprocalBest.lean
 ```
 
-The [toolchain](../lean-toolchain) pins Lean 4.36.0. The [Lake manifest](../lake-manifest.json) pins Mathlib and its dependencies. The [external check](../scripts/Check.lean) imports the built module and restates the infinite-sequence question with the exact threshold $1033/500$. Each of the three `#print axioms` commands should report only `propext`, `Classical.choice` and `Quot.sound`. Lean checks the arithmetic certificates by kernel reduction and uses no output from the Python scripts.
+The [toolchain](../../lean-toolchain) pins Lean 4.36.0. The [Lake manifest](../../lake-manifest.json) pins Mathlib and its dependencies. The [external check](checks/Check.lean) imports the built module and restates the infinite-sequence question with the exact threshold $1033/500$. Each of the three `#print axioms` commands should report only `propext`, `Classical.choice` and `Quot.sound`. Lean checks the arithmetic certificates by kernel reduction and uses no output from the Python scripts.
 
 | Proof step | Declarations in `ReciprocalBlocks` |
 | --- | --- |
@@ -47,13 +47,13 @@ The [toolchain](../lean-toolchain) pins Lean 4.36.0. The [Lake manifest](../lake
 Use Python 3.10 or newer with assertions enabled. Both scripts use only the standard library.
 
 ```sh
-python scripts/compare.py
-python scripts/verify.py
+python paper/a-sequence/checks/compare.py
+python paper/a-sequence/checks/verify.py
 ```
 
-[compare.py](../scripts/compare.py) reconstructs both examples in Yang's paper from their printed parameters. It checks admissibility by subset-sum enumeration and compares the finite reciprocal sums with exact rational arithmetic. The larger 196-term example in the concluding remark sums to $2.065445162567071\ldots$ in reciprocals.
+[compare.py](checks/compare.py) reconstructs both examples in Yang's paper from their printed parameters. It checks admissibility by subset-sum enumeration and compares the finite reciprocal sums with exact rational arithmetic. The larger 196-term example in the concluding remark sums to $2.065445162567071\ldots$ in reciprocals.
 
-[verify.py](../scripts/verify.py) checks the first 473 terms, all 682 positive offset differences for the last family, the final residue bound and the integer certificate. Rounding down each finite reciprocal and the whole tail at scale $10^{32}$ encloses our longer example's sum in
+[verify.py](checks/verify.py) checks the first 473 terms, all 682 positive offset differences for the last family, the final residue bound and the integer certificate. Rounding down each finite reciprocal and the whole tail at scale $10^{32}$ encloses our longer example's sum in
 
 $$2.06610626730174687757275688206374 \le s < 2.06610626730174687757275688222672.$$
 
@@ -61,7 +61,7 @@ These extra digits are an independent calculation. The formal bound is the one i
 
 ## Rebuild the paper
 
-Run `tectonic paper/note.tex` from the repository root. The source uses standard LaTeX packages and a self-contained bibliography. The first run may download font and package files. No copy of Yang's paper is required.
+Run `tectonic paper/a-sequence/paper.tex` from the repository root. The source uses standard LaTeX packages and a self-contained bibliography. The first run may download font and package files. No copy of Yang's paper is required.
 
 ## Provenance
 

@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks"]
 
 [[require]]
 name = "mathlib"
@@ -8,6 +8,12 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "ReciprocalBest"
+srcDir = "paper/a-sequence/lean"
 
 [[lean_lib]]
 name = "ThinPrimes"
+srcDir = "paper/thin-primes/lean"
+
+[[lean_lib]]
+name = "SidonBanks"
+srcDir = "paper/sidon-banks/lean"
