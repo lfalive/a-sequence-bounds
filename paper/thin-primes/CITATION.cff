@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below and identify the exact proof commit when reproducing the results."
+type: software
+title: "Thin partitions of the primes in Lean 4"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "Lean 4"
+  - "thin additive bases"
+  - "Goldbach representations"
+  - "additive number theory"
+preferred-citation:
+  type: unpublished
+  title: "A thin partition of the primes for simultaneous Goldbach representations"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/thin-primes/thin-primes.pdf"
+  notes: "Preprint, 17 December 2026. The transfer and counting theorems are formalized in Lean 4."

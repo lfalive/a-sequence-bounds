@@ -1,20 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite the preprint below and identify the exact proof commit when reproducing the results."
+message: "For individual papers use the CITATION.cff next to the PDF. For the collection cite this repository and identify the commit."
 type: software
-title: "Lean proofs for reciprocal sums of A-sequences"
+title: "Mathematical papers and Lean proofs"
 authors:
   - name: "lfalive"
-repository-code: "https://github.com/lfalive/a-sequence-bounds"
+repository-code: "https://github.com/lfalive/math-papers"
 keywords:
-  - "Lean 4"
-  - "A-sequences"
-  - "reciprocal sums"
+  - "mathematics"
   - "additive number theory"
-preferred-citation:
-  type: unpublished
-  title: "An A-sequence with reciprocal sum exceeding 2.0661062616"
-  authors:
-    - name: "lfalive"
-  year: 2026
-  url: "https://github.com/lfalive/a-sequence-bounds/blob/main/paper/note.pdf"
-  notes: "Preprint, 17 December 2026. Includes a Lean 4 formalization."
+  - "Lean 4"

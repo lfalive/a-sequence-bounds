@@ -1,68 +1,45 @@
-# An A-sequence with reciprocal sum exceeding 2.0661062616
+# Mathematical papers and Lean proofs
 
-**An affirmative answer to S. C. Yang's question on page 755 of [his 2009 paper](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1).** Preprint by lfalive, 17 December 2026.
+Research notes and preprints by **lfalive**. Each entry links the manuscript, its editable source and the corresponding verification material. The papers have not been peer reviewed.
 
-[Paper (PDF)](paper/note.pdf) · [LaTeX](paper/note.tex) · [中文证明](docs/zh.md) · [Lean 4 proof](ReciprocalBest.lean) · [Literature and priority](docs/literature.md)
+## Papers
 
-An A-sequence is a strictly increasing sequence of positive integers in which no term is a sum of distinct earlier terms. Yang asked whether its reciprocal sum can exceed **2.0660**. The answer is yes. We prove two results.
+### 02 · [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/)
 
-| Witness | Formally verified guarantee | Main Lean declarations |
-| --- | --- | --- |
-| 428 terms, extendible to an infinite A-sequence | $s>2.0660$ | `yang_prefix`, `yang_question` |
-| 16,297 terms followed by an infinite geometric tail | $s>2.0661062616$ | `constructive_lower`, `erdos_partial` |
+17 December 2026 · Additive number theory
 
-This gives a lower bound for the supremum asked for in [Erdős problem 876](https://www.erdosproblems.com/876). The exact supremum, the separate gap-growth question, and the research desk target of 2.1 remain outside these results. Historical priority remains unverified.
+A single labelling of the primes works across overlapping intervals. We give matching order bounds for the number of disjoint classes when logarithmically many strict representations are required. The paper derives an almost-all result with one shared exceptional set. The Lean library proves the transfer and counting theorems. The analytic argument is in the manuscript.
 
-## The 428-term example
+[PDF](paper/thin-primes/thin-primes.pdf) · [LaTeX](paper/thin-primes/thin-primes.tex) · [Lean](ThinPrimes.lean) · [中文说明](docs/thin-primes.zh.md) · [Citation](paper/thin-primes/CITATION.cff)
 
-Start with $1,2,4,8$ and $24i+1$ for $1\le i\le55$. Append
+### 01 · [An A-sequence with reciprocal sum exceeding 2.0661062616](paper/)
 
-$$52566i+1081+24j,\qquad 1\le i\le8,\quad 0\le j\le45,$$
+17 December 2026 · Additive combinatorics
 
-then append $474175$. The reciprocal sum goes from $2.065997961760749\ldots$ to $2.066000070686778\ldots$ at this last term. Complete the sequence by adjoining $88157030\cdot2^j$ for $j\ge0$. Each new term is one more than the sum of all earlier terms. The first crossing concerns this particular ordering. We make no claim of minimal length.
+A 428-term prefix answers S. C. Yang's question about the threshold 2.0660. A longer construction with an infinite geometric tail yields a stronger lower bound for [Erdős problem 876](https://www.erdosproblems.com/876). The exact supremum remains open in this work.
 
-## Reproduce the proofs
+[PDF](paper/note.pdf) · [LaTeX](paper/note.tex) · [Lean](ReciprocalBest.lean) · [中文说明](docs/zh.md) · [Citation](paper/CITATION.cff)
 
-Install Lean with [elan](https://github.com/leanprover/elan). Run from the repository root.
+## Reproduce the formal proofs
+
+Install [elan](https://github.com/leanprover/elan) and run these commands at the repository root.
 
 ```sh
 lake exe cache get
 lake build
 lake env lean scripts/Check.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxHeartbeats=4000000 ReciprocalBest.lean
+lake env lean scripts/CheckThin.lean
 ```
 
-The [toolchain](lean-toolchain) pins Lean 4.36.0. The [Lake manifest](lake-manifest.json) pins Mathlib and its dependencies. The [external check](scripts/Check.lean) imports the built module and restates the infinite-sequence question with the exact threshold $1033/500$. Each of the three `#print axioms` commands should report only `propext`, `Classical.choice` and `Quot.sound`. Lean checks the arithmetic certificates by kernel reduction and uses no output from the Python scripts.
+[Lean 4.36.0](lean-toolchain) and the [Mathlib revision](lake-manifest.json) are pinned. The two papers share dependencies and build independently. Each check file restates a result from a reader's perspective. The expected axiom dependencies of the main declarations are `propext`, `Classical.choice` and `Quot.sound`.
 
-| Proof step | Declarations in `ReciprocalBlocks` |
-| --- | --- |
-| Adjoining rows and propagating safe offsets | `add_rows`, `lift_gaps` |
-| Bounds for the first two families | `budgetA`, `budgetB`, `gapBudgetB`, `freeB` |
-| Certificate for the short answer | `shortSub`, `shortCard`, `shortCert`, `yang_prefix` |
-| Third family and stronger bound | `freeC`, `certA`, `certB`, `certC`, `real_bound` |
-| Infinite completion and convergence | `extend`, `yang_question`, `erdos_partial` |
+To rebuild either PDF, run `tectonic paper/note.tex` or `tectonic paper/thin-primes/thin-primes.tex`. The [first paper](paper/) also includes independent Python checks.
 
-## Independent checks
+## Citation and scope
 
-Use Python 3.10 or newer with assertions enabled. Both scripts use only the standard library.
+Use the citation file accompanying the individual paper. For a reproducible reference, include the Git commit and theorem name. The original A-sequence PDF and source retain their paths. OpenAI Codex assisted with the mathematics, formalization, checks and writing. Historical priority is not claimed.
 
-```sh
-python scripts/compare.py
-python scripts/verify.py
-```
+## 中文索引
 
-[compare.py](scripts/compare.py) reconstructs both examples in Yang's paper from their printed parameters. It checks admissibility by subset-sum enumeration and compares the finite reciprocal sums with exact rational arithmetic. The larger 196-term example in the concluding remark sums to $2.065445162567071\ldots$ in reciprocals.
-
-[verify.py](scripts/verify.py) checks the first 473 terms, all 682 positive offset differences for the last family, the final residue bound and the integer certificate. Rounding down each finite reciprocal and the whole tail at scale $10^{32}$ encloses our longer example's sum in
-
-$$2.06610626730174687757275688206374 \le s < 2.06610626730174687757275688222672.$$
-
-These extra digits are an independent calculation. The formal bound is the one in the title.
-
-## Rebuild the paper
-
-Run `tectonic paper/note.tex` from the repository root. The source uses standard LaTeX packages and a self-contained bibliography. The first run may download font and package files. No copy of Yang's paper is required.
-
-## Provenance
-
-Maintained by lfalive. OpenAI Codex assisted with the construction, formalization, computation and writing. This preprint has not been peer reviewed. See [citation metadata](CITATION.cff) for the manuscript details.
+- [素数的固定稀疏分组与同时哥德巴赫表示](docs/thin-primes.zh.md) · 分组和计数已形式化，解析估计见正文。
+- [一个倒数和超过 2.0661062616 的 A 序列](docs/zh.md) · 包含两种构造、原题出处和复算办法。

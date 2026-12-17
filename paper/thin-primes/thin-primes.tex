@@ -1,0 +1,350 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={A thin partition of the primes for simultaneous Goldbach representations},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE NUMBER THEORY \enspace / \enspace THIN PRIME SETS}
+\fancyhead[R]{\small\sffamily\color{ink} lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink} Preprint \enspace / \enspace 17 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\e}{\mathrm e}
+\newcommand{\head}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\num}[1]{\lfloor\log_2 #1\rfloor}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} A thin partition of the primes for\\[4pt]simultaneous Goldbach representations\par}
+\medskip
+{\large lfalive}\par
+\smallskip
+{\small 17 December 2026}
+\end{center}
+\begin{abstract}
+We partition the primes once into sets $A_0,A_1,\ldots$ with
+$|A_i\cap[1,x]|\ll\sqrt{x\log x}$ uniformly in $i$ for $x\ge2$.
+Outside one set of $O_B(x/(\log x)^B)$ exceptions up to $x$, for every
+fixed $B>0$, each even $n$ has logarithmically many strict representations
+in each of the first $\gg\sqrt{n/(\log n)^3}$ classes. Both summands lie
+between $2n/7$ and $5n/7$. We prove a local transfer theorem for individual
+targets and matching order bounds under logarithmic multiplicity.
+The transfer and counting theorems have a separate Lean~4 proof.
+\end{abstract}
+
+\head{One partition at every scale}
+Let $L(x)=\log(4x)$ for $x\ge1$, with natural logarithms. For a positive
+integer $M$ set
+\[
+ P_M=\{p\text{ prime}:M<p\le 2M\},\qquad
+ T_M=[5M/2,7M/2]\cap 2\mathbb Z .
+\]
+Write $r_S(n)$ for the number of ordered pairs in $S^2$ of sum $n$,
+and $u_S(n)$ for the number with first entry strictly smaller than the
+second. Fix $c>0$. Call $n\in T_M$ eligible at $M$ if
+\begin{equation}\label{rich}
+ r_{P_M}(n)L(M)^2\ge 4cM .
+\end{equation}
+
+\begin{thm}[Simultaneous transfer]\label{main}
+For every $c>0$ there is a disjoint decomposition of the primes into sets
+$(A_i)_{i\ge0}$ with $|A_i\cap[1,x]|^2\ll_c xL(x)$ for all $i$ and $x\ge1$.
+For every sufficiently large integer $M$ there is an integer $J_M$ with
+\[
+ J_M^2 L(M)^3\ge cM/131072 .
+\]
+Every eligible $n$ at $M$ satisfies
+$u_{A_i\cap P_M}(n)\ge36\num n$ for every $0\le i<J_M$.
+The same bound holds for each $i$ satisfying
+$i^2 L(n)^3<cn/524288$, with both summands in $A_i\cap[2n/7,5n/7]$.
+\end{thm}
+
+A prime carries the same label in all overlapping intervals.
+Distinct strict pairs for a fixed target have disjoint endpoints.
+Consequently, even after deleting any set of fewer than $36\num n$
+elements from a qualifying class, at least one representation survives.
+
+\newpage
+\head{Proof by independent labels}
+Put $\alpha=\sqrt{c/8192}$ and, independently for each prime $p$, choose
+its label uniformly from $0,\ldots,K(p)-1$, where
+\[
+ K(p)=\max\{1,\lfloor\alpha\sqrt p/L(p)^{3/2}\rfloor\}.
+\]
+Let $A_i$ be the set receiving label $i$. We use the elementary bounds
+\[
+ \PP(Y<\mu/2)\le e^{-\mu/8},\qquad
+ \PP(Y>t)\le \exp((e-1)\mu-t)
+\]
+for sums of independent indicator variables with total mean $\mu$.
+Indeed $\EE e^{sY}\le\exp((e^s-1)\mu)$, and Markov's inequality
+with $s=-\log 2$ and $s=1$ gives the two bounds.
+
+\paragraph{Uniform size.}
+For a fixed label the expected count up to $x$ is at most
+$\sum_{p\le x}1/K(p)$. On $(y,2y]$ each term is
+$\ll_c L(y)^{3/2}/\sqrt y$ and there are $\ll y/L(y)$ primes by
+Chebyshev's estimate. Summing the resulting bounds over dyadic intervals
+gives a mean at most $C_c\sqrt{xL(x)}$, where $C_c\ge1$.
+At most $O_c(1+\sqrt x)$ labels are possible up to $x$. Taking
+$t=4C_c\sqrt{xL(x)}$ and summing the upper tail over these labels and
+over integers $x\ge1$ gives a convergent series. Almost surely the
+claimed bound holds for all labels and all sufficiently large $x$.
+A single enlarged constant handles the finite initial range.
+
+\paragraph{Simultaneous coverage.}
+Take $J_M=\lceil(\alpha/4)\sqrt M/L(M)^{3/2}\rceil$.
+For large $M$, uniformly for $M<p\le2M$,
+\[
+ J_M\le K(p)\le\alpha\sqrt{2M}/L(M)^{3/2}.
+\]
+The lower inequality follows from $L(2M)/L(M)\to1$ and
+$\sqrt M/L(M)^{3/2}\to\infty$. Fix an eligible $n$ and $i<J_M$.
+Removing a possible diagonal leaves at least $cM/L(M)^2$ strict pairs,
+by \eqref{rich}. Their indicators for both endpoints receiving label $i$
+are independent. The expected number retained is at least
+\[
+ \frac{cM}{L(M)^2}\frac{L(M)^3}{2\alpha^2 M}=4096 L(M).
+\]
+Half this mean exceeds $36\num n$. There are $O_c(M^{3/2})$ choices of
+$(n,i)$, so the probability of any failure at $M$ is
+$O_c(M^{3/2}e^{-512L(M)})$. Borel--Cantelli now gives a single partition
+working for all sufficiently large $M$. Since $n\le4M$ and $L(M)\le L(n)$,
+the last index condition in Theorem~\ref{main} implies $i<J_M$.
+Each endpoint exceeds $M\ge2n/7$, so its partner is at most $5n/7$.
+This proves the theorem.\hfill$\square$
+
+\newpage
+\head{A common exceptional set}
+The analytic ingredient below is a localized version of the classical
+almost-all Goldbach argument. We give the details to specify exactly which
+pairs are counted. The only prime distribution estimates needed are
+Siegel--Walfisz and the Vinogradov--Vaughan bound \cite{vaughan,sw}.
+
+\begin{prop}\label{analytic}
+There is an absolute $c>0$ such that for every $B>0$ there are
+$O_B(M/L(M)^B)$ ineligible elements of $T_M$.
+\end{prop}
+
+\begin{proof}
+Write $e(t)=\exp(2\pi\mathrm i t)$, $L=L(M)$ and
+\[
+ S(\theta)=\sum_{p\in P_M}(\log p)e(p\theta),\qquad
+ V(\beta)=\int_M^{2M} e(t\beta)\,dt .
+\]
+Set $Q=\lfloor L^D\rfloor$, where $D>2B+40$. Around each reduced
+$a/q$ modulo one, $q\le Q$, take $|\beta|=|\theta-a/q|\le Q/M$.
+These arcs are disjoint for large $M$. Write $\mathfrak m$ for their
+complement.
+
+\paragraph{Minor arcs.}
+Dirichlet approximation with denominator at most $\lceil M/Q\rceil$
+gives, on $\mathfrak m$, a reduced fraction with
+$Q<q\le\lceil M/Q\rceil$ and $|\theta-a/q|\le q^{-2}$.
+The standard exponential sum estimate gives
+\[
+ |S(\theta)|\ll (M q^{-1/2}+M^{4/5}+\sqrt{Mq})L^4
+             \ll M L^4/\sqrt Q .
+\]
+One can apply the estimate for von Mangoldt weights to the two prefixes,
+since proper prime powers cost $O(\sqrt M L^2)$.
+If $E_n=\int_{\mathfrak m} S(\theta)^2e(-n\theta)\,d\theta$, then by
+Bessel's inequality and $\int_0^1 |S|^2\ll ML$,
+\[
+ \sum_{n\in T_M}|E_n|^2\ll M^3 L^9/Q .
+\]
+Thus $|E_n|\le M/L$ with $O(ML^{11}/Q)$ exceptions.
+
+\paragraph{Major arcs.}
+Siegel--Walfisz in reduced residue classes and partial summation give,
+uniformly on each arc,
+\[
+ S(a/q+\beta)=\frac{\mu(q)}{\varphi(q)} V(\beta)+O_D(M L^{-6D}).
+\]
+Indeed the twist costs $O(1+M|\beta|)$ and we sum over at most $Q$
+classes. Arbitrary fixed logarithmic savings are available before these
+losses. The coefficient is the Ramanujan sum at $1$ divided by $\varphi(q)$.
+The arcs have total length $O(Q^3/M)$, so substitution in the square
+costs $O_D(M/L)$ uniformly in $n$.
+\newpage
+Writing $c_q(n)=\sum_{a\bmod q}^{*} e(an/q)$, the major arc main term is
+\[
+ \SSS_Q(n)\int_{-Q/M}^{Q/M} V(\beta)^2e(-n\beta)\,d\beta,
+ \qquad
+ \SSS_Q(n)=\sum_{q\le Q}\frac{\mu(q)^2c_q(n)}{\varphi(q)^2}.
+\]
+By Fourier inversion for the convolution of two interval indicators,
+the integral is $M-|n-3M|+O(M/Q)$ for $n\in T_M$. The error follows
+from $|V(\beta)|\ll\min(M,|\beta|^{-1})$.
+
+\paragraph{Averaging the tail.}
+The identity $c_q(n)=\sum_{d\mid(q,n)} d\mu(q/d)$ gives
+$\sum_{1\le n\le4M}|c_q(n)|\le4M\tau(q)$, where $\tau$ counts divisors.
+In particular the infinite sum $\SSS(n)$ converges absolutely and
+\[
+ \sum_{n\in T_M} |\SSS(n)-\SSS_Q(n)|
+ \le 4M\sum_{q>Q}\frac{\tau(q)}{\varphi(q)^2}\ll M Q^{-1/2}.
+\]
+Here we used $\tau(q),q/\varphi(q)\ll_\epsilon q^\epsilon$ with
+$\epsilon=1/6$. For even $n$ the Euler factors give
+\[
+ \SSS(n)=2\prod_{\ell>2\ {\rm prime}}\left(1-\frac{1}{(\ell-1)^2}\right)
+   \prod_{\substack{\ell\mid n\\\ell>2\ {\rm prime}}}
+      \frac{\ell-1}{\ell-2} \ \ge\ s_0>0,
+\]
+where $s_0$ is twice the first product. Thus outside $O(M Q^{-1/2})$
+exceptions the truncated series is at least $s_0/2$. The truncated
+integral is at least $M/3$ for large $M$. Combining the estimates gives
+a weighted count of at least $s_0 M/12$ outside the asserted exceptional
+set. Each weight is at most $L^2$, so $c=s_0/48$ works.
+\end{proof}
+
+\begin{cor}\label{all}
+There is one partition as in Theorem~\ref{main} and a single set $D_0$
+of even numbers with $|D_0\cap[1,x]|\ll_B x/L(x)^B$ for every $B>0$.
+For every positive even $n\notin D_0$, every $i$ with
+$i^2 L(n)^3<cn/524288$ has at least $36\num n$ strict pairs in
+$A_i\cap[2n/7,5n/7]$ of sum $n$.
+\end{cor}
+\begin{proof}
+Fix the partition for the $c$ of Proposition~\ref{analytic}. Define $D_0$
+by failure for at least one indicated label. For a large integer $N$ set
+$M=\lfloor N/3\rfloor$. Every even $5N/6<n\le N$ belongs to $T_M$,
+so the failures there number $O_B(N/L(N)^B)$. Iterate with
+$N\leftarrow\lfloor5N/6\rfloor$ down to $\sqrt x$, starting at
+$\lfloor x\rfloor$. The logarithms are comparable and the lengths sum
+geometrically. The remaining $O(\sqrt x)$ integers are harmless.
+\end{proof}
+
+\newpage
+\head{How many classes can work at once?}
+
+\begin{prop}\label{cost}
+Let $M\ge16$ and let $S_1,\ldots,S_J$ be pairwise disjoint subsets
+of $P_M$. Suppose that for each $j$, at most $M/8$ targets in $T_M$
+lack $R$ strict representations from $S_j$, where $R\ge1$.
+Different classes may have different exceptional sets. Then
+\[
+ MR\le4|S_j|^2\quad(1\le j\le J),\qquad
+ J^2 R L(M)^2\le 1024 M .
+\]
+In particular any $S\subseteq P_M$ with $|S|^2\le CM$, $C$ a positive
+integer, has $u_S(n)\le4C$ for more than $M/8$ targets in $T_M$.
+\end{prop}
+\begin{proof}
+Counting $n=2k$ with $\lceil5M/4\rceil\le k\le\lfloor7M/4\rfloor$
+leaves at least $M/4$ targets after the exceptions are discarded.
+Summing the number of strict pairs proves the first inequality.
+Every class therefore uses at least $\sqrt{MR}/2$ primes. By Chebyshev's
+bound $\sum_{p\le x}\log p\le x\log 4$, and since
+$2\log p\ge L(M)$ for $p\in P_M$, we have
+$|P_M|L(M)\le16M$. Hence $J\sqrt{MR}/2\le16M/L(M)$.
+For the last assertion apply the first bound to $R=4C+1$.
+\end{proof}
+
+Proposition~\ref{analytic} ensures that for large $M$ fewer than $M/8$
+targets fail \eqref{rich}. Taking $R=36\num M$ in Proposition~\ref{cost}
+shows that the orders of both the class size in $(M,2M]$ and the number
+of simultaneously usable classes in Theorem~\ref{main} are sharp under
+this multiplicity requirement. The constants are deliberately loose.
+For a single required representation the counting argument permits
+$O(\sqrt M)$ primes. Our construction does not reach that scale.
+
+\paragraph{Robustness and the global scale.}
+Even if one only asks for a surviving representation after any deletion
+of fewer than $R$ primes, the same orders are necessary as $R\to\infty$.
+For one target the minimum size of a deletion destroying all its pairs
+is exactly the number of strict pairs plus the indicator of a diagonal.
+Indeed one can delete one endpoint per pair, and no deletion hits two pairs.
+
+There is also a global obstruction. Suppose the first $J$ disjoint
+classes each provide $R$ strict pairs on all but $o(x)$ even targets in
+$(x/2,x]$, with the error uniform in the classes. Then each class has
+$\gg\sqrt{xR}$ elements up to $x$, by the same summation. Since there
+are $O(x/\log x)$ available primes, $J\ll\sqrt{x/R}/\log x$.
+For $R$ of order $\log x$, Corollary~\ref{all} attains this order
+throughout the interval even with a common exceptional set.
+
+\head{Relation to earlier work}
+Granville \cite[Theorem 2]{granville} obtains one thin set of primes
+covering all even integers greater than two under a pointwise lower bound
+for Goldbach representations. Erd\H{o}s and Nathanson \cite[Theorem 5]{en}
+partition an asymptotic basis into countably many disjoint asymptotic
+bases when the number of disjoint representations grows sufficiently
+fast. Our question concerns a quantitative feature of a fixed partition.
+How many of its initial classes can simultaneously work inside each
+prescribed interval, with a uniform size bound and a common set of
+targets? Theorems and bounds here concern that combination of conditions.
+We leave historical priority open.
+
+\newpage
+\head{The independent formal proof}
+The accompanying Lean proof gives a different construction for
+Theorem~\ref{main}. It uses a hierarchy of binary splits. We outline
+its main steps so that the reader can compare the two proofs.
+
+\paragraph{Splitting.}
+Encode the pair $(M,n)$ as row $j=n^2+M$ for $2M<n\le4M$.
+Its target is recovered as $\lfloor\sqrt j\rfloor=n$. The row is a
+matching of strict pairs. A fair split retains a given edge in a specified
+child with probability $1/4$. For $r$ edges the probability generating
+polynomial is $((3+z)/4)^r$. A finite counting argument bounds the
+probability of large deviations in both children, with a summable error
+over rows. Compactness supplies one split for the infinite list.
+
+\paragraph{Permanent labels.}
+Iterate the split. For a depth-$d$ cell and its retained count $H_d$,
+the square-root discrepancy satisfies
+\[
+ |2^d\sqrt{H_d}-\sqrt r|\le
+  6(2^d-1)\sqrt{\num j}\qquad (j\ge 65536).
+\]
+Summing over possible sums also bounds the size of each cell.
+Read the bits of a label from the least significant end. Each prime
+stops at a depth set by its own size. On $(M,2M]$ a qualifying label
+contains a finer cell and lies in a coarser cell. These inclusions give
+the representation and size estimates, respectively.
+
+\paragraph{Verification boundary.}
+The Lean library proves Theorem~\ref{main} and Proposition~\ref{cost}
+over Mathlib. The analytic argument of Proposition~\ref{analytic} and
+its use in Corollary~\ref{all} are supplied on paper. The
+\href{https://github.com/lfalive/math-papers/blob/main/scripts/CheckThin.lean}{external check}
+restates the interval guarantee and prints the axiom dependencies.
+The \href{https://github.com/lfalive/math-papers/tree/main/paper/thin-primes}{companion files}
+give build instructions. OpenAI Codex assisted with the research,
+formalization and writing. This is a preprint without peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{en} P. Erd\H{o}s and M. B. Nathanson,
+\href{https://www.renyi.hu/~p_erdos/1988-25.pdf}{Partitions of bases into disjoint unions of bases},
+\emph{J. Number Theory} \textbf{29} (1988), 1--9.
+\bibitem{granville} A. Granville,
+\href{https://dms.umontreal.ca/~andrew/PDF/GoldbachFinal.pdf}{Refinements of Goldbach's conjecture, and the generalized Riemann hypothesis},
+\emph{Funct. Approx. Comment. Math.} \textbf{37} (2007), 7--21.
+\bibitem{vaughan} R. C. Vaughan,
+\emph{The Hardy--Littlewood Method}, 2nd ed., Cambridge University Press,
+1997, Chapter 3.
+\bibitem{sw} R. C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/571s25/Class571-03.pdf}{The Prime Number Theorem},
+Math 571 lecture notes, Chapter 3, Pennsylvania State University.
+\end{thebibliography}
+\endgroup
+\end{document}
