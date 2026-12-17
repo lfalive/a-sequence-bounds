@@ -10,7 +10,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 ## Results and scope
 
-- **A-sequence** · A 428-term prefix answers S. C. Yang’s question about 2.0660. A longer construction with an infinite tail gives the stated lower bound. The [literature notes](paper/a-sequence/checks/literature.md) and exact calculations document the comparison.
+- **A-sequence** · A construction with an infinite tail gives the stated lower bound. A 326-term witness exceeds S. C. Yang’s threshold of 2.0660. The [literature notes](paper/a-sequence/checks/literature.md) and exact calculations document the comparison.
 - **Thin partitions** · One labelling of the primes works across overlapping intervals. Lean proves the transfer and counting theorems. The paper supplies the analytic argument for the almost-all application.
 - **Small summands** · A single Sidon set controls both the height and number of representations. Lean proves the transfer from an explicit estimate. The paper derives that estimate under Dirichlet GRH.
 
@@ -30,7 +30,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 
 ## 中文索引
 
-- [A 序列的倒数和超过 2.0661062616](paper/a-sequence/README.zh.md) · 含杨仕椿原问题、两种构造和独立复算。
+- [A 序列的倒数和超过 2.0661062616](paper/a-sequence/README.zh.md) · 含高倒数和构造、超过 2.0660 的 326 项短见证和独立复算。
 - [固定素数分组与同时哥德巴赫表示](paper/thin-primes/README.zh.md) · 分组、计数已经形式化，解析估计见正文。
 - [用固定的 Sidon 素数集寻找小素加数](paper/sidon-banks/README.zh.md) · 选取与例外界已形式化，论文的解析输入以 Dirichlet 广义黎曼猜想为前提。
 

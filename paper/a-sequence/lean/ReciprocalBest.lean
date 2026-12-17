@@ -6,9 +6,10 @@ public import Mathlib
 # An A-sequence with reciprocal sum exceeding 2.0661062616
 
 The question on page 755 of S. C. Yang (2009) asks for a reciprocal sum
-above 2.066. The small certificate in `yang_prefix` and the extension in
-`yang_question` suffice for that question. The longer construction gives
-`erdos_partial`, a lower bound for the supremum in Erdős problem 876.
+above 2.066. The compact witness in `witness326` and its completion
+`compact_answer` use spacing 46515. The larger construction uses
+spacing 52566 and gives `erdos_partial`, a lower bound for the supremum
+in Erdős problem 876. Its first 428 terms also answer Yang's question.
 
 The two main combinatorial lemmas are `add_rows` and `lift_gaps`.
 All numerical certificates are checked by reduction in the kernel.
@@ -672,8 +673,144 @@ theorem yang_question : Goal 2.066 :=
 
 end Short
 
+section Compact
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 4000000
+
+/-- The compact witness uses five complete rows and 37 terms of the sixth. -/
+def seq326 : List ℕ :=
+  [1,2,4,8] ++ (List.range 55).map (fun i => 24*(i+1)+1) ++
+    (List.range 6).flatMap (fun r =>
+      (List.range (if r = 5 then 37 else 46)).map (fun j => 46515*(r+1)+1081+24*j))
+
+def compactSet : Finset ℕ := seq326.toFinset
+
+/-- Bit s records a reachable sum. No future query exceeds 281035. -/
+def runCheck : List ℕ → ℕ → Bool
+  | [], _ => true
+  | x::xs, s => !s.testBit x && runCheck xs ((s ||| (s <<< x)) % (2^281036))
+
+lemma checkedBits : runCheck seq326 1 = true := by decide +kernel
+lemma checkedIncreasing : seq326.Pairwise (· < ·) := by decide +kernel
+lemma checkedBounds : seq326.all (fun a => 0 < a ∧ a < 281036) = true := by decide +kernel
+lemma compactNodup : seq326.Nodup := checkedIncreasing.imp (fun h => ne_of_lt h)
+
+lemma runCheck_sound (P : Finset ℕ) (xs : List ℕ) (s : ℕ)
+    (hb : ∀ x ∈ xs, x < 281036) (ho : xs.Pairwise (· < ·))
+    (hi : ∀ T : Finset ℕ, T ⊆ P → (∑ y ∈ T, y) < 281036 → s.testBit (∑ y ∈ T, y) = true)
+    (hc : runCheck xs s = true) :
+    ∀ x ∈ xs, ∀ T : Finset ℕ, T ⊆ P ∪ xs.toFinset →
+      (∀ y ∈ T, y < x) → (∑ y ∈ T, y) ≠ x := by
+  induction xs generalizing P s with
+  | nil => simp
+  | cons a xs ih =>
+    simp only [runCheck, Bool.and_eq_true, Bool.not_eq_true'] at hc
+    obtain ⟨ha,ht⟩ := List.pairwise_cons.mp ho
+    intro x hx T hT hlt
+    rcases List.mem_cons.mp hx with rfl|hx
+    · have hsub : T ⊆ P := by
+        intro y hy
+        apply (mem_union.mp (hT hy)).resolve_right
+        intro he
+        have := hlt y hy
+        rcases List.mem_cons.mp (List.mem_toFinset.mp he) with he|he
+        · omega
+        exact (ha y he).not_ge this.le
+      intro he
+      have hbit := hi T hsub (he ▸ hb x List.mem_cons_self)
+      rw [he,hc.1] at hbit
+      contradiction
+    have hinv (U : Finset ℕ) (hU : U ⊆ insert a P) (hu : (∑ y ∈ U, y) < 281036) :
+        ((s ||| (s <<< a)) % (2^281036)).testBit (∑ y ∈ U, y) = true := by
+      rw [Nat.testBit_mod_two_pow,Nat.testBit_or,Nat.testBit_shiftLeft]
+      by_cases hm : a ∈ U
+      · have hsub : U.erase a ⊆ P := fun y hy =>
+          (mem_insert.mp (hU (mem_erase.mp hy).2)).resolve_left (mem_erase.mp hy).1
+        have he := sum_erase_add _ (fun y => y) hm
+        have hv := hi _ hsub (by omega)
+        rw [← he]
+        simp [hv,show (∑ y ∈ U.erase a, y)+a < 281036 by omega]
+      have hsub : U ⊆ P := by
+        intro y hy
+        exact (mem_insert.mp (hU hy)).resolve_left (by rintro rfl;contradiction)
+      simp [hu,hi U hsub hu]
+    apply ih (insert a P) _ (fun y hy => hb y (List.mem_cons_of_mem _ hy)) ht hinv hc.2 x hx T _ hlt
+    simpa [union_insert,insert_union] using hT
+
+theorem compactFree : Free compactSet := by
+  intro x hx T hT he
+  apply runCheck_sound ∅ seq326 1 _ checkedIncreasing _ checkedBits x (List.mem_toFinset.mp hx) T _ he
+  · intro y hy
+    have h := List.all_eq_true.mp checkedBounds y hy
+    simpa using (show 0 < y ∧ y < 281036 by simpa using h).2
+  · intro U hU _
+    rw [subset_empty.mp hU]
+    simp
+  simpa [compactSet] using hT
+
+lemma compactCard : compactSet.card = 326 := by
+  rw [compactSet,List.toFinset_card_of_nodup compactNodup]
+  decide +kernel
+
+lemma compactTotal : (∑ x ∈ compactSet, x) + 1 = 42887522 := by
+  rw [compactSet,List.sum_toFinset _ compactNodup]
+  decide +kernel
+
+def before326 := (seq326.take 325).toFinset
+
+lemma compactWeight : (∑ x ∈ compactSet, wt x) = 206600070813661 := by
+  rw [compactSet,List.sum_toFinset _ compactNodup]
+  decide +kernel
+
+lemma wt_upper (x : ℕ) : (scale : ℝ) * (1 / (x : ℝ)) ≤ (wt x : ℝ) + 1 := by
+  rcases eq_or_ne x 0 with rfl|hx
+  · simp [wt]
+  rw [← mul_div_assoc,mul_one,div_le_iff₀ (by positivity)]
+  have h : scale ≤ (scale / x + 1) * x := by
+    have := Nat.mod_add_div scale x
+    have := Nat.mod_lt scale (by omega : 0 < x)
+    rw [add_mul,one_mul,mul_comm]
+    omega
+  exact_mod_cast h
+
+theorem before_crossing : before326.card = 325 ∧
+    (∑ x ∈ before326, 1 / (x:ℝ)) < 2.066 := by
+  have hn : (seq326.take 325).Nodup := compactNodup.take
+  have hp : before326.card = 325 := by
+    rw [before326,List.toFinset_card_of_nodup hn]
+    decide +kernel
+  have hb : (∑ x ∈ before326, wt x) = 206599714986096 := by
+    rw [before326,List.sum_toFinset _ hn]
+    decide +kernel
+  have he : (∑ x ∈ before326, (wt x : ℝ)) = 206599714986096 := by exact_mod_cast hb
+  have h := sum_le_sum (s:=before326) (fun x _ => wt_upper x)
+  rw [← mul_sum,sum_add_distrib,he,sum_const,hp,nsmul_eq_mul,mul_one] at h
+  unfold scale at h
+  push_cast at h
+  exact ⟨hp,by linarith only [h]⟩
+
+theorem witness326 : compactSet.card = 326 ∧ Free compactSet ∧
+    (2.066 : ℝ) < ∑ x ∈ compactSet, 1 / (x:ℝ) := by
+  refine ⟨compactCard,compactFree,?_⟩
+  have h : (206600070813661 : ℝ) = ∑ x ∈ compactSet, (wt x : ℝ) := by
+    exact_mod_cast compactWeight.symm
+  have w := h.le.trans (sum_le_sum fun x _ => wt_bound x)
+  rw [← mul_sum] at w
+  unfold scale at w
+  push_cast at w
+  linarith only [w]
+
+theorem compact_answer : Goal 2.066 :=
+  @extend compactSet compactFree 2.066 witness326.2.2
+
+end Compact
+
 end ReciprocalBlocks
 
 #print axioms ReciprocalBlocks.erdos_partial
 #print axioms ReciprocalBlocks.yang_prefix
 #print axioms ReciprocalBlocks.yang_question
+#print axioms ReciprocalBlocks.before_crossing
+#print axioms ReciprocalBlocks.witness326
+#print axioms ReciprocalBlocks.compact_answer

@@ -26,6 +26,21 @@ def floors(values, scale):
 base = [1,2,4,8]
 first = base + rows(24,1,55,[0])
 offsets = [24*j for j in range(46)]
+compact = first + rows(46515,1081,6,offsets)[:267]
+assert compact == sorted(set(compact)) and len(compact) == 326
+assert max(compact) == 281035 and sum(compact)+1 == 42887522
+check_direct(compact)
+for m, d, rate, peak in [(6,46515,2065,10565), (9,52566,1993,16616)]:
+    excess = sum(max(1081 + x - rate*i, 0) for i in range(1,m+1) for x in offsets)
+    assert rate*(m-1)+excess == peak == sum(1081+x for x in offsets[-(m-1):])
+    assert sum(first)+peak == d+1081-1
+a, b = (floors(compact[:j],10**14) for j in (325,326))
+assert (a,b) == (206599714986096,206600070813661)
+assert a+325 < 2066*10**11 < b
+# A higher resolution check of both inequalities.
+assert floors(compact,10**22) == 20660007081382546965552
+assert floors(compact[:-1],10**22)+325 == 20659971498625950812373
+print("Compact witness: strict crossing at 326, tail seed", sum(compact)+1)
 b = rows(52566,1081,9,offsets)
 second = first + b
 assert sum(first)==37030 and sum(second)==109519744

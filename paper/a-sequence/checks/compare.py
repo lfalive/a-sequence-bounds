@@ -66,10 +66,26 @@ for seq, value in ((yang, y), (extended, e)):
     assert total < Fraction("2.066")
     print(f"{len(seq)} terms plus all powers from 2^{exponent}:", enclosure(total))
 
+# With five rows and the beginning of the sixth, spacing 46515 suffices.
+# Decreasing it by one makes the first entry of row six representable.
+d = 46514
+assert sum(shared) + sum(d + 1081 + 24*j for j in range(41, 46)) == 6*d + 1081
+compact = shared + [46515*(t//46+1) + 1081 + 24*(t%46) for t in range(267)]
+check_admissible(compact)
+assert len(compact) == 326 and compact[-1] == 281035
+assert sum(compact) == 42887521
+threshold = Fraction(1033, 500)
+c325, c326 = reciprocal(compact[:-1]), reciprocal(compact)
+assert c325 < threshold < c326
+assert int(c325 * 10**18) == 2065997149862595081
+assert int(c326 * 10**18) == 2066000708138254696
+print("Compact witness, first 325 terms:", enclosure(c325))
+print("Compact witness, 326 terms:", enclosure(c326))
+print("Compact witness with tail:", enclosure(c326 + Fraction(2, sum(compact)+1)))
+
 second = shared + [52566*i + 1081 + 24*j
                    for i in range(1, 10) for j in range(46)]
 check_admissible(second)
-threshold = Fraction(1033, 500)
 cross = next(i for i, subtotal in enumerate(
     accumulate(Fraction(1, x) for x in second), 1) if subtotal > threshold)
 prefix = second[:cross]
@@ -77,9 +93,9 @@ assert len(prefix) == 428 and prefix[-1] == 474175
 assert sum(prefix) == 88157029
 assert sum(10**14 // x for x in prefix) == 206600007068466
 assert reciprocal(prefix[:-1]) < threshold < reciprocal(prefix)
-print("Our 427-term prefix:", enclosure(reciprocal(prefix[:-1])))
-print("Our 428-term prefix:", enclosure(reciprocal(prefix)))
-print("Our 473-term prefix:", enclosure(reciprocal(second)))
+print("Higher sum, 427-term prefix:", enclosure(reciprocal(prefix[:-1])))
+print("Higher sum, 428-term prefix:", enclosure(reciprocal(prefix)))
+print("Higher sum, 473-term prefix:", enclosure(reciprocal(second)))
 
 # Enclose the full series by integer division at scale 10^32. Its admissibility
 # is proved in Lean and cross-checked separately by verify.py.

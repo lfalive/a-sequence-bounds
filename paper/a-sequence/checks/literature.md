@@ -21,8 +21,10 @@ Both constructions begin with 1, 2, 4, 8 and the 55 terms $24i+1$ for $1\le i\le
 | Yang, equation (6) | 150 | 2.065436491215958411 |
 | Yang, concluding remark | 196 | 2.065445162567071020 |
 | Concluding remark followed by every power of two from $2^{28}$ | infinite | 2.065445170017651617 |
-| Our short prefix before its last term | 427 | 2.065997961760749042 |
-| Our short prefix | 428 | 2.066000070686778462 |
+| Compact witness before its last term | 325 | 2.065997149862595081 |
+| Compact witness, spacing 46515 | 326 | 2.066000708138254696 |
+| Higher sum, spacing 52566 | 427 | 2.065997961760749042 |
+| Higher sum, spacing 52566 | 428 | 2.066000070686778462 |
 | Our first two families plus seed | 473 | 2.066094862049812128 |
 | Our full construction including tail | infinite | 2.066106267301746877 |
 

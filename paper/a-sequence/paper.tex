@@ -11,7 +11,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\color{teal} A-SEQUENCES \enspace / \enspace RECIPROCAL SUMS}
 \fancyhead[R]{\small\sffamily\color{navy} lfalive}
-\fancyfoot[L]{\small\sffamily\color{navy} Preprint \enspace / \enspace 17 December 2026}
+\fancyfoot[L]{\small\sffamily\color{navy} Preprint \enspace / \enspace 18 December 2026}
 \fancyfoot[R]{\small\sffamily\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{theorem}{Theorem}
@@ -31,16 +31,15 @@ exceeding \(2.0661062616\)\par}
 \medskip
 {\large lfalive}\par
 \smallskip
-{\small 17 December 2026}
+{\small 18 December 2026}
 \end{center}
 \begin{abstract}
-Yang asked in 2009 whether an A-sequence can have reciprocal sum greater
-than \(2.0660\). We give an affirmative answer. A prefix of 428 terms already
-exceeds this threshold. A longer construction gives an infinite A-sequence
-with reciprocal sum greater than \(2.0661062616\). The construction adds
-rows of integers whose offsets have differences outside the subset sums
-of the preceding terms. A bound on seven exceptional residues allows
-a shorter row spacing. Both bounds are formalized in Lean~4.
+We construct an infinite A-sequence with reciprocal sum greater than
+\(2.0661062616\). A second construction exceeds \(2.0660\) in just 326 terms,
+answering a question of Yang. Both constructions share 59 terms. They
+use different spacings for subsequent rows, with the spacing determined by
+the largest residue sum at a fixed row-index budget. Lean~4 verifies both
+bounds and the first crossing for the shorter witness.
 \end{abstract}
 \head{The question and the two examples}
 An \emph{A-sequence} is a strictly increasing sequence of positive integers in
@@ -56,27 +55,29 @@ question \cite[p.~755]{yang} asks whether the reciprocal sum can exceed
 supremum of such sums \cite{erdos}.
 
 \begin{theorem}\label{thm}
-There is an admissible set of 428 terms with reciprocal sum exceeding
+There is an admissible set of 326 terms with reciprocal sum exceeding
 \(2.0660\). There is also an infinite A-sequence \(A\) for which
 \[
                2.0661062616 < \rec A < \infty .
 \]
 \end{theorem}
-Here are the terms. All indices are integers and range independently.
+Both examples start with \(E=\{1,2,4,8\}\cup\{24i+1:1\le i\le55\}\).
+Write \(R_D(i,j)=Di+1081+24j\). All indices below are integers.
+
+\paragraph{The higher sum.}
+Adjoin to \(E\) the two families
 \begin{align*}
- E_0&=\{1,2,4,8\},\\
- B_1&=\{24i+1:1\le i\le55\},\\
- B_2&=\{52566i+1081+24j:1\le i\le9,\ 0\le j\le45\},\\
- B_3&=\{140150272i+369043+52566k+24j:\\
-    &\hspace{34mm}1\le i\le43,\ 0\le k\le7,\ 0\le j\le45\}.
+ B&=\{R_{52566}(i,j):1\le i\le9,\ 0\le j\le45\},\\
+ C&=\{140150272i+369043+52566k+24j:\\
+    &\hspace{30mm}1\le i\le43,\ 0\le k\le7,\ 0\le j\le45\}.
 \end{align*}
-Put \(E_i=E_{i-1}\cup B_i\) for \(1\le i\le3\). The short example \(F\)
-consists of \(E_1\), the first eight rows of \(B_2\), and the first entry
-\(474175\) of row nine. For the long example, put
-\[
- A=E_3\cup\{T2^j:j\ge0\},\qquad T=1+\tot{E_3}=48799103007297.
-\]
-The cutoff after 428 terms is specific to this construction. We do not claim it is optimal.
+Put \(H=E\cup B\cup C\). For \(T=1+\tot H=48799103007297\), take
+\(A=H\cup\{T2^j:j\ge0\}\).
+
+\paragraph{A 326-term witness above 2.0660.}
+Use \(D=46515\). Adjoin to \(E\) five full rows \(R_D(i,j)\) with
+\(1\le i\le5,\ 0\le j\le45\), then \(R_D(6,j)\) for \(0\le j\le36\).
+Call this set \(F\). The last term is \(281035\). We make no claim that this length is minimal.
 \newpage
 \head{Two lemmas for adjoining rows}
 Say that a finite nonempty set \(L\) of nonnegative integers is \emph{safe}
@@ -145,76 +146,71 @@ excesses gives
  r\le\lambda q+
  \sum_{i=1}^{m}\sum_{z\in L}\max\{0,b+z-\lambda i\}.
 \]
-For the second step, the choice \(\lambda=1993\) makes this bound exact at
-the largest permitted budget. This explains why a bound using only the
-largest residue would waste space.
+For the rows \(R_D\) with \(m=6\) or \(9\), set \(\lambda\) equal to the \((m-1)\)-st largest
+residue in row one. Its \(m-1\) largest entries attain the bound at \(q=m-1\).
 \newpage
 \head{Verification of the examples}
-\paragraph{First step.}
-The seed \(E_0\) is admissible by binary expansion. It has sum 15 and
-admits the safe set \(\{0\}\). Use \(D=24,\ b=1,\ m=55\). The selection
-size is \(r\), and the row indices are distinct. Summing the deficits
-below 10 gives \(10r-q\le 9+\cdots+1=45\). Thus \(q<55\) implies
-\(r\le9\), while \(q<45\) implies \(r\le8\). Since \(15+9<25\) and
-\(15+8+1=24\), Lemmas~\ref{add} and~\ref{lift} give admissibility of
-\(E_1\) and safety of the 46 offsets \(24j\) for \(0\le j\le45\).
+\paragraph{The common 59 terms.}
+The seed \(\{1,2,4,8\}\) is admissible by binary expansion. It has sum
+15 and admits the safe set \(\{0\}\). Use \(D=24,\ b=1,\ m=55\).
+The selection size is \(r\), and the row indices are distinct. Summing
+the deficits below 10 gives \(10r-q\le9+\cdots+1=45\). Thus \(q<55\)
+implies \(r\le9\), while \(q<45\) implies \(r\le8\). Since \(15+9<25\)
+and \(15+8+1=24\), Lemmas~\ref{add} and~\ref{lift} give admissibility
+of \(E\) and safety of the 46 offsets \(24j\), \(0\le j\le45\).
 
-\paragraph{Second step.}
-Here \(\tot{E_1}=37030,\ D=52566,\ b=1081,\ m=9\). Residues range from
-1081 to 2161. In row \(i\) a residue can exceed \(1993i\) only for
-\(i=1\) and \(39\le j\le45\). The total excess of these seven entries
-is \(24(1+\cdots+7)=672\). Consequently
+\paragraph{Why the two spacings differ.}
+Here \(\tot E=37030\), \(b=1081\), and the residues run from 1081 to
+2161 in steps of 24. For \(q<m\), the bound on the preceding page gives
 \[
- r\le1993q+672,\qquad
- q<9\ \Longrightarrow\ \tot{E_1}+r\le37030+8(1993)+672=53646<D+b .
+ r\le\lambda(m-1)+24\sum_{j=1}^{m-2}j=:U_m .
 \]
-This proves admissibility of \(E_2\), hence also of \(F\).
-The eight largest residues in row one attain \(r=16616\).
-Indeed, if we reduced just this spacing to \(D'=52565\), those eight
-terms together with all of \(E_1\) would sum to
-\(8D'+16616+37030=9D'+1081\), the first term of row nine.
-If \(q<7\), at most six terms are selected, and
-\(37030+6(2161)+1081=51077<D\).
-Lemma~\ref{lift} with \(K=7\) gives the 368 safe offsets \(52566k+24j\)
-used in \(B_3\).
-
-\paragraph{Third step.}
-Now \(\tot{E_2}=109519744,\ D=140150272,\ b=369043,\ m=43\).
-The largest offset is 369042. For \(q<43\) we have
-\[
- \tot{E_2}+r\le109519744+42(738085)=140519314<D+b .
-\]
-This proves admissibility of \(E_3\). Each appended term \(T2^j\) is one
-more than the sum of all earlier terms, and the reciprocal tail sums to \(2/T\).
-
-\paragraph{Numerical certificates.}
-Set \(M=10^{14}\), \(w(x)=\floor{M/x}\). Integer division gives the following table. Only the last row
-uses an underestimate, obtained by replacing every denominator in each
-row of \(B_3\) by the largest one there.
+Only the \(m-2\) largest entries in row one have positive excess.
 \begin{center}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Set & Terms & Lower bound on total weight\\
+Construction & \(m\) & \(\lambda\) & \(U_m\) & \(\tot E+U_m\) & \(D\)\\
 \midrule
-\(E_1\) & 59 & \(206365980646812\)\\
-\(F\setminus E_1\) & 369 & \(233815529052+210892602\)\\
-\(B_2\) & 414 & \(243505557934\)\\
-\(B_3\) & 15824 & \(368\sum_{i=1}^{43}w(140150272i+738085)=1139959120\)\\
+Short witness & 6 & 2065 & 10565 & 47595 & 46515\\
+Higher sum & 9 & 1993 & 16616 & 53646 & 52566\\
 \bottomrule
 \end{tabular}
 \end{center}
-Since \(w(x)/M\le 1/x\), the first two rows give
-\(\rec F\ge 206600007068466/M>2.0660\).
-The first, third and fourth give
-\(\rec A\ge206610626163866/M>2.0661062616\).
-This proves Theorem~\ref{thm}. The same doubling rule also extends
-\(F\) on its own to an infinite example with first tail term \(88157030\).
+In both cases \(D=\tot E+U_m-b+1\). Lemma~\ref{add} proves admissibility
+for all \(m\) rows and hence for the truncated sixth row of \(F\).
+For \(D'=D-1\), the \(m-1\) largest entries of row one together with
+all of \(E\) sum to \((m-1)D'+U_m+\tot E=mD'+b\), the first entry of
+row \(m\). This explains why reducing either spacing by one fails.
 
+\paragraph{The last family and the tails.}
+For \(B\), \(q<7\) gives \(37030+6(2161)+1081=51077<52566\).
+Lemma~\ref{lift} with \(K=7\) gives 368 safe offsets \(52566k+24j\)
+for \(E\cup B\). Their maximum is 369042. In \(C\), \(q<43\) gives
+\[
+ \tot{E\cup B}+r\le109519744+42(738085)=140519314<140150272+369043 .
+\]
+Lemma~\ref{add} now applies to \(H\). For either \(H\) or \(F\), append
+the successive doubles of its sum plus one, beginning with \(48799103007297\)
+or \(42887522\), respectively. Each term exceeds the preceding sum by one.
+The tail beginning at \(T\) contributes \(2/T\).
+
+\paragraph{Integer certificates.}
+Let \(M=10^{14}\) and \(w(x)=\floor{M/x}\). For \(F\), summing \(w\)
+gives \(206600070813661\). Without the last term the total is
+\(206599714986096\). Even after adding 325 it is below \(2.0660M\).
+Since \(w(x)\le M/x<w(x)+1\), the first crossing is at term 326.
+For \(H\), use the largest denominator in each row of \(C\) to obtain
+\begin{align*}
+ M\rec A&\ge206365980646812+243505557934+
+   368\sum_{i=1}^{43}w(140150272i+738085)\\
+ &=206610626163866>2.0661062616M .
+\end{align*}
+This proves Theorem~\ref{thm}.
 \newpage
 \head{Comparison and reproducibility}
 \paragraph{Yang's two finite examples.}
 The concluding remark of \cite{yang} gives a larger example than the one in the abstract. Equation~(6) uses 150 terms, namely our common
-set \(E_1\) and the two rows
+set \(E\) and the two rows
 \[
  38257+24j\quad(1\le j\le46),\qquad
  75504+24k\quad(1\le k\le45).
@@ -228,9 +224,11 @@ Construction & Terms & Reciprocal sum\\
 \midrule
 Yang, equation (6) & 150 & \(2.065436491215958411\)\\
 Yang, concluding remark & 196 & \(2.065445162567071020\)\\
-\(F\) without its last term & 427 & \(2.065997961760749042\)\\
-\(F\) & 428 & \(2.066000070686778462\)\\
-\(E_2\) & 473 & \(2.066094862049812128\)\\
+\(F\) without its last term & 325 & \(2.065997149862595081\)\\
+\(F\), spacing 46515 & 326 & \(2.066000708138254696\)\\
+\(A\), first 427 terms & 427 & \(2.065997961760749042\)\\
+\(A\), first 428 terms & 428 & \(2.066000070686778462\)\\
+\(E\cup B\) & 473 & \(2.066094862049812128\)\\
 \(A\), including its tail & \(\infty\) & \(2.066106267301746877\)\\
 \bottomrule
 \end{tabular}
@@ -238,22 +236,24 @@ Yang, concluding remark & 196 & \(2.065445162567071020\)\\
 The 196 terms sum to \(249267266\). If one appends all powers of two
 strictly larger than this, the added reciprocal sum is \(2^{-27}\).
 Even this completion has reciprocal sum below \(2.0660\). This comparison
-concerns the indicated completion only. The theorem answers Yang's question
-without determining the supremum or establishing priority.
+concerns the indicated completion only. The two spacings give different first crossings. At spacing 52566
+the first term of row nine, 474175, takes the sum above 2.0660.
+We make no priority claim.
 
 \paragraph{Verification.}
-The Lean source file is \texttt{ReciprocalBest.lean}. Its theorems
-\texttt{yang\_prefix} and \texttt{yang\_question} verify the short prefix
-and its infinite extension. The theorem \texttt{erdos\_partial} verifies
-the longer construction and the bound \(2.0661062616\).
-Both certificates use ordinary kernel reduction. The repository fixes the
-Lean and Mathlib versions.
+In \texttt{ReciprocalBest.lean}, \texttt{witness326} and
+\texttt{before\_crossing} certify the two sides of the threshold for \(F\).
+A bit set records subset sums of the terms already read. On reading \(x\),
+check that bit \(x\) is clear, then take the union with a copy shifted by
+\(x\). Sums above \(281035\) cannot enter a later query. The theorem
+\texttt{compact\_answer} applies the infinite extension. For \(A\),
+\texttt{yang\_prefix} verifies the 428-term prefix and
+\texttt{erdos\_partial} proves the bound in the title.
 
-The separate script \texttt{scripts/compare.py} uses rational arithmetic
-for the finite examples in the table. For the full sum it rounds down
-each of the 16297 reciprocals and \(2/T\) at scale \(10^{32}\), with
-total error below \(16298\cdot10^{-32}\). The digits beyond the formal
-bound are numerical checks.
+The scripts in \texttt{checks/} use exact fractions for finite comparisons
+and integer arithmetic for the certificates. For \(\rec A\), rounding each
+of the 16297 reciprocals and \(2/T\) down at scale \(10^{32}\) gives total
+error below \(16298\cdot10^{-32}\). Extra digits are numerical checks.
 
 \begin{thebibliography}{9}
 \setlength{\itemsep}{2pt}
