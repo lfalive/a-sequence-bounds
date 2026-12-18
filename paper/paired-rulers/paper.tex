@@ -1,0 +1,226 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Extending two Golomb rulers with prescribed row sums},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace PAIRED RULERS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note \enspace / \enspace 18 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Bad}{\mathcal B}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Extending two Golomb rulers\\[3pt]with prescribed row sums\par}
+\medskip
+{\large lfalive}\hfill{\small 18 December 2026}
+\medskip
+
+\textbf{Abstract.}
+Given two columns of $d$ marks, each with distinct positive differences, we
+ask how many ways of splitting a prescribed total can fail to extend both
+columns. For distinct nonzero even offsets of the old row sums from the
+new total, we determine the exact worst-case count. The saving over two
+independent counts equals the number of unordered pairs of offsets whose
+sum is an offset or zero, with repetitions allowed. We give extremizers
+and optimize the saving for one-sided and two-sided placements.
+
+\section*{1\enspace The extension problem}
+A column is a \emph{Golomb ruler} if its marks are distinct and the distances
+between its unordered pairs of distinct marks are all different. Equivalently,
+the marks form a Sidon set, meaning that their unordered two-term sums,
+including doubles, are distinct. Rearranging an equality of two sums gives
+the distance formulation. For background on Sidon sequences see
+O'Bryant~\cite{obr}. Greedy constructions for other linear forms are studied
+in~\cite{greedy}. We couple two ordinary Sidon conditions by a prescribed sum.
+
+Fix a set $R=\{r_1,\ldots,r_d\}$ of distinct nonzero even integers. Let $N$
+be a positive even integer and let $u_j,v_j$ be positive integers with
+\[
+                  u_j+v_j=N+r_j \qquad (1\le j\le d).
+\]
+Assume both columns are rulers. There is no restriction on coincidences
+between columns. Write $\Bad$ for the integers $0<x<N$ for which appending
+$(x,N-x)$ destroys at least one ruler. Put
+\[
+ C(R)=\#\{(a,b)\mid 1\le a\le b\le d,\quad r_a+r_b\in R\cup\{0\}\}.
+\]
+
+\begin{thm}\label{main}
+For every such pair of rulers,
+$\lvert\Bad\rvert\le d^3+d-C(R)$.
+For each fixed $R$ equality holds for some $N$ and some pair of rulers.
+Thus a list of $d^3+d-C(R)+1$ distinct first marks in $(0,N)$ always
+permits an extension. This uniform list threshold is sharp.
+\end{thm}
+
+For $R=\{2,4,\ldots,2d\}$ one saves $\floor{d^2/4}$ choices. For example,
+at $d=26$ the two separate counts give $17\,602$, whereas the exact
+worst case is $17\,433$. The theorem concerns unrestricted integer lists.
+It makes no assertion that a particular prime list has the required size.
+
+\newpage
+\section*{2\enspace Counting the collisions}
+\textbf{Proof of Theorem~\ref{main}, upper bound.}
+For a column $w$ whose old marks form a ruler, an integer $y$ fails to
+extend it precisely when it is one of the following values, retaining
+only integral values.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Cause & Value & Number of expressions\\
+\midrule
+Repetition & $w_a$ & $d$\\
+Equal sum with $2y$ & $(w_a+w_b)/2,\ a<b$ & $\binom d2$\\
+Equal sum with $y+w_c$ & $w_a+w_b-w_c,\ a\le b,\ c\notin\{a,b\}$ &
+$d\binom d2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, if $y$ is new, an equality between two sums each involving $y$
+is trivial. Comparing a sum involving $y$ with an old sum gives the last
+two rows. Conversely, each displayed value either repeats a mark or produces
+such an equality.
+
+Call each indexed expression a form $F$. Their number is $B=(d^3+d)/2$.
+All have coefficients summing to one. Apply the same list of forms to both
+columns. The first excludes $x=F(u)$ and the second excludes
+\[
+             x=N-F(v)=F(u)-F(r).                    \tag{1}
+\]
+Even offsets and an even $N$ ensure that corresponding expressions have
+the same integrality status. When $F(r)=0$ the two exclusion rules coincide.
+Even if that common value is inadmissible, the two rules together contribute
+at most one integer. Each other form contributes at most two.
+
+No repetition form vanishes on $r$. A midpoint vanishes precisely for
+a pair of opposite offsets. For a third-row form, vanishing means
+$r_a+r_b=r_c$. Each such pair determines a unique $c$, distinct from
+$a,b$ because all offsets are nonzero. This also handles $a=b$.
+The two counts are disjoint and total $C(R)$. Hence
+$|\Bad|\le 2B-C(R)$.
+
+\medskip
+\textbf{Example.} Take $R=\{2,4,6\}$. The identities $2+2=4$ and
+$2+4=6$ account for exactly two forced duplicates. For the second,
+the obstruction $x=u_1+u_2-u_3$ is identical to
+$x=N-(v_1+v_2-v_3)$. The resulting upper bound is $28$.
+With $R=\{-2,2,4\}$ there are three duplicates, one from the opposite
+pair and two from sums in $R$.
+
+\newpage
+\section*{3\enspace A construction attaining the bound}
+For $d=0$ the claim is immediate. Otherwise set
+\[
+ R_*=\max_j |r_j|,\quad L=100(R_*+1),\quad K=10L\,10^d,\quad N=2K,
+ \qquad
+\]
+\vspace{-1em}
+\[
+                 u_j=K+L\,10^j,\qquad v_j=K-L\,10^j+r_j.
+\]
+These marks are positive integers. Let $t=(10^1,\ldots,10^d)$.
+A nonzero vector of integer coefficients of absolute value at most six
+has nonzero dot product with $t$. The term at the largest occupied index
+dominates the sum of all smaller terms, since
+$6\sum_{j<m}10^j<10^m$.
+
+It follows that the unordered sums $t_a+t_b$ are distinct. Hence $u$
+is a ruler. Distinct unordered sums of the unperturbed second column
+$K-Lt_j$ differ by at least $L$. The perturbations change a difference
+of sums by at most $4R_*<L$, so $v$ is also a ruler.
+
+Distinct indexed forms in the table have distinct coefficient vectors.
+A third-row form has a unique negative coordinate, and its positive
+coordinates specify the unordered pair, including multiplicity.
+Midpoints and repetitions have no negative entries and have different
+support sizes. Twice the difference of two coefficient vectors has
+integer entries of absolute value at most six, as the coordinates of
+each form lie in $[-1,2]$ and have a common denominator two.
+Consequently the centers $F(u)=K+L F(t)$ of distinct forms are separated
+by at least $L/2$.
+
+Each $F(u)$ and $F(v)$ is integral, since all the marks are even.
+The two values in (1) lie within $3R_*$ of their center. The neighborhoods
+of different centers are disjoint because $6R_*<L/2$. All these values
+lie in $(0,N)$ since $3L\,10^d+3R_*<K$. Thus precisely the $C(R)$
+coincidences found on page 2 occur and every excluded value is legal.
+Taking the list to be $\Bad$ proves sharpness. \hfill$\square$
+
+\medskip
+\textbf{Small instances.} The construction gives the following counts.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Number of old rows $d$ & 1 & 2 & 3 & 4 & 8 & 26\\
+\midrule
+Separate counts & 2 & 10 & 30 & 68 & 520 & 17\,602\\
+Consecutive on one side & 2 & 9 & 28 & 64 & 504 & 17\,433\\
+Balanced about zero & 2 & 9 & 27 & 62 & 496 & 17\,349\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{4\enspace Where to place the old rows}
+\begin{cor}\label{placement}
+If $R$ has $p$ positive and $q$ negative offsets, the maximum possible
+saving is
+\[
+             \floor{p^2/4}+\floor{q^2/4}+pq.
+\]
+It is attained by the nonzero even integers from $-2q$ through $2p$.
+For fixed $d=p+q$ the maximum is $\floor{3d^2/8}$.
+\end{cor}
+\begin{proof}
+Sort the positive offsets increasingly. For the $j$th positive offset, pairs
+of positive summands must come from the $j-1$ preceding marks. Distinct
+unordered pairs giving the same sum use disjoint marks, and at most one
+pair is a double. This allows at most $\floor{j/2}$ pairs. Summing gives
+$\floor{p^2/4}$, attained by $2,4,\ldots,2p$. Apply the same argument to
+the absolute values on the negative side. There are $pq$ mixed pairs.
+For the displayed construction all mixed sums are in $R\cup\{0\}$.
+
+The continuous upper bound is
+$(p^2+q^2)/4+pq=d^2/4+pq/2\le 3d^2/8$.
+Taking $p=\floor{d/2}$ and $q=d-p$ gives its floor, as direct substitution
+for $d$ modulo four verifies.
+\end{proof}
+
+\textbf{Sliding windows.}
+Suppose the successive totals form a positive increasing arithmetic
+progression of even integers, and each row comes with a list of admissible
+positive splits. A single sequence of choices can make both columns rulers
+in every block of $d+1$ rows whenever each list has at least
+$d^3+d-\floor{d^2/4}+1$ choices. At each step keep the preceding
+$m=\min(d,\text{number of earlier rows})$ marks. Their offsets are consecutive
+negative multiples of the common difference. Apply Theorem~\ref{main}
+with $m$, using that $m^3+m-\floor{m^2/4}$ increases with $m$.
+This proves a sufficient bound for the sequence problem. Sharpness was
+proved for extending a specified pair of columns.
+
+\textbf{Verification.}
+The accompanying Lean 4 files verify the upper bound for offsets $2j$
+and the corresponding Sidon extension. The general formula, sharpness,
+and placement argument are proved here. The independent Python program
+checks the construction by enumerating forbidden integers.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{obr} K. O'Bryant, \emph{A complete annotated bibliography of work related
+to Sidon sequences}, Electron. J. Combin., DS11 (2004),
+\href{https://doi.org/10.37236/32}{doi:10.37236/32}.
+\bibitem{greedy} Y. C. Cheng, \emph{Greedy Sidon sets for linear forms},
+J. Number Theory \textbf{266} (2025),
+\href{https://doi.org/10.1016/j.jnt.2024.07.010}{doi:10.1016/j.jnt.2024.07.010}.
+\end{thebibliography}
+\end{document}

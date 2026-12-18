@@ -7,16 +7,18 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 | [An A-sequence with reciprocal sum exceeding 2.0661062616](paper/a-sequence/) | [PDF](paper/a-sequence/paper.pdf) · [中文](paper/a-sequence/README.zh.md) | [Lean](paper/a-sequence/lean/) · [Checks](paper/a-sequence/checks/) |
 | [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/) | [PDF](paper/thin-primes/paper.pdf) · [中文](paper/thin-primes/README.zh.md) | [Lean](paper/thin-primes/lean/) · [Checks](paper/thin-primes/checks/) |
 | [A fixed Sidon set of small prime summands](paper/sidon-banks/) | [PDF](paper/sidon-banks/paper.pdf) · [中文](paper/sidon-banks/README.zh.md) | [Lean](paper/sidon-banks/lean/) · [Checks](paper/sidon-banks/checks/) |
+| [Extending two Golomb rulers with prescribed row sums](paper/paired-rulers/) | [PDF](paper/paired-rulers/paper.pdf) · [中文](paper/paired-rulers/README.zh.md) | [Lean](paper/paired-rulers/lean/) · [Checks](paper/paired-rulers/checks/) |
 
 ## Results and scope
 
 - **A-sequence** · A construction with an infinite tail gives the stated lower bound. A 326-term witness exceeds S. C. Yang’s threshold of 2.0660. The [literature notes](paper/a-sequence/checks/literature.md) and exact calculations document the comparison.
 - **Thin partitions** · One labelling of the primes works across overlapping intervals. Lean proves the transfer and counting theorems. The paper supplies the analytic argument for the almost-all application.
 - **Small summands** · A single Sidon set controls both the height and number of representations. Lean proves the transfer from an explicit estimate. The paper derives that estimate under Dirichlet GRH.
+- **Paired rulers** · The exact one-step extension cost depends on additive relations among the row sums. Lean verifies the consecutive one-sided bound. A construction in the paper proves sharpness.
 
 ## Reproduce the proofs
 
-All three libraries share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revision](lake-manifest.json). From the repository root run
+All four libraries share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revision](lake-manifest.json). From the repository root run
 
 ```sh
 lake exe cache get
@@ -24,6 +26,8 @@ lake build
 lake env lean paper/a-sequence/checks/Check.lean
 lake env lean paper/thin-primes/checks/Check.lean
 lake env lean paper/sidon-banks/checks/Check.lean
+lake env lean paper/paired-rulers/checks/Check.lean
+python paper/paired-rulers/checks/extremizers.py
 ```
 
 Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `CITATION.cff`, `lean/` and `checks/`. Each reader’s check restates a result independently of the main theorem’s presentation. The A-sequence checks include two Python scripts. Rebuild any PDF with `tectonic paper/<directory>/paper.tex`.
@@ -33,6 +37,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 - [A 序列的倒数和超过 2.0661062616](paper/a-sequence/README.zh.md) · 含高倒数和构造、超过 2.0660 的 326 项短见证和独立复算。
 - [固定素数分组与同时哥德巴赫表示](paper/thin-primes/README.zh.md) · 分组、计数已经形式化，解析估计见正文。
 - [用固定的 Sidon 素数集寻找小素加数](paper/sidon-banks/README.zh.md) · 选取与例外界已形式化，论文的解析输入以 Dirichlet 广义黎曼猜想为前提。
+- [给定每行总和时，怎样同时延长两把哥隆尺](paper/paired-rulers/README.zh.md) · 精确排除数、达到等号的构造与滑动窗口应用。
 
 ## Citation and previous versions
 

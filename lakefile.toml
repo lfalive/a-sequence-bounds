@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers"]
 
 [[require]]
 name = "mathlib"
@@ -17,3 +17,7 @@ srcDir = "paper/thin-primes/lean"
 [[lean_lib]]
 name = "SidonBanks"
 srcDir = "paper/sidon-banks/lean"
+
+[[lean_lib]]
+name = "PairedRulers"
+srcDir = "paper/paired-rulers/lean"
