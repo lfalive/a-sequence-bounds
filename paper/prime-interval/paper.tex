@@ -1,0 +1,153 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Disjoint prime pairs for 25,000 prescribed sums near a billion},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} COMPUTATIONAL NUMBER THEORY \enspace / \enspace PRIME PAIRS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note \enspace / \enspace 18 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\boxp}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Disjoint prime pairs for 25,000\\[3pt]prescribed sums near a billion\par}
+\medskip
+{\large lfalive}\hfill{\small 18 December 2026}
+\medskip
+
+\textbf{Abstract.} Choose up to 25,000 even targets in a fixed interval of 33,554,432 consecutive even integers. Repetitions are allowed. Each target can be written as a sum of two primes so that all the primes used are distinct and lie in the same prescribed interval. We certify a uniform count by squaring one integer whose base-$2^{26}$ digits record a sieve. A Lean 4 proof checks the sieve, the coefficient bounds and the simultaneous selection.
+
+\section*{1\quad Two finite intervals}
+Let $\boxp$ be the primes in $[486\,539\,265,553\,648\,127]$. Define
+\[
+ R(n)=\#\{p\in\boxp:n-p\in\boxp\}.
+\]
+The order matters. A diagonal pair contributes one. We use the following half-open intervals of integers, restricted to even targets.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& Target interval & $R(n)$ at least & List size\\
+\midrule
+$\A$ & $[1\,006\,632\,960,1\,073\,741\,824)$ & $100\,000$ & $25\,000$\\
+$\B$ & $[989\,855\,744,1\,098\,907\,648)$ & $22\,000$ & $5\,500$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thm}\label{main}
+Both rows hold. For any list of at most the indicated size, with entries in the corresponding interval, one can choose a prime pair for every entry with all endpoints distinct in $\boxp$.
+\end{thm}
+
+For instance, all 25,000 entries may equal $1\,040\,187\,392$. They can also be chosen independently. The statement allows arbitrary dependence among the target values. The prime interval is fixed before the targets are given. No endpoint may reappear, even on the opposite side of another pair.
+
+The classical computation of Oliveira e Silva, Herzog and Pardi verifies existence up to $4\cdot10^{18}$ \cite{empirical}. Here we study multiplicity, a common interval for both primes, and exclusions imposed by earlier choices. We make no claim of priority or of a record for the range of Goldbach verification.
+
+\newpage
+\section*{2\quad From counts to disjoint pairs}
+For a fixed target $n$, the involution $p\mapsto n-p$ pairs the admissible first coordinates. A forbidden prime can rule out at most two first coordinates. This gives a direct selection argument even when successive targets change.
+
+\begin{thm}\label{allocation}
+Let $I$ be a finite set of labels and $n_i$ a target for each label. If $R(n_i)\ge 4|I|$ for all $i$, the labels admit simultaneous representations in $\boxp$ with $2|I|$ distinct endpoints.
+\end{thm}
+
+\begin{proof}
+Process the labels in any order. After $s$ choices let $U$ be the set of $2s$ used primes. For the next target $n$ exclude
+\[
+ U\ \cup\ \{n-u:u\in U\}\ \cup\ \{\lfloor n/2\rfloor\}.
+\]
+The last exclusion prevents equality within a pair. At most $4s+1$ first coordinates have been excluded. Since $s\le |I|-1$, at least three admissible first coordinates remain. Choose any one of them. Its complement is admissible, differs from it, and also avoids $U$. This preserves the count of distinct endpoints at the next step.
+\end{proof}
+
+The same argument tolerates a forbidden set $V$ chosen before the construction. A list of $s$ labels works whenever every count is at least $4s+2|V|$. Indeed, start each step by adding $V$ to the already used endpoints. As an example, the bound for $\A$ permits 24,000 prescribed sums while avoiding any 2,000 primes. This variant follows on paper from the same count.
+
+To prove Theorem~\ref{main}, it remains to verify the two bounds for $R$. We give the details so that one can check precisely which bits certify which even targets.
+
+\section*{3\quad A shifted interval of odd integers}
+Put $u=243\,269\,632$, $C=2u$ and $L=2^{25}$. The odd integers in the prime interval have the form $C+2i+1$, $0\le i<L$. Write $P$ for the set of indices retained by the sieve. It will suffice to prove that every retained integer is prime. Missing a prime can only reduce the lower bound.
+
+For the divisor $d=2j+3$ with $0\le j<92\cdot128$, a multiple occurs precisely when
+\[
+  i\equiv j+1-u\pmod d.
+\]
+In practice the initial index is the least nonnegative residue. A bit string with ones every $d$ positions is shifted left by this index. Taking unions of such masks marks the positions for each batch.
+
+The sieve marks these positions whenever $d\le64$ or $\gcd(d,64!)=1$. It also discards index zero. The divisor test includes every odd prime in this range, and $553\,648\,127<(92\cdot256)^2$. Every odd composite under consideration therefore has a prime divisor on the list.
+
+\newpage
+\section*{4\quad One squaring and five bit tests}
+Write $B=2^{26}$ and $Z=\sum_{i\in P} B^i$. Then
+\[
+ Z^2=\sum_{m=0}^{2L-1} c_m B^m,\qquad
+ c_m=\#\{i\in P:m-i\in P\},
+\]
+where differences in this formula are ordinary integers. Each first index has at most one complement, so $c_m\le L<B$. There is no carry. The associated target is $n=2C+2(m+1)$ and $R(n)\ge c_m$. This is the usual principle of Kronecker substitution \cite{kronecker}.
+
+For a threshold $t$ with $1\le t\le L$, form the biased integer
+\[
+ W_t=Z^2+(L-t)\sum_{m=0}^{2L-1}B^m .
+\]
+Every biased digit is between $0$ and $2L-1=B-1$. Its bit of weight $2^{25}$ is set exactly when $c_m\ge t$. Thus each threshold requires only a masked comparison over the desired lanes.
+
+For a row $(a,b,t)$ below put $m_0=a/2-1$ and $D_b=\sum_{r=0}^{2^b-1}2^{26r}$. The certificate checks the equality
+\[
+  \bigl(W_t\mathbin{\mathrm{shr}}(26m_0+25)\bigr)
+          \mathbin{\mathrm{and}}D_b=D_b .
+\]
+It proves the bound for all even $n$ in $[2C+a,2C+a+2^{b+1})$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$a$ & $b$ & $t$ & Even targets in row\\
+\midrule
+$16\,777\,216$ & 23 & $22\,000$ & $8\,388\,608$\\
+$33\,554\,432$ & 24 & $100\,000$ & $16\,777\,216$\\
+$67\,108\,864$ & 24 & $100\,000$ & $16\,777\,216$\\
+$100\,663\,296$ & 23 & $22\,000$ & $8\,388\,608$\\
+$117\,440\,512$ & 22 & $22\,000$ & $4\,194\,304$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the first central row starts at $m_0=16\,777\,215$. Its last coefficient has index $33\,554\,430$. The next row begins at $33\,554\,431$, so neither the boundary nor the diagonal coefficient requires a special case.
+
+The middle two rows partition $\A$. All five together partition $\B$, covering $54\,525\,952$ even targets. The certified counts and Theorem~\ref{allocation} give both simultaneous bounds in Theorem~\ref{main}.
+
+\newpage
+\section*{5\quad What Lean checks}
+The source is a self-contained Lean library over Mathlib. Its main statements are \texttt{PrimeInterval.simultaneous} and \texttt{simultaneous\_wide}. A separate reader's file spells out the set of admissible first primes and the exact claim for 25,000 labels.
+
+\textbf{Sieve certificate.} The elaborator supplies a candidate bitset. The proof checks its width and checks that it avoids the masks for all 92 batches of 128 divisors. The primality argument uses a least prime factor of a hypothetical divisor. It needs only these exclusions.
+
+\textbf{Packing certificate.} The initial bitset occupies $L$ consecutive positions. After $j$ splitting steps let $h=2^{25-j}$. For $0\le q<2^j$ and $0\le r<h$ the bit with original index $hq+r$ has moved to $26hq+r$. All other positions are clear. To halve a block of width $2h$, keep its lower half and shift its upper half by $25h$. This proves the invariant by induction. At $j=25$ it gives exactly $Z$. Lean checks the five groups of five steps by reduction.
+
+\textbf{Counting certificate.} The same kernel reduction mechanism checks all five tests in Section 4. Theorems \texttt{central} and \texttt{full} translate the Boolean equalities to counts of primes. The construction uses \texttt{decide +kernel} for the large numerical checks. No generated bitset, floating-point transform or external list of primes is assumed correct.
+
+\textbf{Reproduction.} The companion directory includes the Lean sources, a reader's check and a replay program. Large intermediate integers require a raised Lean size limit. See the README for the commands and toolchain. The finite certificate gives no assertion for arbitrarily large targets.
+
+{\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{empirical}
+T. Oliveira e Silva, S. Herzog and S. Pardi.
+\href{https://doi.org/10.1090/S0025-5718-2013-02787-1}{Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$.}
+\emph{Mathematics of Computation} 83 (2014), 2033--2060.
+\bibitem{kronecker}
+D. Harvey.
+\href{https://arxiv.org/abs/0712.4046}{Faster polynomial multiplication via multipoint Kronecker substitution.}
+arXiv:0712.4046.
+\end{thebibliography}
+}
+\end{document}

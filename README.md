@@ -8,6 +8,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 | [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/) | [PDF](paper/thin-primes/paper.pdf) · [中文](paper/thin-primes/README.zh.md) | [Lean](paper/thin-primes/lean/) · [Checks](paper/thin-primes/checks/) |
 | [A fixed Sidon set of small prime summands](paper/sidon-banks/) | [PDF](paper/sidon-banks/paper.pdf) · [中文](paper/sidon-banks/README.zh.md) | [Lean](paper/sidon-banks/lean/) · [Checks](paper/sidon-banks/checks/) |
 | [Extending two Golomb rulers with prescribed row sums](paper/paired-rulers/) | [PDF](paper/paired-rulers/paper.pdf) · [中文](paper/paired-rulers/README.zh.md) | [Lean](paper/paired-rulers/lean/) · [Checks](paper/paired-rulers/checks/) |
+| [Disjoint prime pairs for 25,000 prescribed sums near a billion](paper/prime-interval/) | [PDF](paper/prime-interval/paper.pdf) · [中文](paper/prime-interval/README.zh.md) | [Lean](paper/prime-interval/lean/) · [Checks](paper/prime-interval/checks/) |
 
 ## Results and scope
 
@@ -15,10 +16,11 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 - **Thin partitions** · One labelling of the primes works across overlapping intervals. Lean proves the transfer and counting theorems. The paper supplies the analytic argument for the almost-all application.
 - **Small summands** · A single Sidon set controls both the height and number of representations. Lean proves the transfer from an explicit estimate. The paper derives that estimate under Dirichlet GRH.
 - **Paired rulers** · The exact one-step extension cost depends on additive relations among the row sums. Lean verifies the consecutive one-sided bound. A construction in the paper proves sharpness.
+- **Disjoint prime pairs** · For each of 33,554,432 even targets, Lean certifies at least 100,000 ordered pairs in a single prime interval. Any list of up to 25,000 such targets admits disjoint pairs, including repeated targets.
 
 ## Reproduce the proofs
 
-All four libraries share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revision](lake-manifest.json). From the repository root run
+All five papers share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revision](lake-manifest.json). From the repository root run
 
 ```sh
 lake exe cache get
@@ -30,6 +32,8 @@ lake env lean paper/paired-rulers/checks/Check.lean
 python paper/paired-rulers/checks/extremizers.py
 ```
 
+The [prime interval certificate](paper/prime-interval/) uses large integers. Its standalone build is separate from the default targets. Run `lake env python paper/prime-interval/checks/verify.py --replay` to build and replay it over Mathlib.
+
 Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `CITATION.cff`, `lean/` and `checks/`. Each reader’s check restates a result independently of the main theorem’s presentation. The A-sequence checks include two Python scripts. Rebuild any PDF with `tectonic paper/<directory>/paper.tex`.
 
 ## 中文索引
@@ -38,6 +42,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 - [固定素数分组与同时哥德巴赫表示](paper/thin-primes/README.zh.md) · 分组、计数已经形式化，解析估计见正文。
 - [用固定的 Sidon 素数集寻找小素加数](paper/sidon-banks/README.zh.md) · 选取与例外界已形式化，论文的解析输入以 Dirichlet 广义黎曼猜想为前提。
 - [给定每行总和时，怎样同时延长两把哥隆尺](paper/paired-rulers/README.zh.md) · 精确排除数、达到等号的构造与滑动窗口应用。
+- [为十亿附近的 25,000 个指定偶数分配互不重复的素数对](paper/prime-interval/README.zh.md) · 固定区间中的有序分拆计数和批量选取均由 Lean 核验。
 
 ## Citation and previous versions
 
