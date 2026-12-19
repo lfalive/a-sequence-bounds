@@ -1,0 +1,539 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={A degree multiplicity bound for 2-domination},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} GRAPH THEORY \enspace / \enspace 2-DOMINATION}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 20 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\linespread{1.12}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}A degree multiplicity bound for 2-domination\par}
+\medskip
+{\large lfalive}\hfill{\small 20 December 2026}
+\medskip
+
+\textbf{Abstract.}
+We bound the 2-domination number in terms of the order of a graph,
+the largest multiplicity of a degree and the number of vertices of
+degree at most two. The bound proves Graffiti.pc Conjecture 389a
+when the first quartile of the degree sequence is at least 17.
+We prune a random set in decreasing order of the labels used to
+sample it. Each deletion may leave one exceptional neighbour to be
+repaired later. A conditional correlation estimate accounts for this
+exception, and a transversal bound accounts for shared repairs.
+An integer certificate verifies the constants.
+
+\phead{1}{The bound and the quartile condition}
+
+A set $D$ in a finite simple graph $G$ is \emph{2-dominating} if every
+vertex outside $D$ has at least two neighbours in $D$. Write
+$\gamma_2(G)$ for the minimum size of such a set. Let $G$ be connected
+of order $n>2$ and put
+\[
+ m=\max_d |\{v:\deg v=d\}|,\qquad a=|\{v:\deg v\le2\}|.
+\]
+
+\begin{thm}\label{main}
+With this notation,
+\[
+         \gamma_2(G)<a+0.17541144\,n+6.46792824\,m.
+\]
+\end{thm}
+
+Order the degrees as $d_1\le\cdots\le d_n$ and take
+$q=d_{\lceil n/4\rceil}$. For $4\mid n$ this is the entry $d_{n/4}$
+used in \cite{wow}. We use the ceiling convention of \cite{fc}
+for other orders.
+
+\begin{cor}\label{quartile}
+If $q\ge17$, then $\gamma_2(G)+1\le m(q+a)$.
+\end{cor}
+
+\begin{proof}
+At least $\lceil n/4\rceil$ vertices have degree at most $q$, so
+$n\le4(a+(q-2)m)$. Also $m\ge2$ since the possible degrees are
+$1,\ldots,n-1$. By Theorem~\ref{main},
+\[
+ \gamma_2(G)<1.701646\,a+
+       \big(16.992615+0.701646(q-17)\big)m<m(q+a).
+\]
+Integrality gives the assertion.
+\end{proof}
+
+\newpage\phead{2}{The cost of repairing several vertices}
+
+The proof starts with independent sampling. A vertex left out with
+exactly one selected neighbour needs one more neighbour or must
+itself be added. One addition may meet several such demands. We use
+the following consequence of the Chv\'atal--McDiarmid transversal
+bound \cite{cm,hl}. For uniform sets of even size it is their bound.
+For smaller sets one can pad each with its own new points and
+replace any selected padding point with a member of that set.
+We include the short argument to specify the saving precisely.
+
+\begin{lem}\label{repair}
+Suppose $C_1,\ldots,C_s$ are nonempty sets, each of size at most an
+even integer $k\ge2$. If their union has size at most $L$, they can
+all be met by at most
+\[
+              s-\frac{\sum_i |C_i|-L}{b}
+              \qquad\text{points},\qquad b=3k/2 .
+\]
+\end{lem}
+
+\begin{proof}
+Use the actual union size in place of $L$. If a point occurs in
+$h\ge3$ sets, choose it and remove those sets. This saves $h-1$
+choices compared with choosing separately. The numerator in the
+saving decreases by at most $hk\le(h-1)b$. Repeat until every point
+lies in at most two remaining sets.
+
+Make a loopless multigraph on the remaining sets, with an edge
+for each point in two sets. Its maximum degree is at most $k$ and
+its edge count is the remaining numerator. Let $M$ be a maximum
+matching. The unmatched vertices are independent. For each edge
+$xy\in M$, at most $k$ edges go from $\{x,y\}$ to unmatched vertices.
+If only one end has such edges, use its degree. Otherwise all those
+edges lead to the same unmatched vertex, since two distinct unmatched
+neighbours would give an augmenting path of length three. Use the
+degree of this common neighbour.
+
+The sum of degrees at matched vertices is at most $2k|M|$, and
+that at unmatched vertices is at most $k|M|$. Thus there are at
+most $b|M|$ edges. Using the point on each matching edge saves one
+choice per edge of $M$. Adding the savings proves the lemma.
+\end{proof}
+
+We shall use
+\[
+        k=22,\qquad b=33,\qquad T=2000,\qquad
+        p=360/T,\qquad r=1-p.
+\]
+A vertex is \emph{high} if its degree is at least three. All remaining
+vertices are called low and may be added at a total cost of $a$.
+
+\newpage\phead{3}{Sampling and deletion}
+
+Give each vertex $v$ an independent uniform label $\xi_v$ on $[0,1]$.
+We ignore ties and grid boundaries, which have probability zero.
+Take $S=\{v:\xi_v<p\}$. Among high vertices outside $S$, let $W$
+and $Y$ consist of those with zero and one neighbour in $S$,
+respectively. Write $d_v=\deg v$ and $k_v=\min(k,d_v)$.
+For $y\in Y$, let $C_y=N[y]\setminus S$, of size $d_y$. Keep any
+$k_y$ members of $C_y$ as candidates, and use the full sets to define
+\[
+                     L=\left|W\cup\bigcup_{y\in Y}C_y\right|.
+\]
+
+\textbf{The deletion rule.}
+Process vertices $u$ of $S$ in decreasing order of label. Try to delete
+$u$ only if $\xi_u\in[t,t+1/T)$ with $t=j/T$, $150\le j<360$.
+Call vertices with labels below $t$ early. They are still present.
+The following tests use the original labels.
+\begin{itemize}
+\item If $u$ is high, require at least two early neighbours of $u$.
+\item For every high neighbour $v$ of $u$ require the event $G_v$ that
+$v$ is early or at least two vertices of $N(v)\setminus\{u\}$ are early.
+\item For at most one designated high neighbour $v$ of degree at most
+25, also allow the event
+\[
+ Z_v=\{\xi_v\ge t,\ \xi_x>p\text{ for all }x\in N(v)\setminus\{u\}\}.
+\]
+The designation depends only on $G,u,t$, before looking at any other
+labels. Section~5 specifies it.
+\end{itemize}
+Delete $u$ if all tests pass. A deletion earns score one, reduced
+to $1-k_v/b$ when it uses $Z_v$. In that case, if $v\notin S$, put
+$v$ into a set $F$ of compulsory additions. Let $D_0$ be the total
+score.
+
+\textbf{What survives.}
+Each deleted high vertex and each high vertex initially outside
+$S$ with at least two neighbours in $S$ keeps at least two selected
+neighbours. Indeed at a deletion, an affected vertex of either kind
+cannot be early, and $Z_v$ would mean it had only one original
+neighbour in $S$. Thus it passes via two early neighbours. The
+vertex being deleted passes its own test if high. Further, $F\subseteq
+Y$, and every $y\in Y$ losing its original neighbour is in $F$,
+since it could pass only via $Z_y$. If $Z_v$ is used with $v\in S$, it
+has only one original neighbour in $S$ and is never itself deleted.
+
+\newpage
+\textbf{Paying for the additions.}
+Include all low vertices, $W$ and $F$. Drop from $Y\setminus F$ any
+demand whose candidate set meets $W$. The remaining candidate sets
+have union size at most $L-|W|$. A hit supplies a second neighbour
+outside the original $S$ or adds the vertex itself. By
+Lemma~\ref{repair}, the number of further additions is at most
+\[
+     \sum_{y\in Y\setminus F}(1-k_y/b)+(L-|W|)/b .
+\]
+Here we restored the nonnegative summands for dropped demands.
+Each compulsory addition costs $k_y/b$ beyond its original summand,
+already deducted from the deletion score. We obtain
+\begin{equation}\label{cost}
+ \gamma_2(G)\le a+|S|+(1-1/b)|W|+
+          \sum_{y\in Y}(1-k_y/b)+L/b-D_0 .
+\end{equation}
+
+\textbf{The endpoint test.}
+For $t=p$, condition instead on $u\notin S$. Use the same tests,
+now with early set $S$, to give a score of one for success and zero
+otherwise. There is no deduction for the exception and no actual
+deletion. A success excludes $u$ from the union counted by $L$.
+Indeed, if high, $u$ has two neighbours in $S$. It has no neighbour
+in $Y$, since such a neighbour would have exactly one selected
+neighbour other than $u$, failing both $G_v$ and $Z_v$.
+Consequently the sum of conditional success probabilities over $u$,
+multiplied by $r$, is at most $rn-\E L$.
+
+\phead{4}{One exceptional neighbour}
+
+At a grid value $t$, condition on the indicated label interval for
+$u$, or on $u\notin S$ at the endpoint. Put
+\[
+ z=1-t,\qquad H(l)=z^l+ltz^{l-1},\qquad
+ s_d=1-H(d),\qquad g_d=1-zH(d-1).
+\]
+For high $u$ the probability of its own test is $s_{d_u}$.
+A high neighbour of degree $d$ has $\Prb(G_v)=g_d$. These events
+are increasing as labels decrease. Thus their intersection has
+probability at least the product of their probabilities. For one
+coordinate this follows by taking two independent copies and
+averaging the product of the differences of two increasing functions.
+Iterating over the independent coordinates proves the product bound,
+since conditional means preserve monotonicity.
+
+\newpage
+The exceptional score is generally not monotone. The following
+estimate allows it to be used with all the other tests, even when
+their neighbourhoods overlap.
+
+\begin{lem}\label{exception}
+For one designated neighbour $v$ of degree $d$, put $l=d-1$ and
+$w=1-k_v/b$ for a deletion, or $w=1$ at the endpoint. In the product
+lower bound for the expected score one may replace $g_d$ by
+\begin{equation}\label{P}
+ P_d=g_d+zr^l\min\left\{w,\frac{1-H(l)}{1-r^l}\right\}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Let $A$ be the product of the other test indicators, including the
+test on $u$ when required. Fix all labels except that of $v$ and the
+$l$ labels in $N(v)\setminus\{u\}$. The exceptional factor is
+$J=\mathbf1_{G_v}+w\mathbf1_{Z_v}$. If $v$ is early it equals one.
+
+Fix the label of $v$ at a non-early value. Let $N$ count the $l$
+labels below $p$. On $N=0$ we have $J=w$. On $N>0$ the event of
+success requires at least two early labels among the $l$. Its
+conditional probability given $N>0$ is
+\[
+                           c=\frac{1-H(l)}{1-r^l}.
+\]
+We claim that $\E(AJ\mid N>0)\ge c\,\E(A\mid N>0)$ with the fixed
+labels understood. To see this, condition on the exact subset of
+positions below $p$. For a nonempty subset, both $A$ and the success
+indicator are increasing in the same direction in independent labels.
+The success probability depends only on the subset size $j$ and
+is nondecreasing in $j$, being the probability of at least two
+successes in $j$ trials of probability $t/p$.
+
+Also $\E(A\mid N=j)$ is nondecreasing in $j$. Reveal a uniform
+permutation of the positions and successively change their labels
+from independent uniforms above $p$ to independent uniforms below
+$p$. At each step $A$ cannot decrease. Applying the one-coordinate
+product bound to $j$ on the positive layers proves the claim.
+
+Since $\E(A\mid N=0)\le \E A$, we have
+\[
+ \E(AJ)\ge c\,\E A+(w-c)r^l\E(A\mid N=0)
+          \ge\big(c(1-r^l)+r^l\min(w,c)\big)\E A .
+\]
+The last factor multiplying $\E A$ lies in $[0,1]$. Replacing it by
+one on early values of $\xi_v$ gives a monotone lower multiplier,
+as required to average over $\xi_v$ by the product bound. Its mean
+is $P_d$. Release the other fixed labels and apply the product bound
+to $A$.
+\end{proof}
+
+\newpage\phead{5}{Summing the gains}
+
+The deletion rule permits only one exception at each vertex. We
+convert the best available improvement into a sum over its neighbours.
+This makes it possible to count each contribution using only degrees.
+
+For a fixed $t$, take $a_d\ge-\log s_d$ and $c_d\ge-\log g_d$ for
+$d\ge3$. Choose $U>0$. For $3\le d\le25$ take numbers satisfying
+\begin{equation}\label{theta}
+ 0\le\beta_d\le\log(P_d/g_d),\qquad 0\le h_d<1,\qquad
+ h_d(h_d+U+\beta_d)\le\beta_d .
+\end{equation}
+For $d>25$ take $\beta_d=h_d=0$. Write $N_+(u)$ for the high
+neighbours of $u$. Set $a_d=0$ for $d<3$ and put
+\[
+ X=a_{d_u}+\sum_{v\in N_+(u)}c_{d_v},\qquad
+ V=\sum_{v\in N_+(u)}c_{d_v}h_{d_v}.
+\]
+Let $h$ be the maximum $h_{d_v}$ over these neighbours, or zero if
+there are none. If $h>0$, designate a neighbour attaining it, with
+ties broken by a fixed ordering. Write $\beta$ for its $\beta_{d_v}$.
+If $h=0$, make no designation and put $\beta=0$.
+
+By Lemma~\ref{exception}, the conditional expected score is at least
+$e^{\beta-X}$. We have $V\le hX$ and
+\begin{equation}\label{line}
+ e^{\beta-X}\ge e^{-U}\big(1+U-(1-h)X\big)
+              \ge e^{-U}(1+U-X+V).
+\end{equation}
+To see the first inequality, put $y=(U+h)/(1-h)$. Condition
+\eqref{theta} gives $hy\le\beta$. Since $(1-h)y=U+h$,
+\[
+ e^{\beta+U-y}\ge1+\beta+U-y\ge1-h,\qquad
+ e^{y-X}\ge1+y-X.
+\]
+Thus $e^{\beta+U-X}\ge(1-h)e^{y-X}\ge(1-h)(1+y-X)
+=1+U-(1-h)X$, as claimed.
+
+Each vertex of degree $d\ge3$ contributes $a_d$ once and
+$c_d(1-h_d)$ at each of its $d$ neighbours. Each degree occurs at
+most $m$ times. Thus the sum of the conditional expected scores at
+$t$ is at least
+\begin{equation}\label{Rt}
+ R_t=e^{-U}\left((1+U)n-m\sum_{d\ge3}
+                \big(a_d+d c_d(1-h_d)\big)\right).
+\end{equation}
+One can use the exact logarithmic costs in the infinite tail. Its
+convergence and the numerical upper estimates are given in Section~7.
+
+\newpage\phead{6}{The expected size}
+
+Each deletion interval has probability $1/T$. The tests are evaluated
+using the original labels even if other vertices have been deleted.
+By \eqref{Rt} and the endpoint test,
+\[
+      \E D_0\ge\frac1T\sum_{j=150}^{359}R_{j/T},\qquad
+      \E L\le r(n-R_p).
+\]
+High vertices of degree $d$ lie in $W$ and $Y$ with probabilities
+$r^{d+1}$ and $dpr^d$, respectively. Summing over all possible high
+degrees gives
+\begin{align*}
+ W_0 &=\sum_{d\ge3}r^{d+1}=r^4/p,\\
+ Y_0 &=\sum_{d\ge3}dpr^d=r^3(3+r/p),\\
+ Y_c &=\sum_{d\ge3}\min(k,d)dpr^d
+       =kY_0-\sum_{d=3}^{k-1}(k-d)dpr^d .
+\end{align*}
+Since the coefficient of each demand in \eqref{cost} is nonnegative,
+its total contribution in expectation is bounded using the degree
+multiplicity. In particular
+\[
+ \E\left[(1-1/b)|W|+\sum_{y\in Y}(1-k_y/b)\right]
+ \le m\left(W_0+Y_0-\frac{W_0+Y_c}{b}\right).
+\]
+This combines the terms before bounding the multiplicities.
+
+For each grid point let $u_j n-v_jm$ be a certified lower bound
+on the sum of conditional expected scores, computed from
+\eqref{Rt} as explained below. Set $\omega_j=1/T$ for $150\le j<360$
+and $\omega_{360}=r/b$. Taking expectations in \eqref{cost} gives
+\begin{align}
+   \gamma_2(G)&\le a+A n+B m,\label{total}\\
+    A&=p+r/b-\sum_{j=150}^{360}\omega_j u_j,\notag\\
+    B&=W_0+Y_0-(W_0+Y_c)/b+\sum_{j=150}^{360}\omega_j v_j.\notag
+\end{align}
+The certificate in Section~7 verifies $A<0.17541144$ and
+$B<6.46792824$, proving Theorem~\ref{main}.
+
+\textbf{The size of the saving.}
+For comparison, adding every member of $W\cup Y$ without deletion
+at this same $p$ gives the estimate $a+pn+m(W_0+Y_0)$.
+At $n=60m$ and $a=0$ its coefficient of $m$ exceeds $17.47$.
+The bound in \eqref{total} is strictly below $17m$ there.
+\newpage\phead{7}{Certificate for the constants}
+
+The file \texttt{checks/bound.py} evaluates \eqref{total} with integers
+and rational numbers. It checks 211 grid points and degrees
+$3,\ldots,399$ at each point. The following details specify the
+rounding directions and the choices of the parameters in
+\eqref{theta}.
+
+\textbf{Tail.}
+For $d\ge400$ both failure probabilities $1-s_d$ and $1-g_d$
+are bounded by $(d+1)(37/40)^{d-1}$, since $t\ge3/40$.
+This is less than $1/2$. Taking the exact logarithmic costs, the
+tail of the sum in \eqref{Rt} is at most
+\[
+ 2\sum_{d\ge400}(d+1)^2(37/40)^{d-1}
+ \le\frac{2\cdot401^2(37/40)^{399}}
+ {1-(37/40)(402/401)^2}<10^{-6}.
+\]
+We used $-\log(1-x)\le2x$ for $0\le x\le1/2$.
+
+\textbf{Elementary functions.}
+Write $\lfloor x\rfloor_\Delta$ for rounding down to a multiple
+of $1/\Delta$, where $\Delta=10^{28}$. For $J=2^{40}$ start at
+$\lfloor1+x/J\rfloor_\Delta$, checked nonnegative, and square
+40 times, rounding down at each step. The result $E(x)$ satisfies
+$0\le E(x)\le e^x$ by $1+x/J\le e^{x/J}$.
+
+For either success probability round down to $q_0>0$ on this mesh.
+If $q_0\ge1-10^{-5}$, round $(1-q_0)/q_0$ up as a bound on
+$-\log q_0$. Otherwise propose an upper bound $y$ on a mesh
+of size $10^{-10}$ using a floating logarithm, accepting it only
+after the integer check $q_0 E(y)\ge1$. This yields the upper costs
+$a_d,c_d$. The use of a proposal affects neither rounding direction
+nor the validity of an accepted bound.
+
+\textbf{The improvement at the exception.}
+For $d\le25$ round the minimum in \eqref{P} down to the fine mesh.
+If the result is $f$, put
+\[
+       x=\frac{z r^{d-1}f}{g_d},\qquad
+       \beta_d=\left\lfloor\frac{2x}{2+x}\right\rfloor_\Delta .
+\]
+The denominator $g_d$ here is exact. For $x\ge0$,
+$\log(1+x)\ge2x/(2+x)$ by differentiation, proving the first
+inequality required of $\beta_d$ in \eqref{theta}.
+
+\newpage
+\textbf{The affine bound at one grid point.}
+Start with
+\[
+                C_0=10^{-6}+\sum_{d=3}^{399}(a_d+d c_d).
+\]
+Initialise $C=C_0$. Perform three passes. In each pass set
+\[
+ U=\lfloor C/60\rfloor_\Delta,\qquad
+ h_d=\left\lfloor\frac{\beta_d}{U+\beta_d+0.15}\right\rfloor_\Delta
+ \quad(3\le d\le25).
+\]
+Test $U>0$ and the remaining inequalities in \eqref{theta}
+exactly. Replace $C$ by
+\[
+                 C_0-\sum_{d=3}^{25}\lfloor d c_d h_d\rfloor_\Delta .
+\]
+Each accepted pair $U,C$ is valid on its own. The choice of three
+passes does not require a convergence assertion. With the final
+pair, use
+\[
+               u_j=E(-U)(1+U),\qquad v_j=E(-U)C .
+\]
+If $(1+U)n-Cm\ge0$, this is a valid lower bound on the conditional
+score sum by \eqref{Rt}. If the bracket is negative, the proposed
+bound is nonpositive and all scores are nonnegative.
+
+\textbf{Final checks.}
+Put $A_*=0.17541144$ and $B_*=6.46792824$. The program checks
+the following inequalities by comparing integers.
+\[
+ \begin{array}{ll}
+    0<A<A_*,&0<B<B_*,\\
+    60A_*+B_*<16.992615,&1+4A_*<1.701646.
+ \end{array}
+\]
+Run \texttt{python checks/bound.py} in the paper directory with
+Python 3.10 or later and assertions enabled. The program uses only
+the standard library and requires no external parameter table.
+
+\textbf{What has been verified.}
+The script certifies the arithmetic. The Lean module
+\texttt{QuartileDomination} verifies a finite weighted covariance
+inequality, the conditional averaging steps in Lemma~\ref{exception},
+the affine estimate \eqref{line} and the final numerical implication
+in Corollary~\ref{quartile}. The reader checks take the probabilistic
+inequalities or the linear bound as inputs. The graph construction,
+the deletion invariant, Lemma~\ref{repair}, the probabilistic inputs
+and the infinite tail estimate have paper proofs. Theorem~\ref{main}
+is not fully formalized. The intermediate quartiles remain outside
+the scope of this result.
+
+\newpage\phead{8}{Relation to other bounds}
+
+DeLaVi\~na, Larson, Pepper and Waller \cite{dlpw} study upper bounds
+on 2-domination arising from Graffiti.pc. Gagarin, Poghosyan and
+Zverovich \cite{gpz} give randomized algorithms for multiple domination.
+Bujt\'as and Jask\'o \cite{bj} give constructive 2-domination bounds
+in terms of the minimum degree. A recent preprint of Qing \cite{qing}
+addresses the upper median degree in Conjecture~387. Here we use
+a cap on each degree multiplicity and explicitly pay for low vertices.
+In particular a large first quartile need not give a large minimum
+degree.
+
+The saving in Lemma~\ref{repair} is classical. The main steps in our
+estimate are allowing one exceptional neighbour in a deletion,
+controlling the resulting nonmonotone score in Lemma~\ref{exception},
+and using \eqref{line} to add the gains by degree. The endpoint test
+uses the same information to bound the union in the transversal
+estimate.
+
+\textbf{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, writing and verification.
+This research preprint has not undergone peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{3pt}
+
+\bibitem{bj} C. Bujt\'as and S. Jask\'o,
+\href{https://doi.org/10.1016/j.dam.2017.05.014}
+{\emph{Bounds on the 2-domination number}},
+Discrete Appl. Math. \textbf{242} (2018), 4--15.
+
+\bibitem{cm} V. Chv\'atal and C. McDiarmid,
+\href{https://doi.org/10.1007/BF01191201}
+{\emph{Small transversals in hypergraphs}},
+Combinatorica \textbf{12} (1992), 19--26.
+
+\bibitem{wow} E. DeLaVi\~na,
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}
+{\emph{Written on the Wall II, Conjectures of Graffiti.pc}},
+University of Houston--Downtown,
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}
+{Conjecture 389a} (January 2010).
+
+\bibitem{dlpw} E. DeLaVi\~na, C. E. Larson, R. Pepper and B. Waller,
+\href{https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf}
+{\emph{Graffiti.pc on the 2-domination number of a graph}},
+Congr. Numer. \textbf{203} (2010), 15--32.
+
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture389a/}
+{\emph{Written on the Wall II, Graph Conjecture 389a}},
+statement and rounding variants (2026).
+
+\bibitem{gpz} A. Gagarin, A. Poghosyan and V. Zverovich,
+\href{https://doi.org/10.1016/j.dam.2011.07.004}
+{\emph{Randomized algorithms and upper bounds for multiple domination
+in graphs and networks}}, Discrete Appl. Math. \textbf{161} (2013), 604--611.
+
+\bibitem{hl} M. A. Henning and C. L\"owenstein,
+\href{https://arxiv.org/pdf/1401.4851v1\#page=2}
+{\emph{A characterization of hypergraphs that achieve equality in the
+Chv\'atal--McDiarmid Theorem}}, arXiv:1401.4851v1 (2014).
+
+\bibitem{qing} J. Qing,
+\href{https://arxiv.org/abs/2607.27246}
+{\emph{The 2-Domination Number and the Upper Median Degree:
+A Proof of Graffiti.pc Conjecture 387}}, arXiv:2607.27246 (2026).
+
+\end{thebibliography}
+\endgroup
+\end{document}

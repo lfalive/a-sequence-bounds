@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the preprint and include the proof commit for reproducibility."
+type: software
+title: "Arithmetic and Lean checks for a degree multiplicity bound for 2-domination"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "2-domination"
+  - "degree sequence"
+  - "hypergraph transversals"
+  - "probabilistic method"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "A degree multiplicity bound for 2-domination"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/quartile-domination/paper.pdf"

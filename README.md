@@ -4,6 +4,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 | Paper | Read | Verify |
 | --- | --- | --- |
+| [A degree multiplicity bound for 2-domination](paper/quartile-domination/) | [PDF](paper/quartile-domination/paper.pdf) · [中文](paper/quartile-domination/README.zh.md) | [Lean](paper/quartile-domination/lean/) · [Checks](paper/quartile-domination/checks/) |
 | [Sidon selections of pairs with prescribed sums](paper/sidon-pairs/) | [PDF](paper/sidon-pairs/paper.pdf) · [中文](paper/sidon-pairs/README.zh.md) | [Lean](paper/sidon-pairs/lean/) · [Checks](paper/sidon-pairs/checks/) |
 | [Sliding Sidon sequences with independent block translations](paper/translated-rulers/) | [PDF](paper/translated-rulers/paper.pdf) · [中文](paper/translated-rulers/README.zh.md) | [Lean](paper/translated-rulers/lean/) · [Checks](paper/translated-rulers/checks/) |
 | [Binary cubes in sets sifted by odd primes](paper/xor-cubes/) | [PDF](paper/xor-cubes/paper.pdf) · [中文](paper/xor-cubes/README.zh.md) | [Lean](paper/xor-cubes/lean/) · [Checks](paper/xor-cubes/checks/) |
@@ -24,6 +25,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 ## Results and scope
 
+- **2-domination.** A linear bound in the order, the largest degree multiplicity and the number of vertices of degree at most two proves Graffiti.pc Conjecture 389a when the first quartile degree is at least 17. The arithmetic certificate uses integers and fractions. Lean verifies selected inequalities.
 - **Pairs with prescribed sums.** For large $k$, arbitrary lists of $Ck^{17/6}(\log k)^2$ entries suffice for $k$ distinct targets, with all $2k$ endpoints Sidon together. The same order extends up to $k^{2/3}$ compatible fixed pairs. On graphs, weak Sidon lists of size $C'k^{3/2}/\sqrt{\log k}$ suffice when each closed neighbourhood has size at most $k$.
 - **Translated windows.** For eight simultaneous slopes, each block admits $32H^2+8H$ independent translations modulo $256H^2$. A sharp recurrence for coordinated choices allows $96H+3$ missing odd classes per row under the stated rule. Lean verifies the smaller family of $8H^2$ translations and the sufficient conditions for an infinite coordinated choice. A separate list construction gives circular spacing $2H+2$ for pair sums and an asymptotically sharp cell count. The least modulus for stability under integer perturbations of oscillation $H$ is $(2+o(1))H^3$ without lists.
 - **Binary cubes.** In dense subsets of odd-prime indices, each dependent vertex saves a factor $O_d(1/\sqrt{\log H})$ in the completion probability. A second prime condition gives a further saving. Lean verifies the three-dimensional counting identity and the exceptional-set bound.
@@ -49,6 +51,8 @@ The papers share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revisi
 ```sh
 lake exe cache get
 lake build
+lake env lean paper/quartile-domination/checks/Check.lean
+python paper/quartile-domination/checks/bound.py
 lake env lean paper/sidon-pairs/checks/Check.lean
 lake env lean paper/sidon-pairs/checks/CheckAssigned.lean
 python paper/sidon-pairs/checks/exact.py
@@ -96,6 +100,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 
 ## 中文索引
 
+- [用度数的最大重数估计二重支配数](paper/quartile-domination/README.zh.md) · 给出关于图的阶数、度数最大重数和低度点数的线性上界，证明 Graffiti.pc 猜想 389a 中第一四分位度数至少为 17 的情形。系数用整数和分数核验，Lean 覆盖部分不等式。
 - [指定行和的 Sidon 配对选择](paper/sidon-pairs/README.zh.md) · 对充分大的 $k$，任意 $k$ 个不同目标，每行有 $Ck^{17/6}(\log k)^2$ 个候选就能使全部 $2k$ 个端点共同满足 Sidon 条件。预先固定至多 $k^{2/3}$ 个相容数对时，所需表长仍为同一量级。图上的弱 Sidon 表另有 $C'k^{3/2}/\sqrt{\log k}$ 的充分界。
 - [可逐块独立平移的滑动窗口 Sidon 序列](paper/translated-rulers/README.zh.md) · 八个斜率共用每块 $32H^2+8H$ 种独立平移。按低位规则协调时，每行可缺 $96H+3$ 个奇数余类，且门槛精确。另一个列表构造使二项和的圆周间距至少为 $2H+2$，所需格数的渐近首项最优。自由选点且允许每窗振幅 $H$ 的任意整数扰动时，最小模数为 $(2+o(1))H^3$。
 - [从每行选一对数，让两列分别具有互异子集和](paper/twin-selections/README.zh.md) · 反向安排区间使两列都能恢复子集，得到最优指数底数 2。素数对还可用匹配降低多项式因子。
