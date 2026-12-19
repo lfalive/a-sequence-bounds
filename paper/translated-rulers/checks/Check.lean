@@ -1,4 +1,5 @@
 import TranslatedRulers
+import CoordinatedBlocks
 
 open SlidingSidon
 
@@ -18,3 +19,8 @@ theorem both_columns {H : ℕ} (h : 2 ≤ H) :
 #print axioms SlidingSidon.odd_label
 #print axioms SlidingSidon.existence
 #print axioms both_columns
+
+#print axioms SlidingSidon.Profile.incompatible
+#print axioms SlidingSidon.Profile.monotone
+#print axioms SlidingSidon.Profile.infinite
+#print axioms SlidingSidon.Profile.coordinated

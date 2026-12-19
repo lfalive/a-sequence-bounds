@@ -32,21 +32,23 @@
 \begin{document}
 {\LARGE\bfseries\color{ink}Sliding Sidon sequences with\\[3pt]independent block translations\par}
 \medskip
-{\large lfalive}\hfill{\small 19 December 2026}
+{\large lfalive}\hfill{\small First posted and revised 19 December 2026 (v2)}
 \medskip
 
 \textbf{Abstract.}
-For every $H\ge2$ we give an infinite sequence of odd residues
-modulo $256H^2$. Each successive block of $H$ terms may be translated
-independently in $8H^2$ ways. All choices keep every window of
-length $H$ Sidon, simultaneously after each of eight linear shifts.
-An alternating residue separates adjacent blocks. The quadratic
-coordinate then recovers the two indices. Both the modulus and the
-number of translations have the optimal order in $H$.
+For each $H\ge2$ we construct infinite sequences of odd residues modulo $256H^2$ that
+are Sidon on each window of length $H$, simultaneously after eight
+linear shifts. Each block of $H$ terms admits $32H^2+8H$ independent
+translations. When adjacent blocks coordinate their choices, an
+exact recurrence determines whether the numbers of available low
+residues alone guarantee a selection. Each row may lack $96H+3$
+odd classes. Both constants are sharp for the specified rule on
+adjacent translations. A single translation shared across the entire
+sequence allows a smaller modulus.
 
-\phead{1}{What the window must remember}
+\phead{1}{A first construction}
 A sequence is \emph{Sidon on a window} if equal sums of two entries
-imply equal unordered pairs of indices, allowing repetition. Work
+imply equal unordered pairs of indices, allowing repetition. Fix an integer $H\ge2$ and work
 in the cyclic group $\mathbb Z/M\mathbb Z$, starting at index $0$.
 Let
 \[
@@ -71,9 +73,13 @@ gives an equal sum after orienting the two differences.
 
 The quadratic part follows the classical construction of
 Erd\H{o}s and Tur\'an \cite{et}. See also the modular sonar
-literature \cite{sonar}. Our question concerns the freedom to
-change a translation in one block while preserving every window
-that straddles a boundary.
+literature \cite{sonar}. Theorem~\ref{main} gives the smaller family checked in Lean.
+The sharper bounds and the exact recurrence are in Sections 5--7.
+
+\textbf{Revision.} Sections 4--9 give a larger independent family,
+sharp bounds for the adjacent rule, and the smaller moduli.
+\href{https://github.com/lfalive/math-papers/blob/b0b2b343bca5029a29f25fe26369499f7c73dabc/paper/translated-rulers/paper.pdf}{The first version}
+contains the original construction.
 
 \newpage
 \phead{2}{Separating adjacent blocks}
@@ -143,7 +149,7 @@ Theorem \ref{main} applies to all these choices together.
 \end{proof}
 
 Thus $8H-1$ missing shifts per list are harmless. This bound is
-sharp for the rule of using one shift per block. Partition $T$
+sharp when restricted to one shift from this $T$ per block. Partition $T$
 into $H$ sets of $8H$ elements, and forbid one part at each
 index of one block. Then no shift serves the whole block.
 Selections outside this family may still exist.
@@ -169,54 +175,287 @@ This calculation uses a random list model. It supplies no
 distribution estimate for arithmetic lists.
 
 \newpage
-\phead{4}{A less restrictive sequential choice}
-A larger allowance is possible if a block may use the translation
-chosen immediately before it. Drop the bit term and write
-$g_i=1+4i+64Hz_i$. For each block $B_j$, call an even residue $t$
-modulo $M$ available if $g_i+t$ occurs modulo $M$ in every
-corresponding list $A_i$, for $i\in B_j$. Let $L_j$ be the image
-of its available translations modulo $64H$.
+\phead{4}{A rule for adjacent blocks}
+For more choices drop the bit from the base and write, for $i\in B_j$,
+\[
+             x_i=1+4i+64Hz_i+2t_j\pmod{M}.
+\]
+The translation is $2t_j$. Its index $t_j$ ranges over
+$\mathbb Z/(128H^2)\mathbb Z$. The low residue is
+$\ell_j=t_j\bmod 32H$ in $G=\mathbb Z/(32H)\mathbb Z$.
+It has $4H$ possible lifts to an index. Use the symmetric set
+\[
+      P=[4H,14H]\cup[18H,28H]\subset G,
+      \qquad |P|=20H+2.
+\]
+Integer intervals in $G$ include both endpoints.
+Our rule for adjacent blocks is
+\begin{equation}\label{allowed}
+                    \ell_{j+1}-\ell_j\in P .
+\end{equation}
+The remaining choices of lifts are independent.
 
 \begin{prop}\label{adaptive}
-All eight columns can be made Sidon on every window if
-$|L_j|\ge12H-1$ for every block. In particular, each row may
-miss as many as $80H+7$ of the $128H^2$ odd residues modulo $M$.
+Under \eqref{allowed}, all eight sequences $(x_i-di)$ are Sidon on
+every $H$ consecutive indices.
 \end{prop}
-
 \begin{proof}
-Start with any available translation. Given its low residue, take
-the next low residue so that the forward difference modulo $64H$
-belongs to
-\[
-                 [8H,28H]\ \cup\ [36H,56H].
-\]
-There are $20H+2$ even differences in this union, leaving $12H-2$
-forbidden. Thus some member of $L_j$ works. Choose any available
-lift of that low residue.
-
 In a window crossing a boundary, let $r$ be the difference between
-the numbers of indices of the two pairs lying to its right.
-Writing $\delta$ for the forward difference, an equal sum implies
+the counts of right-block indices in the two pairs. An equal sum
+implies
 \[
-          (4-d)\Delta i+r\delta\equiv0\pmod{64H}.
+          (4-d)\Delta i+2r(\ell_{j+1}-\ell_j)
+                      \equiv0\pmod{64H}.
 \]
-For $r=\pm1,\pm2$, the distance of $r\delta$ to the nearest
-multiple of $64H$ is at least $8H$. Since $|(4-d)\Delta i|<8H$,
-we get $r=0$. The complete translations now cancel and the
-quadratic argument in Section 2 finishes the proof.
-
-For the last assertion the union bound leaves at least
-$128H^2-H(80H+7)=48H^2-7H$ available translations per block.
-Each low residue has $4H$ lifts. This leaves strictly more than
-$12H-2$ low residues.
+For $r=\pm1,\pm2$ and $v\in P$, the distance of $2rv$ to
+$64H\mathbb Z$ is at least $8H$. Since $|(4-d)\Delta i|<8H$,
+we get $r=0$. Now the full translations cancel, as they also do
+within a single block. Section 2 recovers the two indices.
 \end{proof}
 
-The threshold here counts all odd residues. Section 3 counts
-only the $8H^2$ prescribed ones. In either test one may omit
-positions while retaining the block boundaries.
+For integer lists $A_i$, call $t_j$ available if each $A_i$ in
+the block contains its prescribed class $x_i$. Let $L_j\subset G$
+be the image of all available indices. Once the previous low
+residue is fixed, $20H+2$ possible successors remain. Hence
+$|L_j|\ge12H-1$ at each block allows irrevocable forward choices.
+It suffices to miss at most $80H+7$ odd classes per row, since
+$128H^2-H(80H+7)>4H(12H-2)$. Sections 6 and 7 improve this bound by
+keeping several options open.
 
 \newpage
-\phead{5}{Bounds on the two parameters}
+\phead{5}{The largest independent families for this rule}
+
+\begin{thm}\label{optimal}
+Suppose $A,B\subset G$ and $B-A\subseteq P$. Then
+\[
+                    \min(|A|,|B|)\le8H+2.
+\]
+Equality is possible with $B=A+8H$. Consequently the largest
+common number of independent translations per block under
+\eqref{allowed} is $32H^2+8H$.
+\end{thm}
+
+\begin{proof}
+Take $A=[0,4H]\cup[16H,20H]$. Then $B-A$ for $B=A+8H$
+lies in $[4H,12H]\cup[20H,28H]$. Use $A$ on even blocks
+and $B$ on odd blocks. The reverse differences work since $P=-P$.
+All $4H$ lifts of each low residue can be used.
+
+Conversely suppose both sizes are at least $8H+3$. Put $r=4H-1$.
+The sets $F=A+[-r,r]$ and $A+16H$ both avoid $B$. If $F$ has
+at least two components in the cyclic order, then
+$|F|\ge |A|+4r$. Indeed each component extends at least $r$ steps
+on both ends beyond its first and last points of $A$. This would
+give $|F|+|B|>32H$.
+
+Thus $F$ is one proper arc. Translate so that $A\subset[0,w-1]$
+and $F=[-r,w-1+r]$ modulo $32H$. We have
+\[
+             8H+3\le w=|F|-2r\le16H-1 .
+\]
+The interval $[16H,16H+w-1]$ meets each end of $F$ in at most
+$(w-12H-1)_+$ points, with $y_+=\max(y,0)$. Therefore
+\begin{align*}
+ |F\cup(A+16H)|
+ &\ge 2r+|A|+w-2(w-12H-1)_+\\
+ &=2r+|A|+\min(w,24H+2-w)\ge24H+4 .
+\end{align*}
+Again there is no room for $B$.
+\end{proof}
+
+In the notation of Section 2 the enlarged set of translations is
+$2u+64Hv$ with $u\in A$ as above and $0\le v<4H$, keeping
+$16He_i$ in the base. The equivalent low residue in Section 4
+is $8He_i+u$. The union bound of Section 3 now allows each row
+to lack $32H+7$ prescribed classes.
+
+\newpage
+\phead{6}{An exact expansion formula}
+
+For $0\le s\le32H$ let $V(s)$ denote the largest value of
+$|G\setminus (S+P)|$ over sets $S\subset G$ with $|S|=s$.
+This is a sumset problem with one summand fixed, related to the
+isoperimetric approach in \cite{ham}. We also need to know
+where the minimizing sumsets can occur.
+
+\begin{thm}\label{profile}
+We have $V(0)=32H$ and
+\[
+ V(s)=
+ \begin{cases}
+       12H-2s,&1\le s\le4H,\\
+       \max(0,\lfloor(12H-s)/2\rfloor),&4H<s\le32H .
+ \end{cases}
+\]
+When $s>0$ and $V(s)>0$, a maximizing $S$ can be placed inside $P$.
+\end{thm}
+
+\begin{proof}
+Let $S,T$ be nonempty with $T\cap(S+P)=\varnothing$, and put
+$s=|S|$, $t=|T|$. We first prove
+\begin{equation}\label{cross}
+                     s+t+\min(s,t)\le12H .
+\end{equation}
+Every cross difference is within distance strictly less than $4H$
+of zero or strictly less than $2H$ of $16H$ on the circle of
+length $32H$.
+
+Translate both sets so that $0\in S$. Each $y\in T$ can be written
+$y=y'+16Hf$ in $G$ with $f\in\{0,1\}$ and $|y'|<4H$. Fix one
+$y_0\in T$. Applying the same description to $x-y_0$ shows that
+each $x\in S$ has a representation $x=x'+16He$, where $e\in\{0,1\}$
+and $|x'|<8H$. These representations are unique within their
+respective ranges. Now $|x'-y'|<12H$, which excludes the other
+centre in each case. Thus
+\[
+ |x'-y'|<4H\quad(e=f),\qquad |x'-y'|<2H\quad(e\ne f).
+\]
+Let $S_e,T_f$ be the sets of integer coordinates $x',y'$ with the
+indicated bits. For any two nonempty parts the sum of their
+diameters is at most twice the largest allowed distance.
+Since an integer set has size at most its diameter plus one,
+\[
+ |S_e|+|T_f|\le
+ \begin{cases}8H & (e=f),\\ 4H & (e\ne f).\end{cases}
+\]
+
+\newpage
+If both sets use both bits, add the two opposite-bit inequalities
+to get $s+t\le8H$. This also holds if each set uses only one bit.
+In both cases $\min(s,t)\le4H$. If just one set uses both bits,
+say $S$, adding the two inequalities gives $s+2t\le12H$.
+This proves \eqref{cross} in all cases.
+
+For $s\le4H$ we get $t\le12H-2s$ directly if $t\ge s$, and
+trivially if $t<s$. For $s>4H$ we must have $t<s$ and
+$2t\le12H-s$. Taking $T=G\setminus(S+P)$ when it is nonempty
+gives both upper bounds. For $1\le s\le4H$ a consecutive interval
+of $s$ points in $P$ attains the first one, since adding it to $P$
+gives two disjoint intervals of $10H+s$ points each.
+
+To attain the second bound when it is positive, take
+$t=\lfloor(12H-s)/2\rfloor$ and a consecutive interval
+$T=[8H-t,8H-1]$. Then
+\[
+ G\setminus(T+P)=[4H,12H-t-1]\cup[22H,26H-t-1]\subset P .
+\]
+These two intervals contain $12H-2t\ge s$ points in all. Any $s$
+of them have $T$ outside their sum with $P$, again by symmetry.
+The case $V(s)=0$ needs no construction.
+\end{proof}
+
+\phead{7}{From one step to an arbitrary chain}
+
+Let $a_j=|L_j|$ be the number of available low residues of block
+$j$ in Section 4. We ask what can be guaranteed from the numbers
+$a_j$ alone. Set
+\[
+               s_{-1}=32H,\qquad
+               s_j=\max\{0,a_j-V(s_{j-1})\}.
+\]
+
+\begin{thm}\label{chain}
+For a finite or infinite sequence of sizes $0\le a_j\le32H$, every
+family of lists $L_j$ of those sizes admits a path
+$\ell_j\in L_j$ satisfying \eqref{allowed} if and only if all
+$s_j$ are positive. For a finite prefix $0,\ldots,j$, the minimum
+possible number of reachable last residues is exactly $s_j$.
+\end{thm}
+
+\newpage
+\begin{proof}
+Write $R_{-1}=G$, and let $R_j$ be the set of possible last residues
+on the prefix. We have
+\[
+                  R_j=L_j\cap(R_{j-1}+P).
+\]
+Since $V$ is nonincreasing, induction gives $|R_j|\ge s_j$. If all
+prefixes admit paths, an infinite path exists by finite branching.
+
+For sharpness construct the lists successively. Maintain both
+$|R_j|=s_j$ and $|G\setminus(R_j+P)|=V(s_j)$, initially true at
+$j=-1$. Write $U=R_{j-1}+P$ and $v=|G\setminus U|$.
+If $a_j\le v$, choose $L_j$ entirely outside $U$. Then
+$R_j=\varnothing$, and later reachable sets stay empty.
+
+Otherwise $s_j=a_j-v\le |U|$. Choose $R_j\subseteq U$ of that
+size attaining $V(s_j)$. When $V(s_j)=0$ any such set works.
+When $V(s_j)>0$, we have $R_{j-1}\ne\varnothing$, and $U$ contains
+a translate of $P$. Translate the extremizer inside $P$ from
+Theorem~\ref{profile} into this copy. Translation preserves the size of a sumset. Now put
+$L_j=(G\setminus U)\cup R_j$. This realizes the specified size
+and the desired reachable set, proving simultaneous sharpness.
+\end{proof}
+
+\begin{cor}\label{uniform}
+Under \eqref{allowed}, the sharp uniform minimum of available low
+residues per block is $8H$. Equivalently, for arbitrary integer lists
+in Section 4 the sharp uniform allowance of missing odd classes
+per row is $96H+3$.
+\end{cor}
+\begin{proof}
+If every $a_j\ge8H$, then $s_j\ge4H$ by induction since $V(4H)=4H$.
+On the other hand $s+V(s)\ge8H$ for all $s>0$ by Theorem~\ref{profile}.
+For $a_j=8H-1$ throughout, the recursion strictly decreases until zero.
+
+If each row misses at most $96H+3$ odd classes, the block has at
+least $128H^2-H(96H+3)>4H(8H-1)$ available translation indices,
+hence at least $8H$ low residues. Conversely take an obstructed
+chain with all $a_j=8H-1$. In each block forbid all lifts outside
+$L_j$. Split these $H(96H+4)$ indices evenly between its rows.
+In each row omit exactly the corresponding odd classes. This
+realizes the obstruction with $96H+4$ omissions per row.
+\end{proof}
+
+\newpage
+\phead{8}{Which choices can be changed?}
+
+Theorems~\ref{optimal} and \ref{chain} concern the same low
+residue rule. The quantifiers differ. In the first theorem any
+combination of the offered translations works. In the second, the
+lists may be arbitrary and we find one compatible path. Neither
+upper bound rules out other constructions of Sidon sequences.
+
+For example, let $H=2$. If each block offers $15$ low residues,
+the smallest possible numbers of reachable residues on successive
+prefixes are
+\[
+                   15,\ 11,\ 9,\ 8,\ 7,\ 5,\ 1,\ 0 .
+\]
+Every seven such lists work. A particular eighth list can prevent
+all paths. With $16$ choices at every block the reachable count never
+drops below $8$.
+
+\textbf{One choice for all blocks.}
+If one can use a single translation everywhere, the block bit and
+the low residue rule can both be omitted. Fix $R=4H$ or $R=p$,
+a unit $u$ modulo $R$ and an integer $v$. With one common
+$t\in\mathbb Z/(4HR)\mathbb Z$ put
+\[
+          x_i=1+2t+4i+8H(uz_i+vi)\pmod{8HR}.
+\]
+All eight columns are Sidon in each window. In fact an equal sum
+implies $(4-d)\Delta i\equiv0\bmod 8H$. Its absolute value is
+strictly less than $8H$, so $\Delta i=0$. The linear term cancels
+and $u$ is invertible, giving $\Delta z\equiv0\bmod R$.
+For $R=4H$ this gives equality in the integers by $|\Delta z|<4H$.
+For $R=p$ the congruence already suffices. In both cases the field
+argument in Section 2 applies.
+
+With $R=4H$ the modulus is $32H^2$, a power of two whenever $H$
+is one. For any fixed $u,v$, fewer than $4HR$ missing odd classes
+summed over \emph{all} rows guarantee a common translation. Here a
+change to one list can affect the whole sequence.
+
+\textbf{The choice of the high modulus.}
+The adjacent-block construction also works modulo $64Hp$ in place
+of $256H^2$. Each low residue then has $p$ lifts. The numbers of
+low residues in Theorems~\ref{optimal} and \ref{chain} are unchanged.
+The counts of full translations and row omissions given above
+refer to $M=256H^2$.
+
+\newpage
+\phead{9}{General parameter bounds}
 For odd entries modulo an even $M$, the $H(H-1)$ directed
 differences of distinct positions in a Sidon window are distinct
 nonzero even residues. In fact $x_i-x_j=x_k-x_l$ gives
@@ -235,21 +474,35 @@ Both sets consist of odd residues. Thus
             |T_0|+|T_1|\le M/2 .
 \]
 For equal-sized translation sets this bounds the number by
-$M/4$. Our construction uses $M/32$ at every block. It gives
-quadratic order for both parameters. The constants leave room
-for improvement.
+$M/4$. Theorem~\ref{optimal} gives $M/8+8H$ at every block.
+Both parameters have quadratic order. The general upper bound
+does not assume the rule on low residues.
 
-\textbf{Other slopes.}
-One may replace the eight slopes by any nonempty finite set $D'$
-of integers. Choose an even $A$ outside $D'$ and put
-$K=\max(1,\max_{d\in D'}|A-d|)$. Use $Ai$ in place of $4i$,
-set $B=4K+16$, replace $16H$ by $BH$ and $64H$ by $4BH$,
-and take $M=16BH^2$. With the same ranges for $u,v$,
-the two small terms have total absolute value less than
-$(2K+8)H<BH$. Reduction modulo $4BH$ gives the same recovery
-of block counts. The high coordinate still has modulus $4H$.
-When $H$ is a power of two, rounding $B$ up to a power of two
-makes the new modulus dyadic as well.
+\textbf{Other slopes and cutoffs.}
+Let $D'$ be a nonempty finite set of integers. Choose an even $A$
+outside $D'$, and put $K=\max_{d\in D'}|A-d|$. Take positive integers
+$r,L$ with $2K(H-1)<4r$ and $L\ge8r$. Put
+\[
+   x_i=1+Ai+4Lz_i+2t_j\pmod{16LH},\quad
+   P_r=[2r,L-r]\cup[L+r,2L-2r]\pmod{2L}.
+\]
+For low residues modulo $2L$, allow forward differences in $P_r$.
+The proof of Proposition~\ref{adaptive} works because for $v\in P_r$
+both $2v$ and $4v$ have distance at least $4r$ from $4L\mathbb Z$,
+whereas $|(A-d)\Delta i|\le2K(H-1)$.
+
+In the recurrence start with $2L$ in place of $32H$. Use
+$V(0)=2L$, $V(s)=6r-2s$ for $1\le s\le2r$, and
+$V(s)=\max(0,\lfloor(6r-s)/2\rfloor)$ thereafter.
+In Theorem~\ref{profile} the lifts now satisfy $|x'|<4r$, $|y'|<2r$, and $6r\le L-2r$
+keeps the two centres separate. For $s\le2r$ a consecutive interval
+again attains the bound. For $s>2r$ and $t=V(s)>0$ use
+$T=[4r-t,4r-1]$. Its sum with $P_r$ has complement
+$[2r,6r-t-1]\cup[L+3r,L+5r-t-1]\subset P_r$.
+Thus $4r$ low residues suffice and the sharp per-row allowance
+under this rule is $8L-16r+3$, as each low residue has $4H$ lifts.
+For instance, the original eight slopes allow $r=2H-1$, $L=16H$
+and hence $96H+19$ omissions under this enlarged rule.
 
 \textbf{Scope.}
 The test in Corollary \ref{lists} uses locations of residue classes.
@@ -260,15 +513,12 @@ can be handled by choosing a new shift for that block alone,
 provided a shift is still available.
 
 \newpage
-\phead{6}{Verification}
-The Lean module \texttt{TranslatedRulers} treats the explicit
-eight slopes in Theorem \ref{main}. It uses the following finite
-form of the Sidon condition. For disjoint pairs, the least index on one side occurs strictly
-before both indices on the other side. A shared index in a
-nontrivial equality cancels and leaves a collision of two single entries. Doubling those two
-entries gives an equality with disjoint index sets.
-The module rules out equal sums in this least-index form.
-
+\phead{10}{Verification}
+The Lean module \texttt{TranslatedRulers} proves Theorem~\ref{main}
+for eight slopes. It excludes equal sums where the least index on
+one side precedes both indices on the other. Any disjoint pairs can
+be ordered this way. After cancelling a shared index, a collision of
+single entries would give disjoint pairs by doubling.
 \begin{center}
 \begin{tabular}{@{}lp{88mm}@{}}
 \toprule
@@ -282,20 +532,29 @@ Lean result & Mathematical content\\
 \end{tabular}
 \end{center}
 
-An independent integer check enumerates all relative translations
-and all starting positions in a common period $2Hp$ for $2\le H\le6$,
-using the least prime above $H$. Moving a window by this period
-adds the same constant to every unshifted entry and preserves
-the block bits and squares. Common translations cancel as well.
-The check compares all unordered pair sums with repetition in
-697,600 cases for independent shifts and 3,740,672 cases for the sequential rule, including the slope. The list corollary, sequential choice, parameter
-bounds, random model and general slope extension are paper proofs.
+The module \texttt{CoordinatedBlocks} proves the upper bound on
+incompatible sets in Theorem~\ref{profile} (\texttt{incompatible}).
+In \texttt{monotone} the lower bound after $j+1$ steps is $s_j$
+in Theorem~\ref{chain}. The theorem \texttt{infinite} lifts positive
+bounds to an infinite path. In particular, \texttt{coordinated}
+allows fewer than $H(96H+4)$ forbidden translation indices per block.
+
+For $2\le H\le6$ and the least prime $p>H$, \texttt{exact.py}
+tests all relative translations and starting positions modulo $2Hp$.
+This period preserves the block bits and squares, and a common
+translation cancels. Comparing pair sums with repetition gives
+697,600 cases for Theorem~\ref{main} and 3,740,672 for the adjacent
+rule, counting slopes. For $2\le H\le4$, \texttt{profile.py} checks
+both extremal claims by intersecting bit masks and exhibits obstructed
+chains. Separation under the wider rule, extremal examples, sharpness,
+other moduli and extensions are proved on paper.
 
 \textbf{Acknowledgment.}
 OpenAI Codex assisted with the mathematics, verification and writing.
 This research preprint has not undergone peer review.
 
-\begin{thebibliography}{9}\raggedright
+\begingroup\small
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{2pt}
 \bibitem{et} P. Erd\H{o}s and P. Tur\'an,
 \href{https://doi.org/10.1112/jlms/s1-16.4.212}{On a problem of Sidon
 in additive number theory, and on some related problems},
@@ -303,8 +562,13 @@ in additive number theory, and on some related problems},
 \bibitem{sonar} D. F. Ruiz, C. A. Trujillo and Y. Caicedo,
 \href{https://arxiv.org/abs/1311.1679}{New constructions of sonar
 sequences}, arXiv:1311.1679 (2013).
+\bibitem{ham} Y. O. Hamidoune,
+\href{https://doi.org/10.5802/aif.2404}{Some additive applications of
+the isoperimetric approach},
+\emph{Ann. Inst. Fourier} \textbf{58} (2008), 2007--2036.
 \bibitem{window} lfalive,
 \href{https://github.com/lfalive/math-papers/blob/main/paper/window-rulers/paper.pdf}{Simultaneous Sidon selections on overlapping intervals},
 research preprint (2026).
 \end{thebibliography}
+\endgroup
 \end{document}
