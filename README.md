@@ -4,6 +4,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 | Paper | Read | Verify |
 | --- | --- | --- |
+| [Binary cubes in sets sifted by odd primes](paper/xor-cubes/) | [PDF](paper/xor-cubes/paper.pdf) · [中文](paper/xor-cubes/README.zh.md) | [Lean](paper/xor-cubes/lean/) · [Checks](paper/xor-cubes/checks/) |
 | [Choosing pairs with distinct subset sums in both coordinates](paper/twin-selections/) | [PDF](paper/twin-selections/paper.pdf) · [中文](paper/twin-selections/README.zh.md) | [Lean](paper/twin-selections/lean/) · [Checks](paper/twin-selections/checks/) |
 | [Fourth traces of prime Hankel matrices in short bands](paper/prime-hankel/) | [PDF](paper/prime-hankel/paper.pdf) · [中文](paper/prime-hankel/README.zh.md) | [Lean](paper/prime-hankel/lean/) · [Checks](paper/prime-hankel/checks/) |
 | [Simultaneous Sidon selections on overlapping intervals](paper/window-rulers/) | [PDF](paper/window-rulers/paper.pdf) · [中文](paper/window-rulers/README.zh.md) | [Lean](paper/window-rulers/lean/) · [Checks](paper/window-rulers/checks/) |
@@ -21,6 +22,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 ## Results and scope
 
+- **Binary cubes.** In dense subsets of odd-prime indices, each dependent vertex saves a factor $O_d(1/\sqrt{\log H})$ in the completion probability. A second prime condition gives a further saving. Lean verifies the three-dimensional counting identity and the exceptional-set bound.
 - **Distinct subset sums in two columns.** Lists of $32s^5 2^s+1$ pairs per row suffice if each coordinate is injective within each row. The exponential base is sharp. For disjoint lists of prime pairs, $(3/8+\varepsilon)s^2 2^s$ suffice for large $s$. Lean checks the finite bound.
 - **Fourth traces of prime Hankel matrices.** Averaging a four-form sieve over short intervals gives a uniform bound for arbitrary real weights and identifies the typical range of normalized traces. A grid version counts rectangles of prime representations.
 - **Simultaneous Sidon selections.** For all large $k$, arbitrary lists of $k^2\exp(O(\sqrt{\log k}))$ integers suffice to make both $x_i$ and $2i-x_i$ Sidon on every $k$ consecutive rows. The exponent is sharp. Lean verifies pair recovery, finite repair and uniqueness of distances.
@@ -43,6 +45,8 @@ The papers share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revisi
 ```sh
 lake exe cache get
 lake build
+lake env lean paper/xor-cubes/checks/Check.lean
+python paper/xor-cubes/checks/exact.py
 lake env lean paper/twin-selections/checks/Check.lean
 python paper/twin-selections/checks/exact.py
 lake env lean paper/prime-hankel/checks/Check.lean

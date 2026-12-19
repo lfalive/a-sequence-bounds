@@ -1,0 +1,494 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Binary cubes in sets sifted by odd primes},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace BINARY CUBES}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ee}{\mathrm e}
+\linespread{1.055}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Binary cubes in sets sifted by odd primes\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+Identify the integers below a power of two with binary vectors.
+We count ordered affine cubes under bitwise addition in sets that
+avoid given residue classes modulo odd primes.
+After selecting an affine basis of the cube, we impose a squared
+sieve weight at each remaining vertex. A matrix with two rows for
+each bit bounds the contribution of nonconstant frequencies, even
+when their odd denominators grow with the number of bits.
+For $d$ fixed, write $R=2^d-d-1$. In a sufficiently dense subset
+of the indices of odd primes, the proportion of choices of the
+$d+1$ basis vertices that complete to a cube is
+$O_d((\log H)^{-R/2})$, where $H$ is the length of the interval.
+A second prime condition yields an additional saving, with the
+usual local factors. We also give a finite estimate using only
+the modulus $15$.
+
+\phead{1}{Counting completions}
+Let $H=2^b$, $b\ge1$, and $V=\FF_2^b$. Read $x\in V$ as the integer
+$\sum_{j=0}^{b-1}2^jx_j$ when applying ordinary arithmetic functions.
+Write $\oplus$ for addition in $V$ and take all unspecified
+logarithms to base $\ee$. For $A\subseteq V$ define
+\[
+ C_d(A)=\sum_{x,h_1,\ldots,h_d\in V}
+  \prod_{I\subseteq\{1,\ldots,d\}}
+  1_A\left(x\oplus\bigoplus_{i\in I} h_i\right).
+\]
+All cubes are ordered. The directions can be dependent or zero.
+Throughout $d\ge2$ is fixed. Set
+\[
+ m=d+1,\qquad R=2^d-m,\qquad F=|A|,\qquad \alpha=F/H .
+\]
+Specifying $x$ and the $d$ single steps determines all the vertices,
+so $C_d(A)\le F^m$. We seek a saving in this inequality. In the
+usual Gowers notation \cite{tao}, $C_d(A)/H^m=\|1_A\|_{U^d(V)}^{2^d}$.
+
+\newpage
+\phead{2}{Bounds for prime conditions}
+Write $L=\log H$. For even $n$ define
+\[
+ \Sg(n)=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+       \prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2},
+\]
+where $p$ runs over primes. Our two sets of indices are
+\[
+ \begin{aligned}
+ P_H&=\{0\le x<H:2x+1\text{ is prime}\},\\
+ P_H(n)&=\{x\in P_H:n-2x-1\text{ is prime}\}.
+ \end{aligned}
+\]
+\begin{thm}\label{prime}
+There exists $\eta_d>0$ such that the following bounds hold for
+$H$ sufficiently large and $F\ge H\exp(-\eta_d\sqrt L)$.
+\begin{align}
+ A\subseteq P_H &\quad\Longrightarrow\quad
+           C_d(A)/F^m\ll_d L^{-R/2},\label{one}\\
+ A\subseteq P_H(n) &\quad\Longrightarrow\quad
+           C_d(A)/F^m\ll_d (\Sg(n)/L)^R .\label{two}
+\end{align}
+The second estimate is uniform over positive even $n$.
+For $A=P_H(n)$ it holds for all but $O_B(H/L^B)$ even $n$ in
+$(2H,4H]$, for any fixed $B>0$, without a density assumption.
+\end{thm}
+
+For example, $R=4$ when $d=3$. The square root in the exponent
+of the sieve level costs a factor two in the logarithmic saving
+per residue class. Theorem~\ref{general} below allows different
+forbidden sets at different primes. Its proof uses no distribution
+theorem for primes. Only the final almost-all assertion needs a
+lower bound on prime pairs.
+
+\textbf{Context.}
+The binary description of integers also occurs in estimates for
+Walsh coefficients of arithmetic functions, for instance
+Bourgain's work on the M\"obius function \cite{bourgain}.
+Here ordinary periodic functions are evaluated on several
+dependent binary words. We retain arbitrary functions on a
+basis and estimate the other vertices jointly. The sieve uses
+the classical Selberg square construction \cite[Section~4]{ford}.
+The purpose of the matrix estimate is to control the combined
+Fourier expansion of these weights.
+
+\newpage
+\phead{3}{An odd-denominator estimate}
+Let $[m]=\{1,\ldots,m\}$ and let $\TT$ consist of the odd subsets
+of $[m]$ of size at least three. Thus $|\TT|=R$. Put
+$y_S=\bigoplus_{i\in S}x_i$.
+Changing coordinates from $(x,h_1,\ldots,h_d)$ to
+$(x,x\oplus h_1,\ldots,x\oplus h_d)$ gives the identity
+\begin{equation}\label{basis}
+ C_d(A)=\sum_{x_1,\ldots,x_m\in A}\prod_{S\in\TT}1_A(y_S).
+\end{equation}
+Indeed, a sum of an odd number of basis words contains the base
+point once after cancellation. Each selection of directions
+determines whether the first basis word is needed for odd parity.
+
+Write $e_q(u)=\exp(2\pi\mathrm i u/q)$, and use probability
+measure for $L^2$ norms on $V$. Put $P=2^d$.
+\begin{lem}\label{phase}
+Let $q\ge3$ be odd and $t=(t_S)_{S\in\TT}$ nonzero modulo $q$.
+For arbitrary complex functions $f_i$ on $V$,
+\begin{equation}\label{phaseineq}
+ \left|\EE_{x_1,\ldots,x_m\in V}\prod_i f_i(x_i)
+    \, e_q\left(\sum_{S\in\TT}t_S y_S\right)\right|
+ \le \exp\left(-\frac{\lfloor b/\lceil\log_2 q\rceil\rfloor}{4P^2}\right)
+       \prod_i\|f_i\|_2 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Permute the variables so that some $t_S\ne0$ with $1\in S$.
+Regard the phase as a matrix $K$ with row $x_1$ and column
+$(x_2,\ldots,x_m)$. Up to permutation of columns, $K$ is the
+tensor product of the one-bit matrices $K_j$ of size $2\times P$.
+The $j$th factor uses the multiplier $2^j$. This follows directly
+by writing each $y_S$ as a binary expansion. The left side of
+\eqref{phaseineq} is at most
+\[
+ \frac{\|K\|_{\op}}{H^{m/2}}\prod_i\|f_i\|_2,\qquad
+ \frac{\|K\|_{\op}}{H^{m/2}}=
+ \prod_{j=0}^{b-1}\frac{\|K_j\|_{\op}}{\sqrt{2P}} .
+\]
+Here the operator norms use Euclidean measure, and the factors
+$H^{1/2}$ from the input functions account for the normalization.
+
+\newpage
+For $\sigma=(\sigma_2,\ldots,\sigma_m)\in\{-1,1\}^d$ put
+\[
+ s(\sigma)=\sum_{S\ni1} t_S\prod_{i\in S\setminus\{1\}}\sigma_i,
+ \qquad z_j=P^{-1}\sum_\sigma e_q(2^j s(\sigma)).
+\]
+Flipping the row bit changes a participating parity bit by $1$ or
+$-1$ according to the parity of its remaining bits. Taking
+$\sigma_i=(-1)^{(x_i)_j}$ gives the formula for the normalized
+inner product $z_j$ of the two rows, up to conjugation. Hence
+\begin{equation}\label{norm}
+ \nu_j^2:=\frac{\|K_j\|_{\op}^2}{2P}=\frac{1+|z_j|}{2}.
+\end{equation}
+The values $s(\sigma)$ cannot all agree modulo $q$. The monomials
+in this sum are distinct nonconstant sign characters. Multiplying
+a constant function by each character and summing would give
+$Pt_S=0\bmod q$ for each selected $S$, impossible since $q$ is odd.
+
+Pick two signs giving a nonzero difference $a\bmod q$. In any
+block of $\ell=\lceil\log_2 q\rceil$ consecutive bit positions,
+some $j$ has $\|2^ja/q\|_{\mathbb R/\mathbb Z}\ge1/4$.
+At the first position the distance is at least $1/q$ since
+doubling is invertible. While the distance is below $1/4$, it
+doubles at the next position. This proves the assertion.
+At the chosen position, both ordered differences $a,-a$ have
+cosine at most zero, so
+\[
+ 1-|z_j|^2
+   =P^{-2}\sum_{\sigma,\tau}
+     \left(1-\cos\frac{2\pi 2^j(s(\sigma)-s(\tau))}{q}\right)
+   \ge 2/P^2 .
+\]
+By \eqref{norm}, $1-\nu_j^2\ge(1-|z_j|^2)/4$ and therefore
+$\nu_j\le\exp(-1/(4P^2))$. All other factors are at most one.
+Taking disjoint full blocks proves the lemma.
+\end{proof}
+
+This estimate allows common divisors of the frequencies with $q$.
+In particular it applies when a common denominator is formed from
+periods at several vertices.
+
+\newpage
+\phead{4}{A finite estimate in dimension three}
+For a function $g$ of period $q$, write
+$g(u)=\sum_{t\bmod q}\widehat g(t)e_q(tu)$ and
+$\mathcal L(g)=\sum_t|\widehat g(t)|$. We will also use this
+notation with frequencies in $\mathbb Q/\mathbb Z$, merging
+identical frequencies from different periods.
+
+\begin{prop}\label{small}
+Let $A\subseteq P_H$ and $d=3$. With
+$r=\sqrt{(8+\sqrt{43})/16}<2^{-1/16}$ and
+$K=(32/15)^4-(8/15)^4$,
+\begin{equation}\label{explicit}
+ C_3(A)\le (8/15)^4 F^4+K H^2F^2r^{b-3}+8F^3 .
+\end{equation}
+The last term can be reduced to $4F^3$ if $1\notin A$. In
+particular $C_3(A)/F^4\le (8/15)^4+o(1)$ uniformly for
+$F\ge H^{31/32}$ as $H\to\infty$. For this range of $F$,
+$C_3(A)<F^4/8$ already holds whenever $b\ge1604$.
+\end{prop}
+\begin{proof}
+Replace $1_A$ at the four dependent vertices by
+$g(u)=1_{\gcd(2u+1,15)=1}$. At any such vertex there are at
+most two exceptional values, $1$ and $2$, corresponding to the
+primes $3$ and $5$. Prescribing the vertex leaves at most $F^3$
+choices in \eqref{basis}, by solving for one participating word.
+
+For $p=3,5$ the local factor deletes one residue, so its constant
+coefficient is $(p-1)/p$ and each of the $p-1$ other coefficients
+has modulus $1/p$. By the Chinese remainder theorem the characters
+factor, giving $\widehat g(0)=8/15$ and
+$\mathcal L(g)=(4/3)(8/5)=32/15$. Removing the all-zero
+frequency from the fourfold expansion leaves mass $K$.
+
+For a nonzero frequency vector, reorder the variables as in
+Lemma~\ref{phase}. The eight sign values reduce to four values
+of the form $a u+b'v+cuv$ with $u,v=\pm1$, each taken twice.
+The three pairwise products of three signs are $u,v,uv$ in some
+order. Since the values are nonconstant, at least six of the
+sixteen ordered differences are nonzero modulo $15$.
+For a nonzero difference $w$, the mean of
+$\cos(2\pi 2^j w/15)$ over any four consecutive bits equals
+$-1/2$ for $w=5,10$, $-1/4$ for $w=3,6,9,12$, and $1/8$ for units.
+In the last case the powers and their negatives run over the
+units, whose exponential sum is $\mu(15)=1$.
+
+Consequently the four-bit mean of $|z_j|^2$ is at most
+$(10+6/8)/16=43/64$. Cauchy--Schwarz and \eqref{norm} bound the
+geometric mean of $\nu_j$ by $r$. We have $r^2<11/12$ and
+$2\cdot11^8<12^8$. Thus the full product is at most $r^{b-3}$.
+Applying the matrix bound with $f_i=1_A$ gives \eqref{explicit}.
+
+For $F\ge H^{31/32}$, division by $F^4$ gives the upper bound
+\[
+ U_b=(8/15)^4+K\,t^b r^{b-3}+8\cdot 2^{-31b/32},
+ \qquad t=2^{1/16}.
+\]
+This decreases to $(8/15)^4$ because $tr<1$. For clarity,
+$U_{1603}>1/8$ and $U_{1604}<1/8$. These comparisons follow by
+bounding $10^8r$ between $95385528$ and $95385529$ and $10^8t$
+between $104427378$ and $104427379$. The last term is below
+$2^{-1000}$ at $b=1604$.
+\end{proof}
+
+\newpage
+\phead{5}{A square sieve weight}
+Fix a finite collection $\PP$ of odd primes. For each $p\in\PP$
+let $\Omega_p$ be a nonempty proper set of residues, and put
+\[
+ \theta_p=|\Omega_p|/p,\quad \beta_p=1-\theta_p,\quad
+ h_p=\theta_p/\beta_p,\qquad V_0=\prod_{p\in\PP}\beta_p .
+\]
+An integer is called sifted if it avoids all the $\Omega_p$.
+A prime with no restriction may simply be omitted.
+For $D\ge2$ let $\dd$ consist of all divisors $a\le D$ of
+$\prod_{p\in\PP}p$. Set $h(a)=\prod_{p\mid a}h_p$ and
+$G_D=\sum_{a\in\dd}h(a)$.
+
+\begin{lem}\label{weight}
+There exists a nonnegative periodic function $W$ equal to one on
+sifted integers, with
+\[
+ \widehat W(0)=1/G_D,\qquad \mathcal L(W)\le D^6 .
+\]
+Every frequency of $W$ has odd reduced denominator at most $D^2$.
+If $\sum_{p\in\PP}\theta_p\log p\le\tfrac12\log D$, then
+$1/G_D\le2V_0$.
+\end{lem}
+\begin{proof}
+Use a centered form of the Selberg square \cite{ford}. Define
+\[
+ \chi_p(u)=\frac{1_{u\bmod p\notin\Omega_p}}{\beta_p}-1,\qquad
+ \chi_a=\prod_{p\mid a}\chi_p,\qquad
+ W=\left(G_D^{-1}\sum_{a\in\dd}\chi_a\right)^2 .
+\]
+Each factor has mean zero, variance $h_p$, and value $h_p$ on
+allowed residues. Over a full common period, independence by the
+Chinese remainder theorem makes the $\chi_a$ orthogonal, with
+mean squares $h(a)$. This proves the asserted constant term and
+the value on sifted integers.
+
+The product $\chi_a\chi_c$ has period $[a,c]\le D^2$ and
+supremum norm at most $ac\le D^2$, since $|\chi_p|\le p$.
+Its Fourier mass is at most $D^4$. There are at most $D^2$
+ordered products and $G_D\ge1$. Summing proves both Fourier
+claims, without a bound on the full common period.
+
+\newpage
+Finally choose each prime independently with probability
+$\theta_p$ and multiply the selected primes to obtain $Y$.
+Then $\Pr(Y=a)=V_0 h(a)$ for each divisor of the full product,
+and $\EE\log Y=\sum_p\theta_p\log p$. Markov's inequality gives
+$V_0G_D=\Pr(Y\le D)\ge1/2$ under the stated condition.
+\end{proof}
+
+\phead{6}{Combining the weights}
+The following weighted estimate retains arbitrary functions on
+the $m$ selected vertices. Write
+\[
+ \lambda=\lceil 2R\log_2 D\rceil,\qquad
+ \Delta=D^{6R}\exp\left(-\frac{\lfloor b/\lambda\rfloor}{4P^2}\right).
+\]
+\begin{thm}\label{general}
+For $W$ as in Lemma~\ref{weight} and complex $f_i$ on $V$,
+\begin{equation}\label{weighted}
+ \left|\EE_{x_1,\ldots,x_m}
+  \prod_i f_i(x_i)\prod_{S\in\TT}W(y_S)
+       -G_D^{-R}\prod_i\EE f_i\right|
+ \le\Delta\prod_i\|f_i\|_2.
+\end{equation}
+If at most $E$ elements of $A$ fail the sieve, then
+\begin{equation}\label{finite}
+ C_d(A)\le F^m G_D^{-R}+H^m\alpha^{m/2}\Delta+RE F^{m-1}.
+\end{equation}
+\end{thm}
+\begin{proof}
+Expand the $R$ weights separately in ordinary Fourier series.
+The tuple of zero frequencies gives exactly the main term.
+For any other tuple take $q$ to be the least common multiple of
+the $R$ reduced denominators. This is odd, $3\le q\le D^{2R}$,
+and at least one coefficient remains nonzero modulo $q$.
+Apply Lemma~\ref{phase} to that tuple. The sum of absolute
+coefficients is at most $\mathcal L(W)^R$, proving
+\eqref{weighted}.
+
+In \eqref{basis} prescribing one exceptional dependent vertex
+leaves at most $F^{m-1}$ choices, even for degenerate cubes.
+For all remaining counted tuples the product of weights is one.
+Nonnegativity allows us to sum over every basis in $A^m$.
+Now apply \eqref{weighted} to $f_i=1_A$ and multiply by $H^m$.
+\end{proof}
+
+\newpage
+\phead{7}{Choosing the level}
+\begin{cor}\label{level}
+Fix $\kappa\ge1$. There exist constants $a_d,\eta_d,c_d>0$
+such that the following holds for all sufficiently large $H$.
+Put
+\[
+ D=\exp(a_d\sqrt L),\quad z=D^{1/(4\kappa)},\quad
+ \PP\subseteq\{p:2<p\le z\}.
+\]
+Suppose $\sum_{p\in\PP}\theta_p\log p\le2\kappa\log z$.
+If $F\ge H\exp(-\eta_d\sqrt L)$, then
+\begin{equation}\label{levelineq}
+ C_d(A)/F^m \le (2V_0)^R + O_d(\exp(-c_d\sqrt L))+RE/F .
+\end{equation}
+\end{cor}
+\begin{proof}
+The prime sum condition gives the last conclusion of
+Lemma~\ref{weight}. For large $H$ we have
+$\lambda\le 3R\log D/\log 2$, hence
+\[
+ \log\Delta\le
+ \left(6R a_d-\frac{1}{12P^2 R a_d}\right)\sqrt L
+ +\frac1{4P^2}.
+\]
+Taking $a_d=1/(12PR)$ gives the coefficient $-1/(2P)$.
+We can take $\eta_d=1/(4Pm)$ and $c_d=1/(4P)$, since
+$\alpha^{-m/2}\le\exp(\sqrt L/(8P))$.
+Divide \eqref{finite} by $F^m$ to conclude.
+\end{proof}
+
+\textbf{Proof of Theorem~\ref{prime}.}
+Use $\kappa=2$ and all odd primes up to $z$.
+For \eqref{one}, exclude $2x+1=0\bmod p$. For \eqref{two},
+also exclude $2x+1=n\bmod p$. The latter classes coincide
+when $p\mid n$. Since $\theta_p\le2/p$, Mertens' estimate
+$\sum_{p\le z}(\log p)/p=\log z+O(1)$ verifies the sum condition
+for large $H$. The number $E$ is at most $2z$, since a forbidden
+prime value must equal the sieving prime and each linear form
+takes that value at most once per prime.
+
+In the one-prime case $V_0\ll 1/\log z$ by Mertens' product theorem.
+In the two-prime case, for $p\nmid n$ we have
+$1-2/p=(1-1/p)^2(1-1/(p-1)^2)$.
+
+\newpage
+Changing this factor at an odd $p\mid n$ multiplies it by
+$(p-1)/(p-2)$. Thus
+\[
+ V_0\ll (\log z)^{-2}
+     \prod_{\substack{2<p\le z\\p\mid n}}\frac{p-1}{p-2}
+ \ll \Sg(n)/L ,
+\]
+uniformly in $n$, since $\log z\asymp_d\sqrt L$.
+Here $\Sg(n)$ is bounded below by an absolute positive constant.
+Both error terms in \eqref{levelineq} are smaller than any fixed
+negative power of $L$. This proves \eqref{one} and \eqref{two}.
+
+For the last assertion use Akeno's Theorem~1.1 \cite{ak} with
+modulus one and scale $X=4H$. Choose smooth weights between zero
+and one, the first nonzero with support in $[1/8,1/4]$, the second
+compactly supported in $(0,1)$ and equal to one on $[1/4,7/8]$.
+On the first support and for $X/2<n\le X$, the complement lies
+in the second plateau. The ordinary weighted count of pairs
+$u+v=n$ is therefore $\asymp X$.
+Outside $O_B(X/(\log X)^B)$ exceptions, the corresponding
+von Mangoldt weighted count is $\gg X\Sg(n)$, taking the error
+exponent at least $\max(B,2)$. Terms involving proper prime
+powers cost $O(\sqrt X(\log X)^3)$. Since $X/4=H$, every
+remaining first prime has the form $2x+1$ with $0\le x<H$.
+Division by $(\log X)^2$ gives $F\gg H/L^2$, more than the
+required threshold for large $H$. \hfill$\square$
+
+\phead{8}{Scope and checks}
+The density threshold applies to the chosen subset itself.
+In particular the estimate does not provide representations for
+every even integer. The periodic phase argument needs odd
+denominators, since a power of two can disappear on higher bits.
+The finite tests in \texttt{checks/exact.py} verify the four-bit
+averages using integer residue counts, the square weight identities
+over a full period, and the two descriptions of the cube count on
+small sets. The asymptotic results and the matrix estimates have
+paper proofs.
+
+\textbf{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, checks and writing.
+This research preprint has not undergone peer review.
+
+\newpage
+\phead{9}{A numerical illustration}
+For $H=256$ and $d=3$ one can count directly by grouping the two
+opposite faces of the cube. For $a,c\in V$ put
+\[
+ M_A(a,c)=
+ \#\{x:x,x\oplus a,x\oplus c,x\oplus a\oplus c\in A\}.
+\]
+Then $C_3(A)=\sum_{a,c}M_A(a,c)^2$, since any two starting
+points determine the remaining direction. For comparison define
+$D_3(A)$ by counting only cubes with eight distinct vertices.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Set & $F$ & $C_3(A)$ & $D_3(A)$\\
+\midrule
+$P_H$ & 96 & 3,799,584 & 1,510,656\\
+$P_H(600)$ & 54 & 237,312 & 6,720\\
+$P_H(630)$ & 65 & 541,249 & 61,824\\
+$P_H(770)$ & 34 & 44,008 & 0\\
+$P_H(840)$ & 62 & 463,336 & 57,792\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite computations include all direction choices in the
+middle count. In the last column a fixed nondegenerate first face
+excludes exactly the four positions on that face for the second
+starting point. This explains why degeneracies can contribute a
+substantial fraction of the total for small sets.
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{3pt}
+\bibitem{ak} M. Akeno,
+\href{https://arxiv.org/abs/2606.29559}{\emph{On the level of
+distribution of Goldbach primes and its applications}},
+arXiv:2606.29559.
+\bibitem{bourgain} J. Bourgain,
+\href{https://arxiv.org/abs/1109.2784}{\emph{Moebius--Walsh
+correlation bounds and an estimate of Mauduit and Rivat}},
+arXiv:1109.2784.
+\bibitem{ford} K. Ford,
+\href{https://ford126.web.illinois.edu/sieve2023.pdf}
+{\emph{Sieve Methods Lecture Notes}}, Spring 2023.
+\bibitem{tao} T. Tao,
+\href{https://terrytao.wordpress.com/wp-content/uploads/2011/03/higher-book.pdf}
+{\emph{Higher Order Fourier Analysis}}, American Mathematical Society,
+2012.
+\end{thebibliography}
+\endgroup
+\end{document}

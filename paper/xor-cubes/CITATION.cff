@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the preprint and include the version used for the exact checks."
+type: software
+title: "Finite checks for binary cubes in sets sifted by odd primes"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "binary cubes"
+  - "Gowers norms"
+  - "sieve methods"
+  - "prime pairs"
+preferred-citation:
+  type: unpublished
+  title: "Binary cubes in sets sifted by odd primes"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/xor-cubes/paper.pdf"
