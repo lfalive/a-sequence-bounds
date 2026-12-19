@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "SidonErasures", "FreimanLists"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "SidonErasures", "FreimanLists", "SiftedFourth"]
 
 [[require]]
 name = "mathlib"
@@ -41,3 +41,7 @@ srcDir = "paper/sidon-erasures/lean"
 [[lean_lib]]
 name = "FreimanLists"
 srcDir = "paper/freiman-lists/lean"
+
+[[lean_lib]]
+name = "SiftedFourth"
+srcDir = "paper/sifted-fourth/lean"

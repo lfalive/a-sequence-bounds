@@ -1,0 +1,649 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={A cubic criterion for fourth moments on sifted sets},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} HARMONIC ANALYSIS \enspace / \enspace SIFTED SETS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\N}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\linespread{1.07}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\oo}{\Omega}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+{\LARGE\bfseries\color{ink}A cubic criterion for fourth moments\\[3pt]on sifted sets\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+At each prime $p$ forbid a fraction $\theta_p\le1/4$ of the residue
+classes. Under a logarithmic bound on the sieve dimension, we
+characterize when the predicted density gives a uniform fourth-moment
+restriction estimate, allowing the forbidden classes to vary arbitrarily.
+The criterion is boundedness of $\sum_p\theta_p^3$. A weighted count
+of pairs exchanges the sum and difference in an additive quadruple.
+Normalizing both local densities cancels a quadratic loss. Conversely,
+consecutive forbidden classes give a cubic obstruction by the Chinese
+remainder theorem. For fixed forbidden sets the exact criterion
+uses the sum of their nonconstant local fourth moments. We prove it
+by placing positive eigenvector weights on pairs, and obtain a
+sharp order bound for Hankel matrices indexed by primes.
+
+\phead{1}{The uniform constant}
+Fix $C\ge1$. A finite profile consists of integers
+$0\le\nu_p\le p/4$, zero outside finitely many primes, with
+$\theta_p=\nu_p/p$ and
+\begin{equation}\label{dim}
+  \sum_{p\le y}\theta_p\log p\le C\log y
+       \qquad(y\ge2).
+\end{equation}
+For each prime choose $\oo_p\subseteq\mathbb Z/p\mathbb Z$ of size
+$\nu_p$. On an interval $I$ of $N$ consecutive integers let
+\[
+ A=\{a\in I:a\bmod p\notin\oo_p\text{ for all }p\},
+ \qquad V=\prod_p(1-\theta_p),\qquad
+ H=\sum_p\theta_p^3 .
+\]
+In defining the uniform constant we take $N\ge2$ at least as large
+as every prime with $\nu_p>0$. This condition keeps the predicted
+density on the scale of the interval. For functions supported on $A$
+write
+\[
+ \E(f)=\int_0^1\Big|\sum_{a\in A} f(a)e^{2\pi i a\alpha}\Big|^4
+      d\alpha,\qquad
+ \kk(\nu)=\sup_{I,\oo,\,f\ne0}
+    \frac{\E(f)}{N V^2\big(\sum_a |f(a)|^2\big)^2}.
+\]
+The supremum includes every allowed interval length and every
+placement of the forbidden classes with the given sizes.
+
+\begin{thm}\label{main}
+For every profile satisfying \eqref{dim},
+\[
+       \tfrac12 e^{H/4}\ \le\ \kk(\nu)\ \ll_C\ e^{8H}.
+\]
+\end{thm}
+
+\newpage
+\phead{2}{What the criterion measures}
+For a family of profiles with common $C$, Theorem~\ref{main} gives
+\[
+ \sup_{\nu}\kk(\nu)<\infty
+ \quad\Longleftrightarrow\quad
+ \sup_{\nu}\sum_p\theta_p^3<\infty .
+\]
+The lower bound permits a choice of the forbidden classes and of
+the interval length. It makes no assertion that every arrangement
+with the same sizes has a large fourth moment on a given short interval.
+The constants in the exponential are not optimized.
+
+\textbf{Examples.}
+Choose primes $2^{2^j}<p_j<2^{2^j+1}$ for $j\ge1$ by Bertrand's
+postulate. At $p_j$ forbid $\lfloor p_j/(4j^\beta)\rfloor$ classes
+and use any finite initial segment of this profile. The geometric
+growth of $\log p_j$ implies \eqref{dim} with an absolute constant,
+uniformly for $\beta>0$. Thus the fourth-moment constants are bounded
+exactly for $\beta>1/3$. At $\beta=1/2$ the quadratic sums
+$\sum_p\theta_p^2$ are unbounded, while at $\beta=1/3$ every sum
+with exponent strictly larger than three stays bounded.
+
+\textbf{Context.}
+Restriction estimates for the primes go back to Bourgain and Green.
+Green and Tao \cite[Proposition 4.2]{gt} establish restriction
+estimates for enveloping sieves attached to systems of linear forms,
+for every fixed exponent above two. Ramar\'e \cite{ra} studies the
+dependence on the exponent, well-spaced sampling and intervals.
+Ramar\'e and Ruzsa \cite{rr} study additive bases inside general
+sifted sequences. We focus on the fourth moment, with variable,
+possibly unbounded numbers of forbidden classes and a worst case
+over all their placements. For bounded $\nu_p$ the cubic sum is
+automatically bounded.
+
+\textbf{Idea of proof.}
+Orthogonality expresses $\E(f)$ as a sum over $a+b=c+d$.
+An upper bound sieve for $a+b=m$ contains a factor depending
+on $m$. Even for the primes, bounding this factor by its maximum
+can lose a growing factor. We charge part of each quadruple to its
+difference $a-c=d-b$. Each of the two pair counts then carries a
+weight from the other count. The local normalizations are essential
+when the quadratic sums diverge.
+
+The proof uses a standard arithmetic large sieve bound, recalled
+below, and two elementary truncations by the logarithm of a divisor.
+Neither step needs a bound on $\max_p\nu_p$. Sections~7--10 refine
+the result by retaining the shapes of the forbidden sets.
+
+\newpage
+\phead{3}{A large sieve bound in progressions}
+Put $\eta=1/(100C)$, $z=N^\eta$ and $V_z=\prod_{p\le z}(1-\theta_p)$.
+We may omit primes above $z$ at bounded cost since
+\[
+  1\le V_z/V\le \exp\left(2\sum_{z<p\le N}\theta_p\right)
+     \le \exp(2C/\eta).
+\]
+Here and below a product over an empty set equals one.
+
+We use a simple observation twice. Given $g_p\ge0$ for $p\le z$,
+put $P_z=\prod_{p\le z}p$ and $g(d)=\prod_{p\mid d}g_p$ for $d\mid P_z$.
+Expanding the logarithm additively gives
+\begin{equation}\label{mass}
+ \frac{\sum_{d\mid P_z}g(d)\log d}{\prod_{p\le z}(1+g_p)}
+       =\sum_{p\le z}\frac{g_p}{1+g_p}\log p .
+\end{equation}
+If the right side is at most $2C\log z$, the sum of $g(d)$ over
+$d\le N^{1/4}$ retains at least half of the full product, by
+Markov's inequality. Condition \eqref{dim} is used with $y=z$
+when $z\ge2$. If $z<2$ both sums in \eqref{mass} vanish.
+
+\begin{lem}\label{prog}
+For $p\le z$ choose forbidden sets $F_p$ of relative sizes
+$\alpha_p\le2\theta_p$. For $d\le N^{1/4}$ and any residue $b\bmod d$,
+\[
+ \#\{x\in I:x\equiv b\bmod d,\ x\bmod p\notin F_p\ (p\le z)\}
+ \ll \frac{N}{d}\prod_{\substack{p\le z\\p\nmid d}}(1-\alpha_p).
+\]
+\end{lem}
+\begin{proof}
+Write $x=b+dn$ and omit the conditions at primes dividing $d$.
+The remaining forbidden sets for $n$ retain their sizes. The interval
+for $n$ has at most $N/d+1$ integers. The arithmetic large sieve
+\cite[eq.~(1)]{ko}, applied after translation with $Q=N^{1/4}$,
+bounds the count by
+\[
+ \frac{N/d+1+Q^2}
+ {\displaystyle\sum_{\substack{q\mid P_z,\,q\le Q\\(q,d)=1}}
+     \prod_{p\mid q}\frac{\alpha_p}{1-\alpha_p}} .
+\]
+The numerator is $O(N/d)$. Set $g_p=\alpha_p/(1-\alpha_p)$ for
+$p\nmid d$, and $g_p=0$ otherwise. The right side of \eqref{mass}
+is at most $2C\log z$. The denominator is therefore at least
+$\frac12\prod_{p\le z,\,p\nmid d}(1-\alpha_p)^{-1}$.
+\end{proof}
+
+\newpage
+\phead{4}{The normalized local factors}
+For $\sigma\in\{+,-\}$, set
+\[
+ \rho_{\sigma,p}(m)=
+     \#\{(u,v)\in\oo_p^2:u\mathbin{\sigma}v=m\bmod p\}.
+\]
+Thus $0\le\rho_{\sigma,p}(m)\le\nu_p$ and
+$\sum_{m\bmod p}\rho_{\sigma,p}(m)=\nu_p^2$.
+The fraction of residues $x$ for which both $x,y$ avoid $\oo_p$
+when $x\mathbin{\sigma}y=m$ is
+\[
+ u_{\sigma,p}(m)=1-2\theta_p+\rho_{\sigma,p}(m)/p.
+\]
+Define the normalized products
+\begin{equation}\label{factors}
+ S_\sigma(m)=\prod_{p\le z}\frac{u_{\sigma,p}(m)}{(1-\theta_p)^2}
+   = B\prod_{p\le z}(1+g_{\sigma,p}(m)),
+\end{equation}
+where
+\[
+ B=\prod_{p\le z}\frac{1-2\theta_p}{(1-\theta_p)^2},
+ \qquad
+ g_{\sigma,p}(m)=\frac{\rho_{\sigma,p}(m)}{p(1-2\theta_p)} .
+\]
+All $S_\sigma(m)$ are positive. The minus factor is even in $m$.
+
+\begin{lem}\label{weighted}
+Let $\sigma,\tau\in\{+,-\}$, $m,b\in\mathbb Z$ and
+$\epsilon\in\{-1,1\}$. Then
+\begin{equation}\label{estimate}
+ \sum_{\substack{x,y\in A\\ x\mathbin{\sigma}y=m}}
+    S_\tau(\epsilon x+b)
+       \ll N V_z^2 S_\sigma(m)e^{8H}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For each $x$, the factors $g_p=g_{\tau,p}(\epsilon x+b)$ satisfy
+$0\le g_p\le2\theta_p$. Thus \eqref{mass} bounds their product
+$\prod(1+g_p)$ by twice the expansion over $d\mid P_z$,
+$d\le N^{1/4}$. For such $d$ the coefficient
+$\prod_{p\mid d}g_{\tau,p}(\epsilon x+b)$ depends only on $x\bmod d$
+and has mean over that modulus
+\[
+       \prod_{p\mid d}\frac{\theta_p^2}{1-2\theta_p}
+\]
+by the Chinese remainder theorem.
+
+Write $u_p=u_{\sigma,p}(m)$. The pair condition is a sieve on $x$
+with forbidden fractions $1-u_p\le 2\theta_p$, apart from interval
+conditions and the primes above $z$, which we may drop for an upper
+bound. Applying Lemma~\ref{prog} in each residue of $x\bmod d$
+bounds the term for $d$, before the factor $2B$, by
+\[
+      O\left(N \prod_{p\le z}u_p
+           \prod_{p\mid d}\frac{\theta_p^2}{(1-2\theta_p)u_p}\right).
+\]
+
+\newpage
+All terms are nonnegative. Restoring $2B$ and extending the sum to
+all divisors of $P_z$ now gives a bound of order
+\[
+ N V_z^2 S_\sigma(m)
+   \prod_{p\le z}\left[\frac{1-2\theta_p}{(1-\theta_p)^2}
+      \left(1+\frac{\theta_p^2}{(1-2\theta_p)u_p}\right)\right].
+\]
+For $0\le\theta\le1/4$ and $u\ge1-2\theta$ the exact cancellation is
+\begin{equation}\label{local}
+ \frac{1-2\theta}{(1-\theta)^2}
+   \left(1+\frac{\theta^2}{(1-2\theta)u}\right)
+ =1+\frac{\theta^2(1-u)}{(1-\theta)^2 u}\le1+8\theta^3.
+\end{equation}
+This proves \eqref{estimate}.
+\end{proof}
+
+\phead{5}{Exchanging sums and differences}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+By orthogonality and absolute values, $\E(f)$ is at most
+$\sum F_a F_b F_c F_d$, where $F_x=|f(x)|$ and the sum is over all
+ordered quadruples in $A^4$ with $a+b=c+d$. For each such quadruple set
+\[
+    m=a+b=c+d,\qquad h=a-c=d-b,\qquad
+    Z=S_-(h)/S_+(m).
+\]
+The arithmetic--geometric mean inequality gives
+\begin{equation}\label{exchange}
+ 4F_a F_b F_c F_d
+ \ \le\ Z\big(F_a^2 F_b^2+F_c^2 F_d^2\big)
+       +Z^{-1}\big(F_a^2 F_c^2+F_b^2 F_d^2\big).
+\end{equation}
+For each squared pair the remaining coefficient has bounded sum.
+The table lists the exact inputs to Lemma~\ref{weighted}.
+\[
+ \begin{array}{cccc}
+  \text{Fixed pair} & \text{Equation for the others}
+      & \text{Weight in the sum} & \text{Divisor}\\
+  \hline
+  (a,b) & c+d=m & S_-(a-c)& S_+(m)\\
+  (c,d) & a+b=m & S_-(a-c)& S_+(m)\\
+  (a,c) & d-b=h & S_+(c+d)& S_-(h)\\
+  (b,d) & a-c=h & S_+(a+b)& S_-(h)
+ \end{array}
+\]
+In each case the local factor on the right of \eqref{estimate} cancels
+the divisor. This includes $h=0$ and all repeated indices. Thus each
+of the four terms in \eqref{exchange} sums to at most
+$O(NV_z^2 e^{8H})(\sum_x F_x^2)^2$. Since $V_z\ll_C V$ the
+upper bound follows.
+\end{proof}
+
+\newpage
+\phead{6}{The obstruction from intervals of residues}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+For $B\subseteq\mathbb Z/p\mathbb Z$ let $E_p(B)$ count the ordered
+solutions to $a+b=c+d$ in $B^4$ modulo $p$. Orthogonality gives
+\[
+ E_p(B)=\frac1p\sum_{r\bmod p}
+        \left|\sum_{b\in B} e^{2\pi i rb/p}\right|^4 .
+\]
+Choose $\oo_p=\{0,\ldots,\nu_p-1\}$ and write $B_p$ for its complement.
+The nonzero Fourier coefficients of these indicators differ by a
+sign. At the zero frequency the contribution for $B_p$ is
+$p^3(1-\theta_p)^4$. In $\oo_p$ all sums lie in an interval of
+length less than $p$, so the triangular counts give
+\[
+       E_p(\oo_p)=(2\nu_p^3+\nu_p)/3 .
+\]
+The empty set has the same formula. Consequently
+\begin{equation}\label{local-lower}
+ \frac{E_p(B_p)}{p^3(1-\theta_p)^4}
+ =1+\frac{2\theta_p^3/3+\theta_p/(3p^2)-\theta_p^4}
+             {(1-\theta_p)^4}
+ \ \ge\ 1+\frac5{12}\theta_p^3\ \ge\ \exp(\theta_p^3/4).
+\end{equation}
+The last step follows from $\log(1+x)\ge x/(1+x)$ for $x\ge0$
+and $\theta_p\le1/4$.
+
+Assume the profile is nonempty. Take $M=\prod_{\nu_p>0}p$,
+$I=\{0,\ldots,M-1\}$, $N=M$ and $f=1_A$. Then $|A|=M V$.
+The Chinese remainder theorem gives
+\[
+        E_M(A)=\prod_{\nu_p>0}E_p(B_p)
+                   \ge M^3 V^4 \exp(H/4).
+\]
+Here $E_M$ counts congruences modulo $M$. Each congruence class of
+sums splits into at most two ordinary sums. If their counts are
+$r,s$, the inequality $(r+s)^2\le2(r^2+s^2)$ shows that
+$\E(1_A)\ge E_M(A)/2$. Dividing by $M V^2 |A|^2$ proves the result.
+For the empty profile take $N=2$ and $f=1_I$ directly.
+\end{proof}
+
+The use of one full period explains the supremum over interval
+lengths in the criterion. Both the choice of intervals modulo each
+prime and the real interval length in this example are explicit.
+
+\newpage
+\phead{7}{Keeping the forbidden sets fixed}
+Write $\kk(\oo)$ for the same supremum as $\kk(\nu)$ with the
+sets $\oo_p$ now fixed. Put $\beta_p=1-\theta_p$. For
+$F:\mathbb F_p\to\mathbb C$ we normalize the Fourier transform by
+$\widehat F(r)=p^{-1}\sum_x F(x)e^{-2\pi i rx/p}$. Set
+\[
+  D_p=\sum_{r\ne0}|\widehat{1_{\oo_p}}(r)|^4
+       = E_p(\oo_p)/p^3-\theta_p^4 .
+\]
+In particular $0\le D_p\le\theta_p^3$, since three entries determine
+an additive quadruple.
+
+\begin{thm}\label{shape}
+Under the assumptions of Theorem~\ref{main},
+\begin{equation}\label{shapeineq}
+  \frac12\prod_p(1+D_p/\beta_p^4)
+    \ \le\ \kk(\oo)\ \ll_C\ \prod_p(1+54D_p).
+\end{equation}
+Thus the criterion for a family of fixed arrangements with common
+$C$ is boundedness of $\sum_p D_p$.
+\end{thm}
+The lower bound follows from Section~6 with the actual complement
+$B_p$ at each prime, since $E_p(B_p)/p^3=\beta_p^4+D_p$.
+The criterion follows from \eqref{shapeineq} and $D_p\le1/64$.
+
+This can distinguish two arrangements of the same sizes.
+For the lacunary primes of Section~2 take $\nu_{p_j}=\lfloor p_j/4\rfloor$.
+Consecutive forbidden classes give unbounded constants. On the other
+hand, a uniformly random set of size $\nu_p$ has
+$\mathbb E D_p\le6/p$. Indeed a quadruple with four distinct entries
+lies in the set with probability at most $\theta_p^4$, and there are
+at most $6p^2$ quadruples with a repeated entry. Choosing each set to
+do at least as well as this average gives bounded constants on every
+initial segment since $\sum_j 1/p_j<\infty$.
+
+\textbf{Local matrix.}
+Fix a prime and abbreviate $B=\mathbb F_p\setminus\oo_p$,
+$\beta=\beta_p$, $\theta=\theta_p$, $D=D_p$. Use four disjoint
+copies of $B^2$ as a vertex set $\mathcal U$. Each solution
+$Q=(a,b,c,d)\in B^4$ of $a+b=c+d$ selects four vertices, one
+in each copy, in the order
+\[
+                  (a,b),\quad(c,d),\quad(a,c),\quad(b,d).
+\]
+Write $\chi_Q$ for the indicator vector of these vertices. Define
+the real symmetric matrix
+\[
+              L=\frac1{4p\beta^2}\sum_Q\chi_Q\chi_Q^{\top}.
+\]
+
+\newpage
+\phead{8}{A spectral estimate for the local matrix}
+Let $\mathbf 1$ denote the constant vector on $\mathcal U$ and
+$e=\mathbf 1/\sqrt{|\mathcal U|}$. We claim that the largest
+eigenvalue $\lambda$ of $L$ satisfies
+\begin{equation}\label{eig}
+       1\le 1+D/\beta^4=\langle e,Le\rangle
+          \le\lambda\le1+54D .
+\end{equation}
+The equality follows from $|\mathcal U|=4p^2\beta^2$ and
+$\sum_Q1=E_p(B)=p^3(\beta^4+D)$.
+
+The row sum at a vertex is $u_{\sigma,p}(m)/\beta^2$.
+Here $\sigma$ and $m$ refer to the fixed sum for the first two
+copies and the fixed difference for the last two, with the order of
+the fourth pair reversed when taking the difference.
+For both signs, Parseval gives
+\[
+       \frac1p\sum_{m\bmod p}|u_{\sigma,p}(m)-\beta^2|^2=D,
+\]
+because the nonconstant coefficients of $u_{\sigma,p}$ have moduli
+$|\widehat{1_B}(r)|^2$. Each label $m$ occurs at most $p$ times
+per copy. Consequently $\|(L-\mathrm{Id})e\|_2^2\le D/\beta^6$.
+
+\textbf{The orthogonal directions.}
+For any real $y\perp e$ extend the four functions $y_i$ by zero to
+$\mathbb F_p^2$. In the sum of squares for $\langle y,Ly\rangle$
+include all triples $a,b,c\in\mathbb F_p$ with $d=a+b-c$.
+In the resulting function
+\[
+   y_1(a,b)+y_2(c,a+b-c)+y_3(a,c)+y_4(b,a+b-c)
+\]
+on $\mathbb F_p^3$ the four Fourier supports lie, respectively, on
+the planes
+\[
+ \zeta=0,\qquad \xi=\eta,\qquad \eta=0,\qquad \xi+\zeta=0.
+\]
+The constant terms sum to zero. Each nonzero frequency belongs to
+at most two planes, since every triple of planes intersects only at
+zero. By Parseval the sum of squares over the full group is at most
+$2p\|y\|_2^2$. Dividing by $4p\beta^2$ gives
+$\langle y,Ly\rangle\le\|y\|_2^2/(2\beta^2)\le8\|y\|_2^2/9$.
+
+For a unit vector $te+y$ use
+$2|t|\sqrt D\|y\|_2/\beta^3\le9t^2 D/\beta^6+\|y\|_2^2/9$
+on the cross term. Now $\beta^{-4}+9\beta^{-6}\le54$,
+proving \eqref{eig}.
+
+\newpage
+\phead{9}{Weights from a positive eigenvector}
+We first check that
+\begin{equation}\label{mix}
+        (L^6)_{ij}\ge 2^{-18}/p^2\qquad (i,j\in\mathcal U).
+\end{equation}
+Between $(a,b)$ and $(a,b')$ in copy one, a two-step path through
+$(a,c)$ in copy three requires $c,a+b-c,a+b'-c\in B$. At least
+$p-3\nu_p\ge p/4$ values of $c$ work, and each step has weight
+at least $1/(4p)$. Thus this entry of $L^2$ is at least $1/(64p)$.
+For $(a,b)$ and $(a',b)$ use $(b,d)$ in copy four in the same way.
+Passing through $(a,b')$ gives $(L^4)_{ij}\ge 1/(4096p^2)$ for any
+two vertices of copy one. Every vertex belongs to at least
+$p-2\nu_p\ge p/2$ solutions and each solution visits copy one.
+Thus its row has mass at least $1/8$ on that copy. Symmetry gives
+\eqref{mix}.
+
+Choose a nonnegative eigenvector $v$ of $L$ for $\lambda$ with
+$\max_i v_i=1$. Taking coordinatewise absolute values in the
+Rayleigh quotient ensures such a choice. By \eqref{mix} its minimum
+$t$ is positive. In fact
+\begin{equation}\label{oscill}
+                         1-t\ll\theta .
+\end{equation}
+The row sums of $L$ are $1+O(\theta)$, so the same holds for
+$L^6$. Subtract the matrix with every entry $2^{-18}/p^2$ from
+$L^6$. The remainder is nonnegative and has row sums of the form
+$1-\kappa+O(\theta)$, where
+$\kappa=2^{-18}|\mathcal U|/p^2\ge2^{-18}$. Applying this remainder
+to $v$ gives the same range of values, up to translation, as
+$L^6v$. Hence
+\[
+   \lambda^6(1-t)\le(1-\kappa)(1-t)+O(\theta).
+\]
+Now $\lambda\ge1$ proves \eqref{oscill}.
+
+For $i$ selected by $Q$ write $i\in Q$ and define
+\begin{equation}\label{perron}
+   w_p(Q,i)=\frac{\sum_{j\in Q}v_j}{4 v_i}.
+   \qquad
+   \prod_{i\in Q}w_p(Q,i)\ge1,\qquad
+   \frac1p\sum_{Q\ni i}w_p(Q,i)=\beta^2\lambda .
+\end{equation}
+The product bound is the arithmetic--geometric mean inequality and
+the mean identity is $Lv=\lambda v$. With $b_i=\min_{Q\ni i}w_p(Q,i)$
+we have $1-b_i/w_p(Q,i)\le1-t^2\ll\theta$, since all weights lie in
+$[t,1/t]$.
+
+\newpage
+\phead{10}{Combining the local weights}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{shape}]
+Use $z=N^\eta$ again, reducing $\eta>0$ in terms of $C$ if necessary.
+For a global quadruple $a+b=c+d$ in $A$, multiply the local weights
+\eqref{perron} for $p\le z$ separately in the four roles. This gives
+four positive weights of product at least one. In \eqref{exchange}
+we may replace the four coefficients $Z,Z,Z^{-1},Z^{-1}$ by these
+weights in order, by the same arithmetic--geometric mean inequality.
+
+Fix any one of the four ordered pairs. At $p$ its reduction is a
+vertex $i_p$. Let $x$ be the first free coordinate from the equation
+in the corresponding row of the table in Section~5. As $x$ runs
+modulo $p$, the other free coordinate is determined. Write $T_p$
+for the residues giving legal completions and $u_p=|T_p|/p$.
+Thus $1-u_p\le2\theta_p$, and $T_p$ parametrizes the solutions
+$Q\ni i_p$ bijectively. Put $b_p=b_{i_p}$ and
+\[
+ g_p(x)=
+ \begin{cases}
+   w_p(Q,i_p)/b_p-1,& x\bmod p\in T_p,\\
+   0,&\text{otherwise}.
+ \end{cases}
+\]
+Here $g_p\ge0$ and $g_p/(1+g_p)\le C_0\theta_p$ for an absolute
+$C_0$ by Section~9. Choose
+$\eta=1/(100C(1+C_0))$. The right side of \eqref{mass} is at most
+$C_0 C\log z\le (\log N)/100$. Hence the product
+$\prod_{p\le z}(1+g_p(x))$ is bounded by twice its expansion over
+$d\mid P_z$, $d\le N^{1/4}$.
+
+Apply Lemma~\ref{prog} residue by residue modulo $d$ as in Lemma~\ref{weighted}.
+At primes dividing $d$, $g_p$ already vanishes on the forbidden
+residues. Thus the exact local mean used for these primes is
+$\bar g_p=p^{-1}\sum_{x\in T_p}g_p(x)$. More explicitly, the term
+for $d$ before restoring $2\prod_{p\le z}b_p$ is bounded by
+\[
+  \ll \frac Nd \prod_{\substack{p\le z\\p\nmid d}}u_p
+                  \prod_{p\mid d}(p\bar g_p)
+  = N\prod_{\substack{p\le z\\p\nmid d}}u_p\prod_{p\mid d}\bar g_p.
+\]
+Extending the sum over $d$ by positivity gives total weight
+\[
+ \ll N\prod_{p\le z}\big[b_p(u_p+\bar g_p)\big]
+      = N\prod_{p\le z}(\beta_p^2\lambda_p)
+      \ll_C N V^2\prod_p(1+54D_p).
+\]
+The equality uses the mean identity in \eqref{perron}. The smaller
+$\eta$ changes only the constant in the comparison of $V_z$ with $V$.
+Summing over the fixed pair in each role now proves the result.
+\end{proof}
+
+\newpage
+\phead{11}{A prime-indexed Hankel matrix}
+For a function $f$ supported on the primes in any interval of $N\ge2$
+consecutive integers, Theorem~\ref{main} gives the familiar
+fourth-moment estimate (cf.\ \cite[Corollary~10.3]{ra} with $h=2$)
+\begin{equation}\label{prime}
+       \E(f)\ll \frac{N}{(\log N)^2}\|f\|_2^4 .
+\end{equation}
+Indeed, sieve out $0\bmod p$ for $5\le p\le N^{1/4}$. Mertens'
+theorems give \eqref{dim} with bounded $C$ and $V\ll 1/\log N$.
+The cubic sum is bounded. Primes at most $N^{1/4}$ can be treated
+separately. A function supported on $s$ points has fourth moment at
+most $s\|f\|_2^4$ by Cauchy--Schwarz and Parseval, and
+$N^{1/4}\ll N/(\log N)^2$. Combining the two parts by the $L^4$
+triangle inequality proves \eqref{prime}.
+
+\begin{prop}\label{hankel}
+Let the complex sequence $w$ be supported on $N\ge2$ consecutive
+integers. For primes $p,q$ put $T_{pq}=w(p+q)$, $W=\sum_j|w(j)|^2$
+and $M=\sum_{p,q}|T_{pq}|^2$. Then
+\begin{equation}\label{matrix}
+  \|T\|_{\rm op}^2\ll\frac{N}{(\log N)^2}W,\qquad
+  \operatorname{tr}((TT^*)^2)\ll\frac{N}{(\log N)^2}W M.
+\end{equation}
+The estimates hold uniformly in the location of the interval, and
+both orders are sharp in the worst case.
+\end{prop}
+
+\begin{proof}
+The matrix has finite support. Test against sequences $f,g$ on the
+primes, extended by zero to the integers. Partition the first
+coordinate into $I_j=[jN,(j+1)N)\cap\mathbb Z$. Write $f_j=f1_{I_j}$.
+If $w$ is supported on $[m,m+N)$, the second coordinate paired with
+$I_j$ lies in $J_j=[m-(j+1)N,m-(j-1)N)\cap\mathbb Z$. Put
+$g_j=g1_{J_j}$. The $J_j$ have multiplicity two. For each block,
+Cauchy--Schwarz, Parseval and \eqref{prime} give
+\[
+ \left|\sum_{p,q}w(p+q)f_j(p)g_j(q)\right|
+ \le\sqrt W\,\|f_j*g_j\|_2
+ \le \sqrt W\,\E(f_j)^{1/4}\E(g_j)^{1/4}
+ \ll \frac{\sqrt{WN}}{\log N}\|f_j\|_2\|g_j\|_2 .
+\]
+Summing by Cauchy--Schwarz proves the operator bound. The trace is
+at most $\|T\|_{\rm op}^2 M$ by the singular value decomposition.
+For $w=1_{[1,N]}$, the block with $p,q\le N/2$ consists of ones.
+Thus $\|T\|_{\rm op}\ge\pi(N/2)$ and the trace is at least
+$\pi(N/2)^4$. Since $M\le\pi(N)^2$ and $W=N$, the prime number
+theorem gives the claimed sharpness.
+\end{proof}
+
+\newpage
+\phead{12}{Finite verification and scope}
+The Lean~4 module \texttt{SiftedFourth} establishes the following
+finite pieces of the proof.
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item \texttt{subset\_moment} and \texttt{truncate} verify
+       \eqref{mass} and the truncation for arbitrary nonnegative
+       additive costs. Given the bound at each retained divisor,
+       \texttt{weighted\_sieve} assembles the product estimate.
+ \item \texttt{four\_term} proves \eqref{exchange}.
+       The theorem \texttt{exchange} sums this inequality over any
+       finite family of quadruples given four bounds on weighted
+       counts at fixed pairs. The reader's check instantiates it
+       on the integer solutions of $a+b=c+d$.
+ \item \texttt{perron\_weights} proves the product bound in \eqref{perron}. Use \texttt{exchange\_general} for
+       any four positive weights of product at least one.
+ \item \texttt{spectral\_bound} proves the scalar estimate giving
+       $54D$ from the bounds on the orthogonal part and the cross
+       term. Given the eigenvector equation, \texttt{perron\_mean}
+       gives $b_p(u_p+\bar g_p)=\beta_p^2\lambda_p$.
+ \item \texttt{local\_factor} proves the inequality in \eqref{local}
+       for all real parameters in the stated range.
+ \item \texttt{from\_period} bounds the sum of squared counts modulo
+       $M$ by twice the corresponding ordinary sum of squared counts,
+       for any finite family of labels in $[0,2M)$.
+\end{itemize}
+The large sieve application, local Fourier computation, asymptotic
+arguments and matrix bounds have paper proofs. The accompanying
+Python check uses exact arithmetic for small systems. It varies the
+forbidden residues, verifies the two signs of the normalized
+correlations and compares the periodic and ordinary counts.
+For ten local matrices it tests positive integer vectors $v$ with
+$Lv\le(1+54D)v$ coordinatewise, then checks the normalization in
+Section~10 at each pair with $\lambda$ replaced by $(Lv)_i/v_i$.
+
+\textbf{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, formalization, tests and
+writing. This preprint has not undergone peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{gt} B. Green and T. Tao,
+\emph{Restriction theory of the Selberg sieve, with applications},
+J. Th\'eor. Nombres Bordeaux \textbf{18} (2006), 147--182,
+\href{https://doi.org/10.5802/jtnb.538}{doi:10.5802/jtnb.538}.
+\bibitem{ra} O. Ramar\'e, \emph{Notes on restriction theory in the primes},
+\href{https://arxiv.org/abs/2109.10180v2}{arXiv:2109.10180v2} (2022).
+\bibitem{rr} O. Ramar\'e and I. Z. Ruzsa,
+\emph{Additive properties of dense subsets of sifted sequences},
+J. Th\'eor. Nombres Bordeaux \textbf{13} (2001),
+\href{https://www.numdam.org/item/JTNB_2001__13_2_559_0/}{559--581}.
+\bibitem{ko} E. Kowalski,
+\href{https://people.math.ethz.ch/~kowalski/dual-large-sieve.pdf}
+{\emph{An alternate argument for the arithmetic large sieve inequality}},
+eqs.~(1)--(2).
+\end{thebibliography}
+\endgroup
+\end{document}

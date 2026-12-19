@@ -1,0 +1,49 @@
+# A cubic criterion for fourth moments on sifted sets
+
+lfalive · 19 December 2026 · Research preprint
+
+[Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
+
+At each of finitely many primes $p$, remove a set $\Omega_p$ of residue classes of density $\theta_p\le 1/4$. Let $A$ be the integers that remain in an interval of $N\ge2$ consecutive integers, with $N$ at least every active prime. Put $V=\prod_p(1-\theta_p)$.
+
+How much does this sieve improve a fourth-moment bound? For $f$ supported on $A$, consider the inequality
+
+$$
+\int_0^1\left|\sum_a f(a)e^{2\pi i a\alpha}\right|^4\,d\alpha
+\le K N V^2\left(\sum_a |f(a)|^2\right)^2 .
+$$
+
+We ask when a single $K$ works for all allowed interval lengths and locations, and for a family of such sieves. Throughout the family assume $\sum_{p\le y}\theta_p\log p\le C\log y$ for every $y\ge2$, with common $C\ge1$.
+
+## Results
+
+* **Arbitrary forbidden classes of given sizes.** A uniform $K$ exists exactly when the sums $H=\sum_p\theta_p^3$ stay bounded. For a single profile the best constant, maximized over placements, lies between $\tfrac12 e^{H/4}$ and $O_C(e^{8H})$.
+* **Fixed forbidden classes.** Let $E_p(\Omega_p)$ count ordered solutions to $a+b=c+d$ in $\Omega_p$ modulo $p$. Put $D_p=E_p(\Omega_p)/p^3-\theta_p^4$. A uniform $K$ exists exactly when the sums $\sum_p D_p$ stay bounded. The best constant for one arrangement is between $\tfrac12\prod_p(1+D_p/(1-\theta_p)^4)$ and $O_C(\prod_p(1+54D_p))$.
+* **Hankel matrices indexed by primes.** For a sequence $w$ supported on $N$ consecutive integers, $T_{pq}=w(p+q)$ satisfies $\lVert T\rVert_{\rm op}^2\ll N\lVert w\rVert_2^2/(\log N)^2$ for $N\ge2$. This order is sharp in the worst case.
+
+The two criteria can differ even for identical densities. At primes $p_j$ with $\log p_j$ of order $2^j$, remove $\lfloor p_j/4\rfloor$ classes at each of the first $k$ primes in the sequence. Removing consecutive classes makes the constants diverge as $k$ grows. There also exist placements with bounded constants for all $k$.
+
+The upper bounds use a weighted exchange of the sum and difference in each additive quadruple. A local positive eigenvector supplies weights that account for the shape of each forbidden set. The proof needs the arithmetic large sieve and a logarithmic bound on divisor tails. For the lower bounds, one full period of the sieve suffices.
+
+## Verification
+
+| Result | Scope | Verification |
+| --- | --- | --- |
+| Theorems 1 and 4 | Two uniform criteria | Paper proofs |
+| Lemmas 2 and 3, Sections 7–10 | Arithmetic large sieve, weighted completions, local Fourier and spectral arguments | Paper proofs |
+| Sections 3–6 and 8–10 | Truncation, combination of progression estimates, exchange, scalar spectral inequality and local normalization | [Lean 4](lean/SiftedFourth.lean) and [reader's check](checks/Check.lean) |
+| Proposition 5 | Prime-indexed matrices and sharpness | Paper proof |
+| Finite tests | 459 placements, 8 full periods, 4,544 quadruples from 127 sets and 4,256 vertices in 10 local matrices, plus 12 product expansions | [Exact arithmetic](checks/exact.py) |
+
+The tests use positive integer vectors to certify upper bounds on the largest eigenvalue in the small examples. They also check the reweighting on legal completions at each pair. The uniform theorems are proved in the text.
+
+From the repository root with the pinned Mathlib cache available, run
+
+```sh
+lake build SiftedFourth
+lake env lean paper/sifted-fourth/checks/Check.lean
+python paper/sifted-fourth/checks/exact.py
+tectonic paper/sifted-fourth/paper.tex
+```
+
+This preprint has not undergone peer review. OpenAI Codex assisted with the mathematics, formalization, checks and writing. No claim of historical priority is made.
