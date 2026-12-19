@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Cite the preprint and include the proof commit for reproducibility."
 type: software
-title: "Freiman homomorphisms with prescribed lists in Lean 4"
+title: "Verification for Freiman homomorphisms with prescribed lists"
 authors:
   - name: "lfalive"
 repository-code: "https://github.com/lfalive/math-papers"
@@ -10,6 +10,8 @@ keywords:
   - "Lean 4"
   - "Freiman homomorphisms"
   - "Sidon sets"
+  - "Hall marriage theorem"
+  - "B_h sets"
   - "cyclic groups"
 preferred-citation:
   type: unpublished

@@ -7,13 +7,14 @@ paper uses continuous circles and integer equations.
 """
 
 from collections import Counter, defaultdict, deque
-from itertools import combinations, combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 from math import factorial, gcd, prod
 
 M = 8
 # Monic cyclotomic polynomials, in sparse form with increasing degrees.
 PHI = {24: {0: 1, 4: -1, 8: 1}, 32: {0: 1, 16: 1},
-       48: {0: 1, 8: -1, 16: 1}}
+       48: {0: 1, 8: -1, 16: 1},
+       56: {4 * i: (-1)**i for i in range(7)}}
 
 
 def units(k):
@@ -145,6 +146,57 @@ def check_lifts(k, steps):
         assert sum(z // k for z in defects) == w[1][j]
 
 
+def check_colours():
+    """Test the one-coordinate Fourier identity and independent swaps."""
+    k = 7
+    labels = {0: 2, 1: 4, 3: 5}
+    q = M * k
+    # J={0,1,3} is Sidon in C_7. Multiply both sides of the
+    # discrete identity by 8*|J| to clear the normalizations.
+    for u, j in product(range(k), range(q)):
+        z, r = divmod(j + M // 2, M)
+        r -= M // 2
+        z %= k
+        f = [0] * q
+        if z in labels:
+            f[M * u * labels[z] % q] -= q * max(0, 4 - 2 * abs(r))
+        for v in range(q):
+            for a, shift in labels.items():
+                base = v * (j - M * a) + M * u * shift
+                for step, weight in [(-v, 2), (0, 4), (v, 2)]:
+                    f[(base + step) % q] += weight
+        assert constant(f) == 0
+
+    tuples = list(product(labels, repeat=2))
+    swaps = 0
+    for a, b, c, d in product(tuples, repeat=4):
+        if any((x + y - v - w) % k for x, y, v, w in zip(a, b, c, d)):
+            continue
+        shift = lambda z: sum(labels[x] for x in z)
+        assert (shift(a) + shift(b) - shift(c) - shift(d)) % k == 0
+        if c != a and c != b:
+            swaps += 1
+    assert swaps > 0
+    print(f"Colour Fourier checks={k*q}, mixed coordinate swaps={swaps}")
+
+
+def check_potentials():
+    """Compare the small-potential criterion with direct matching."""
+    rows = list(product(range(3), repeat=3))
+    good = 0
+    for counts in product(rows, repeat=3):
+        total = sum(sum(n*n for n in row) for row in counts)
+        # Try several integer targets, scaled to keep these tests exact.
+        if not any(sum((m - sum(row))**2 for row in counts) + total < m*m
+                   for m in range(1, 10)):
+            continue
+        assert any(all(counts[i][b] for i, b in enumerate(assignment))
+                   for assignment in permutations(range(3)))
+        good += 1
+    assert good > 0
+    print(f"Certified systems of three rows={good}")
+
+
 def main():
     for k in (3, 4, 6):
         xs = (-7, 0, 2, 5)
@@ -153,6 +205,8 @@ def main():
             b = fourier(k, xs, t)
             assert a == b and a > 0
             print(f"k={k} t={t} total={a} (direct and Fourier)")
+    check_colours()
+    check_potentials()
     checked = 0
     for k in range(2, 13):
         group = units(k)

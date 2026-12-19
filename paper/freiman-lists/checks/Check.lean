@@ -39,3 +39,14 @@ theorem box_count {k t s B : ℕ} [NeZero k]
 #print axioms FreimanLists.encode
 #print axioms FreimanLists.exceptional_bound
 #print axioms box_count
+
+#print axioms FreimanLists.choose_active
+#print axioms FreimanLists.mean_cost
+#print axioms FreimanLists.choose_cells
+#print axioms FreimanLists.free_labels
+#print axioms FreimanLists.sidon_lists
+
+example (A : Fin 31 → Finset ℤ) (h : ∀ i, 15650 ≤ (A i).card) :
+    ∃ x : Fin 31 → ℤ, (∀ i, x i ∈ A i) ∧ ∀ i j u v, x i + x j = x u + x v →
+      (i = u ∧ j = v) ∨ (i = v ∧ j = u) :=
+  sidon_lists (p := 61) (by decide) A h (by decide)
