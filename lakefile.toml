@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers"]
 
 [[require]]
 name = "mathlib"
@@ -65,3 +65,7 @@ srcDir = "paper/cyclic-representatives/lean"
 [[lean_lib]]
 name = "BinaryCubes"
 srcDir = "paper/xor-cubes/lean"
+
+[[lean_lib]]
+name = "TranslatedRulers"
+srcDir = "paper/translated-rulers/lean"

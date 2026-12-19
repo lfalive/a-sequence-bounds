@@ -4,6 +4,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 | Paper | Read | Verify |
 | --- | --- | --- |
+| [Sliding Sidon sequences with independent block translations](paper/translated-rulers/) | [PDF](paper/translated-rulers/paper.pdf) · [中文](paper/translated-rulers/README.zh.md) | [Lean](paper/translated-rulers/lean/) · [Checks](paper/translated-rulers/checks/) |
 | [Binary cubes in sets sifted by odd primes](paper/xor-cubes/) | [PDF](paper/xor-cubes/paper.pdf) · [中文](paper/xor-cubes/README.zh.md) | [Lean](paper/xor-cubes/lean/) · [Checks](paper/xor-cubes/checks/) |
 | [Choosing pairs with distinct subset sums in both coordinates](paper/twin-selections/) | [PDF](paper/twin-selections/paper.pdf) · [中文](paper/twin-selections/README.zh.md) | [Lean](paper/twin-selections/lean/) · [Checks](paper/twin-selections/checks/) |
 | [Fourth traces of prime Hankel matrices in short bands](paper/prime-hankel/) | [PDF](paper/prime-hankel/paper.pdf) · [中文](paper/prime-hankel/README.zh.md) | [Lean](paper/prime-hankel/lean/) · [Checks](paper/prime-hankel/checks/) |
@@ -22,6 +23,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 ## Results and scope
 
+- **Translated windows.** Each block of $H$ rows admits $8H^2$ independent translations modulo $256H^2$. Every window of length $H$ stays Sidon for eight simultaneous slopes. Lean proves the explicit construction.
 - **Binary cubes.** In dense subsets of odd-prime indices, each dependent vertex saves a factor $O_d(1/\sqrt{\log H})$ in the completion probability. A second prime condition gives a further saving. Lean verifies the three-dimensional counting identity and the exceptional-set bound.
 - **Distinct subset sums in two columns.** Lists of $32s^5 2^s+1$ pairs per row suffice if each coordinate is injective within each row. The exponential base is sharp. For disjoint lists of prime pairs, $(3/8+\varepsilon)s^2 2^s$ suffice for large $s$. Lean checks the finite bound.
 - **Fourth traces of prime Hankel matrices.** Averaging a four-form sieve over short intervals gives a uniform bound for arbitrary real weights and identifies the typical range of normalized traces. A grid version counts rectangles of prime representations.
@@ -45,6 +47,8 @@ The papers share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revisi
 ```sh
 lake exe cache get
 lake build
+lake env lean paper/translated-rulers/checks/Check.lean
+python paper/translated-rulers/checks/exact.py
 lake env lean paper/xor-cubes/checks/Check.lean
 python paper/xor-cubes/checks/exact.py
 lake env lean paper/twin-selections/checks/Check.lean
@@ -79,6 +83,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 
 ## 中文索引
 
+- [可逐块独立平移的滑动窗口 Sidon 序列](paper/translated-rulers/README.zh.md) · 每块有 $8H^2$ 种选择，跨块窗口在八个斜率下都保持距离互异。
 - [从每行选一对数，让两列分别具有互异子集和](paper/twin-selections/README.zh.md) · 反向安排区间使两列都能恢复子集，得到最优指数底数 2。素数对还可用匹配降低多项式因子。
 - [短带上的素数 Hankel 矩阵四阶迹](paper/prime-hankel/README.zh.md) · 将四个素数条件按标签平均，得到对全部实权重成立的四阶迹上界和几乎处处的最佳、最差量级。另给网格矩形的计数界。
 - [重叠窗口中的多列 Sidon 选点](paper/window-rulers/README.zh.md) · 任意候选表有 $k^2\exp(O(\sqrt{\log k}))$ 个元素时，可让两列在每个长度为 $k$ 的窗口内都成为 Sidon 集。结论对充分大的 $k$ 成立，次数 2 最优。
