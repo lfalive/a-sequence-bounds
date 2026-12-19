@@ -4,6 +4,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 | Paper | Read | Verify |
 | --- | --- | --- |
+| [Simultaneous Sidon selections on overlapping intervals](paper/window-rulers/) | [PDF](paper/window-rulers/paper.pdf) · [中文](paper/window-rulers/README.zh.md) | [Lean](paper/window-rulers/lean/) · [Checks](paper/window-rulers/checks/) |
 | [A cubic criterion for fourth moments on sifted sets](paper/sifted-fourth/) | [PDF](paper/sifted-fourth/paper.pdf) · [中文](paper/sifted-fourth/README.zh.md) | [Lean](paper/sifted-fourth/lean/) · [Checks](paper/sifted-fourth/checks/) |
 | [Freiman homomorphisms with prescribed lists](paper/freiman-lists/) | [PDF](paper/freiman-lists/paper.pdf) · [中文](paper/freiman-lists/README.zh.md) | [Lean](paper/freiman-lists/lean/) · [Checks](paper/freiman-lists/checks/) |
 | [Sidon erasures in several prime-pair graphs](paper/sidon-erasures/) | [PDF](paper/sidon-erasures/paper.pdf) · [中文](paper/sidon-erasures/README.zh.md) | [Lean](paper/sidon-erasures/lean/) · [Checks](paper/sidon-erasures/checks/) |
@@ -18,6 +19,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 ## Results and scope
 
+- **Simultaneous Sidon selections.** For all large $k$, arbitrary lists of $k^2\exp(O(\sqrt{\log k}))$ integers suffice to make both $x_i$ and $2i-x_i$ Sidon on every $k$ consecutive rows. The exponent is sharp. Lean verifies pair recovery, finite repair and uniqueness of distances.
 - **Fourth moments on sifted sets.** Under a logarithmic sieve-dimension bound, the sum of cubed forbidden densities characterizes uniform fourth-moment estimates over all placements. For fixed forbidden sets the criterion uses local additive energies. Lean verifies finite parts of the sieve and spectral estimates.
 - **Freiman homomorphisms with prescribed lists.** One partial map takes all $k$ labels on each of $k$ lists of size $k\exp(O(\sqrt{\log k}))$, even after prescribed offsets. Free labels give Sidon representatives with asymptotic constant below 12.983. Lean verifies a finite bound with limiting constant 13.
 - **Sidon erasures.** A common family of Sidon sets must hit every prime pair for several targets. Outside a single exceptional set we obtain a joint lower bound, a stronger estimate for congruent targets, and a version for partial erasures. The finite weighted inequality is formalized.
@@ -37,6 +39,8 @@ The papers share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revisi
 ```sh
 lake exe cache get
 lake build
+lake env lean paper/window-rulers/checks/Check.lean
+python paper/window-rulers/checks/exact.py
 lake env lean paper/sifted-fourth/checks/Check.lean
 python paper/sifted-fourth/checks/exact.py
 lake env lean paper/freiman-lists/checks/Check.lean
@@ -63,6 +67,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 
 ## 中文索引
 
+- [重叠窗口中的多列 Sidon 选点](paper/window-rulers/README.zh.md) · 任意候选表有 $k^2\exp(O(\sqrt{\log k}))$ 个元素时，可让两列在每个长度为 $k$ 的窗口内都成为 Sidon 集。结论对充分大的 $k$ 成立，次数 2 最优。
 - [筛集上傅里叶四次矩的立方和判据](paper/sifted-fourth/README.zh.md) · 在对数加权筛维数有界时，任意放置禁类的统一四次矩估计等价于禁类比例的立方和有界。固定放置时，判据改用局部加法能量。
 - [带指定候选集的 Freiman 同态](paper/freiman-lists/README.zh.md) · 每表有 $k\exp(O(\sqrt{\log k}))$ 个整数，同一映射就能在每表取遍全部标号，还能为各元素指定偏移。自由分配标号时，Sidon 代表元的渐近上界常数小于 12.983。模数选取对应常数 13 的有限界已用 Lean 证明。
 - [多个素数配对图的 Sidon 集删除问题](paper/sidon-erasures/README.zh.md) · 给多个偶数同时删除素数分拆，按允许的余数集合重叠程度估计删除所需的 Sidon 集数。允许少量例外偶数。

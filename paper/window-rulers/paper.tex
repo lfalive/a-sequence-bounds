@@ -1,0 +1,610 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Simultaneous Sidon selections on overlapping intervals},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE NUMBER THEORY \enspace / \enspace OVERLAPPING INTERVALS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\N}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\linespread{1.12}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+{\LARGE\bfseries\color{ink}Simultaneous Sidon selections\\[3pt]on overlapping intervals\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+At each position $i$ of an infinite sequence choose an integer $x_i$
+from a prescribed list. We require $x_i$ and $2i-x_i$ each to form a
+Golomb ruler on every $k$ consecutive positions. We prove that
+$k^2\exp(O(\sqrt{\log k}))$ choices per list suffice,
+uniformly over arbitrary lists. A single interval requires
+$(1-o(1))k^2$ in the worst case. The same upper bound works for
+finitely many fixed integral slopes along a locally injective sequence
+with diameter at most $Mk$ on each interval. We use a rank estimate for random Freiman
+maps, a bound on the number of rounding errors for a prescribed
+sum discrepancy, and gradual replacement of projections. An independent
+argument using second moments gives $k^{5/2+o(1)}$.
+
+\phead{1}{The selection problem}
+
+A sequence $(u_i)$ is \emph{Sidon on $I$} if for $a,b,c,d\in I$,
+\[
+ u_a+u_b=u_c+u_d\quad\Longrightarrow\quad
+ (a,b)=(c,d)\ \text{or}\ (a,b)=(d,c).
+\]
+This includes repetitions. Equivalently the entries are distinct
+and the absolute differences between distinct entries are all
+different, with unordered pairs of indices counted once.
+
+\begin{thm}\label{main}
+Fix a finite nonempty set $T\subset\mathbb Z$ and a constant $M\ge1$.
+Let $k$ be sufficiently large. Suppose that on every interval of $k$
+consecutive positive integers the integers $u_i$ are distinct and
+have diameter at most $Mk$. At each position let $A_i\subset\mathbb Z$
+have at least
+\begin{equation}\label{N}
+ k^2\exp\!\left(C_{T,M}\sqrt{\log k}\right)
+\end{equation}
+elements. There are representatives $x_i\in A_i$ such that, for
+every $t\in T$, the sequence $(x_i+t u_i)$ is Sidon on every such
+interval.
+\end{thm}
+
+With $u_i=i$ and $T=\{0,-2\}$, changing the sign of the second
+sequence gives the two columns in the abstract.
+
+
+\newpage\phead{2}{Why simultaneous selection helps}
+
+A greedy algorithm tests the next entry against sums and differences
+of three earlier entries. Its list requirement is cubic. For two
+columns with prescribed row sums this order is sharp when the earlier
+choices are fixed \cite{paired}. In Theorem~\ref{main} all entries may
+be chosen together. Overlapping intervals must agree on every choice.
+
+For a lower bound, fix $t_0\in T$ and take
+$A_i=([1,N]\cap\mathbb Z)-t_0u_i$, where the translate applies to
+the entire integer interval. One $k$-term interval produces a Sidon
+set $S\subseteq[1,N]$ of size $k$. For $b=\lceil k^{3/2}\rceil$
+count the sums $s+j$ with $s\in S$, $1\le j\le b$. For each ordered
+pair of distinct translations there is at most one collision. Thus
+Cauchy--Schwarz gives the classical estimate
+\[
+ k^2b^2\le (N+b)\big(kb+b(b-1)\big),\qquad
+ N\ge k^2-O(k^{3/2}).
+\]
+See also \cite{et}. This lower bound concerns arbitrary lists.
+
+\textbf{Proof plan.}
+On a single interval the labels $(u_i,u_i^2)$ in a sufficiently
+large prime field distinguish unordered pairs by their sums.
+We encode these labels in a large cyclic group. A sliding interval
+may intersect two neighboring blocks. It is important that both
+blocks use an identical map on their common edge. It is equally
+important that far-away blocks use independent random data.
+
+We therefore change one projection at a time, and even that
+projection changes one small prime-power component at a time.
+The cost of agreeing across one change is then small.
+A high-moment estimate from \cite{lists} will still apply after we
+fix the two projections involved in that change.
+
+A separate difficulty is that an equal sum after shifting the
+entries need not be an equal sum before shifting. There are only
+$O_M(k)$ potential differences of two position sums. For each
+difference we bound the number of rounding discrepancies, and
+use a random scalar to exclude them.
+
+Sections 3--7 prove Theorem~\ref{main}. Section 8 gives an independent
+second-moment proof with a larger exponent. Section 9 treats
+logarithmically growing windows of prime representations.
+
+\phead{3}{Labels on adjacent blocks}
+
+Write $L=\log k$, $X=\sqrt L$. Take
+\[
+ r=\lceil\sqrt L\rceil,\qquad
+ R=\exp\!\left(\frac{L+C_0 X}{r}\right).
+\]
+Here $C_0$ is a sufficiently large absolute constant to be fixed
+in Section 5. Choose $r$ distinct primes $q_j$ in $[R,2R]$,
+possible by the prime number theorem since $\log R\sim X$.
+Put $m_j=q_j^2$, $Q=\prod_{j=1}^r q_j$, $m=Q^2$. Then
+\begin{equation}\label{prod}
+ Q\ge k\exp(C_0X),\qquad m=k^2\exp(O_{C_0}(X)),
+ \qquad \max_j m_j\le\exp(3X)
+\end{equation}
+for large $k$. The last inequality holds for any fixed $C_0$.
+Fix a prime $p$ with $2Mk<p<5Mk$ by Bertrand's postulate and put
+$z_i=u_i^2\bmod p$ in $[0,p)$.
+
+Partition the positive integers into successive blocks of length $k$,
+numbered $0,1,\ldots$. Edge $b$ joins blocks $b$ and $b+1$. Include
+an initial edge $-1$ incident to block zero. On each edge we have
+a partial map $F:\mathbb Z\to\mathbb Z/m\mathbb Z$ and scalars
+$0\le\lambda_j<q_j$. For each position $i$ in either incident
+block we require $x_i$ in the domain of this map and
+\begin{equation}\label{target}
+          F(x_i)\equiv\lambda_j u_i+q_j z_i\pmod{m_j}
+                          \qquad(1\le j\le r).
+\end{equation}
+This specifies one residue modulo $m$ per edge by the Chinese
+remainder theorem. Each row has two prescriptions, one from each
+incident edge. Every interval of length $k$ lies in the blocks of
+a single edge.
+
+\phead{4}{Projections and the transition rule}
+
+We use the coloured maps of \cite[Sections 2 and 7]{lists}.
+Fix the even order $s_0=2\lfloor\sqrt L/40\rfloor$ and put
+$d=6s_0$, $E=1200$. A main coordinate consists of a uniform affine
+circle map $y(x)=\alpha x+\beta$ and a uniform unit $c$ modulo $m$.
+Use independent uniform slope and intercept on the circle. Round
+$my(x)$ to the nearest integer $v(x)$ with residual $e(x)$.
+We require $|e(x)|<1/4$. This coordinate contributes $cv(x)$
+modulo $m$. The choice of lift has no effect on the residue.
+
+A colour coordinate uses another such affine map, rounding at
+modulus $m'=4w^2$ with $w$ a prime between $m^{1/(100s_0)}$ and
+twice that number. Use the Sidon set $J\subset\mathbb Z/m'\mathbb Z$
+of size $w$ and shifts $\sigma_a\in\mathbb Z/m\mathbb Z$ of
+\cite[Section 7]{lists}. Require the same residual condition and
+the colour $a(x)$, the rounded integer modulo $m'$, to lie in $J$.
+This coordinate contributes $\sigma_{a(x)}$. Fix one such table
+of shifts for all coordinates.
+
+On the initial edge take $d+1$ main and $E+1$ colour coordinates.
+The map $F$ is their sum on the common domain. Choose all affine
+parameters, units and scalars $\lambda_j$ independently and uniformly.
+From edge $b-1$ to edge $b$ perform one step in the following
+repeating cycle of length $P=(d+1)r+E+1$.
+\begin{enumerate}
+\item Replace each main coordinate in turn, using $r$ consecutive
+steps per coordinate. Draw a fresh coordinate at the beginning of
+its replacement. At step $j$ of this replacement switch its
+contribution modulo $m_j$ from the old to the new coordinate,
+and refresh $\lambda_j$. During a partial switch use the new
+coordinate at the switched moduli and the old one elsewhere.
+Require the residual condition for both until the switch is complete.
+\item Replace each colour coordinate in turn, using just one step
+per coordinate and leaving the scalars fixed.
+\end{enumerate}
+Every fresh draw uses independent data. The coordinates within a
+single edge, including the two versions of a partially replaced
+one, are independent. In particular they are independent of the
+scalars, which are mutually independent on that edge.
+
+\phead{5}{Excluding discrepancies and recovering pairs}
+
+Write $\Delta y=y_a+y_b-y_c-y_d$. Fix an edge and condition on its
+affine parameters and units. If four entries lie on the domain and $\Delta x=b_0$, each
+$\Delta v$ lies within distance strictly less than one of
+$m\alpha b_0$ modulo $m$. Thus each main coordinate permits at
+most two residues, including when used at only some of the moduli.
+There are at most $w^{4(E+1)}$ choices for the colours. The number
+of possible residues for $\Delta F$ is at most
+\[
+        D=2^{d+2}w^{4(E+1)}=\exp(O(X)).
+\]
+The possible residues depend only on $b_0$ and the map.
+When $b_0=0$, all rounding discrepancies vanish modulo their
+respective moduli. The two pairs of colours in each coordinate
+agree up to order by the Sidon property. The shifts cancel
+coordinate by coordinate and hence $\Delta F=0$.
+
+If $\Delta(x+t u)=0$ with $\Delta u=b\ne0$ then $\Delta x=-tb$.
+For each candidate residue $\delta$ of $\Delta F$,
+\eqref{target} forces $\lambda_j b\equiv\delta\bmod q_j$ for all
+$j$. The probability that the scalars permit any one of these
+residues is at most $D\gcd(b,Q)/Q$. For $U\ge1$ we have
+\[
+ \sum_{1\le b\le U}\gcd(b,Q)\le\sum_{a\mid Q}a\lfloor U/a\rfloor
+ \le U2^r.
+\]
+Summing over $t\in T$ and $0<|b|\le2Mk$ gives an ambiguity
+probability at most
+\begin{equation}\label{ambiguity}
+            4M|T| k D2^r/Q\le\exp(-X).
+\end{equation}
+Indeed $\log(D2^r)=O(X)$ with a constant independent of $C_0$
+since $\log m\le3L$ for large enough $k$. Take $C_0$ large in
+\eqref{prod}. This excludes possible discrepancies before any
+representatives are chosen.
+
+Suppose ambiguity is absent and all prescriptions are met.
+In a $k$-term interval an equality $\Delta(x+tu)=0$ now forces
+$\Delta u=0$, thus $\Delta x=0$. On a common edge $\Delta F=0$
+and \eqref{target} gives $q_j\mid\Delta z$ for every $j$.
+As $|\Delta z|<2p<Q$, we get $\Delta z=0$.
+The resulting identities in $\mathbb F_p$ say
+\[
+ u_a+u_b=u_c+u_d,\qquad u_a^2+u_b^2=u_c^2+u_d^2.
+\]
+Subtracting the latter identity from the square of the first gives
+$u_au_b=u_cu_d$. The quadratic polynomials with these pairs of
+roots coincide. Since the $u_i$ on the interval are distinct integers
+in a range of length less than $p$, their residues identify the
+positions. This proves the required Sidon property once we have
+chosen the representatives.
+
+\phead{6}{Hitting targets that depend on the input}
+
+We use the $d$ main and $E$ colour coordinates of Section 4
+without any replacements. Write $f$ for their sum and let $W$
+be the weight obtained by multiplying
+$\psi(e)=4\max(1-4|e|,0)$ over main residuals and
+$(m'/w)\psi(e)\mathbf 1_{a\in J}$ over colour residuals.
+Then $W>0$ exactly on the domain of $f$. As in
+\cite[Section 7]{lists}, $W$ has mean one, is bounded by
+$4^d(4m'/w)^E=\exp(O(X))$, and has independent values at any
+two distinct inputs. Indeed two distinct integer inputs have
+independent uniform images under an affine circle map since the
+difference of the images is uniform independently of the first.
+
+\begin{lem}\label{hit}
+Let $A\subset\mathbb Z$ have size $n\ge m\exp(C_1X)$, for a
+sufficiently large constant $C_1$. Prescribe an arbitrary residue
+$b_x$ modulo $m$ for each $x\in A$, independently of the random
+coordinates. With probability at least $1-k^{-2+o(1)}$, some
+$x\in A$ has $W(x)>0$ and $f(x)=b_x$.
+\end{lem}
+
+\begin{proof}
+Set $Z=\sum_{x\in A} W(x)(m\mathbf 1_{f(x)=b_x}-1)$, interpreting
+each summand as zero outside the domain. Expand its $s_0$-th
+moment in the affine circle variables. As in the offset version of
+\cite[Section 8]{lists}, a character $u$ in the factor
+at $x$ has phase $\exp(-2\pi\mathrm i u b_x/m)$ depending on $x$.
+This phase is constant in the affine parameters and has modulus
+one. It disappears from the absolute bounds after integration.
+
+For clarity, in a product at $x_1,\ldots,x_{s_0}$ each coordinate
+contributes a frequency row $\mathbf v\in\mathbb Z^{s_0}$.
+Integrating its slope requires $\sum_\ell v_\ell x_\ell=0$.
+The intercept imposes another condition which may be dropped
+in an upper bound for the absolute weights. A matrix of rational
+rank $s$ leaves at most $n^{s_0-s}$ input tuples, by solving for
+$s$ pivot entries. The absolute series converge by the quadratic
+decay of the Fourier transform of $\psi$.
+
+With $A_0=3$, Proposition 6 of \cite{lists} bounds the total
+absolute weight at rank $s\ge1$ by $m^{s-3}\exp(O(sX))$ and
+gives weight zero at rank zero. Its parameters apply since
+$E=300(A_0+1)$, $d=6s_0$, and
+$s_0/\sqrt{\log m}\to1/(20\sqrt2)$.
+Thus
+\[
+ \frac{\mathbb E|Z|^{s_0}}{n^{s_0}}
+ \le m^{-3}\sum_{s=1}^{s_0}(m/n)^s\exp(O(sX))\le m^{-3}
+\]
+by the choice of $C_1$. Markov's inequality at $n/4$ has cost
+$4^{s_0}=k^{o(1)}$. Also $\sum_{x\in A}W(x)\ge n/2$ except with
+probability at most $4\exp(O(X))/n=k^{-2+o(1)}$ by Chebyshev's
+inequality. On success the total weight of hits is at least
+$n/(4m)$.
+\end{proof}
+
+\phead{7}{Meeting both prescriptions}
+
+Truncate each original list to size $N$, the ceiling in
+\eqref{N}. Consider one row of block $b$. Condition first on all
+scalars and on the units of main coordinates singled out below.
+
+\textbf{Changing a main coordinate.}
+At step $j$ let $v_-,v_+$ and $c_-,c_+$ denote the old and new
+rounded integers and units. Retain members $x$ having both residuals
+in $(-1/4,1/4)$ and satisfying
+\[
+ c_-v_-(x)\equiv0,\qquad
+ c_+v_+(x)\equiv(\lambda_j^+-\lambda_j^-)u_i\pmod{m_j},
+\]
+where the scalars refer to the two incident edges. Also single
+out one fixed colour coordinate and impose its domain condition.
+The probability for a given member is $(2m_j)^{-2}w/(2m')$.
+For every retained $x$, the change in its singled-out contributions
+is exactly the change in the prescribed residue, modulo $m_j$.
+At every other component the contributions and prescriptions are
+unchanged.
+
+\textbf{Changing a colour coordinate.}
+Retain $x$ if both versions satisfy the residual condition with
+the same fixed colour $a_0\in J$. Single out one main coordinate
+and impose its domain condition. The probability is
+$(2m')^{-2}/2$. The singled-out contributions agree on the
+two edges, as do the prescriptions.
+
+In each case the retention probability $\rho$ is at least
+$\exp(-C_2 X)$ by \eqref{prod} and $\log m'=O(X)$.
+The tests at two distinct inputs are independent under the current
+conditioning. By Chebyshev, fewer than $N\rho/2$ entries remain
+with probability at most $4/(N\rho)=k^{-2+o(1)}$.
+Choose the constant in \eqref{N} large enough that
+$N\rho/2\ge m\exp(C_1X)$.
+
+Now reveal all parameters of the singled-out coordinates.
+In both cases precisely $d$ unchanged main and $E$ unchanged
+colour coordinates remain, independent of the revealed data.
+For each retained $x$, subtract the singled-out contributions
+from the prescription on the first edge. This gives the same
+residue $b_x$ as on the second edge. Lemma~\ref{hit} applies
+conditionally to these residues. Thus the unconditional probability
+that a given row has no valid choice is at most $k^{-2+o(1)}$.
+No independence between rows is required.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For finitely many blocks, declare a bad event at block $b$ if
+one of its two edges has the ambiguity of Section 5 or some row
+in the block has no valid choice. The probability is at most
+$2\exp(-X)+k^{-1+o(1)}$. Each random draw is used for at most
+$2P+2$ consecutive blocks. Indeed each coordinate is replaced
+once per cycle, and its lifetime includes at most two partial
+switches. Scalars are refreshed at least once per cycle.
+Joining events that use a common draw gives a dependency graph
+of maximum degree at
+most $4P+4=O(L)$. The symmetric Lov\'asz local lemma
+\cite[Theorem 1.1]{mt} gives a choice avoiding all events.
+Choose any valid member in every row. Section 5 proves the claim.
+
+For infinitely many blocks each truncated list is finite.
+Take a subsequence of solutions on longer and longer prefixes
+that stabilizes successively in each row. Every test uses only
+finitely many entries.
+\end{proof}
+
+
+
+\phead{8}{An alternative using only second moments}
+
+\begin{thm}\label{second}
+In the setting of Theorem~\ref{main}, for each fixed integer $h\ge2$
+a list size $N=\lceil C_{h,T,M} k^{5/2+1/h}\rceil$ suffices by a
+second-moment argument that does not use the rank bound.
+\end{thm}
+
+\textbf{The construction.}
+Use the same blocks and $p,z_i$. For $j=1,\ldots,h+1$
+group blocks into runs of $h+1$ blocks with a new group at every
+block number congruent to $j-1$ modulo $h+1$. Initial groups may
+be shorter. Every adjacent pair shares a group in $h$ layers. Here choose $h+1$ distinct primes
+$q_j\asymp_{h,M} k^{1/h}$ such that the product of any $h$ of them
+exceeds $2p$. This is possible by Bertrand's postulate. Choose
+$c>0$ so small that $(4+2M\max_{t\in T}|t|)c<1/3$.
+All tests use independent maps $x\mapsto\alpha x+\beta\bmod1$
+with uniform intercept. Use the following tests per group in layer $j$.
+\begin{itemize}
+\item For the first map take $\alpha$ uniform on $[0,c/(kq_j)]$.
+Require distance less than $c/q_j$ from $u_i/q_j$ on the circle.
+\item For the second map take $\alpha$ uniform on the whole circle.
+Require distance less than $c/q_j$ from $z_i/q_j$.
+\end{itemize}
+Also use two layers of groups of two consecutive blocks with
+boundaries staggered by one block. For each such group take a
+map with $\alpha$ uniform on $[0,c/k]$. Its test is distance less
+than $c$ from zero for a primary choice, or from $1/3$ for a reserve.
+Primary choices must pass all tests. Reserves need only pass the
+last two tests, with center $1/3$.
+
+For primary choices, $\Delta(x+tu)=0$ implies $\Delta x=-t\Delta u$.
+In any common first map, $\Delta u/q_j$ is at distance less than
+$(4+2M|t|)c/q_j$ from an integer. Thus $q_j\mid\Delta u$ and the
+product bound gives $\Delta u=0$. The second maps give $q_j\mid
+\Delta z$ and the argument of Section 5 applies. For a possible
+equality with three primary positions and one reserve the shared
+reserve test would put $1/3$ within $(4+2M|t|)c$ of an integer.
+This is impossible.
+
+
+\textbf{Variance.}
+Consider a single list and let $Y$ count entries passing its tests
+of one type, with single-entry probability $\rho$. For a map testing
+an arc of length $\theta$ with the slope uniform on $[0,\lambda]$,
+two entries at positive distance $b$ have joint probability at most
+\[
+       \min\{\theta,\ \theta^2(1+1/(\lambda b))\}.
+\]
+Indeed the first image is uniform independently of the slope, and
+the density of $b\alpha$ modulo one is at most
+$1+1/(\lambda b)$. A full-circle slope gives exactly $\theta^2$.
+
+For primary choices $\rho\asymp k^{-2-2/h}$. Divide the pair
+probability by $\rho^2$. The unrestricted slopes contribute factors
+of one. For $b\le k^{1+1/h}$ the ratio is $O(k^{1+1/h})$ by taking
+the first bound for every restricted slope. At larger distances the
+ratio is at most $1+O(k^{1+1/h}/b)$, by multiplying the bounded
+number of factors. Around each entry at most two others occur at
+each distance, and the sum of reciprocals of their distances is
+$O(\log(2N))$. Including the diagonal, this gives
+\[
+       \frac{\mathrm{Var}(Y)}{(N\rho)^2}
+            \ll \frac{k^{2+2/h}}{N}.
+\]
+Here and below the constants can be taken independently of the
+leading constant in $N$, for sufficiently large $k$ after fixing
+that constant. For reserves $\rho=(2c)^2$, and splitting at $k$
+instead gives relative variance $O(k\log(2N)/N)$.
+
+By Chebyshev and the union bound, the probability of a list in a
+fixed block having fewer than $2c^2N$ reserves is
+$O(k^2\log(2N)/N)=o(1)$. The expected number of lists in this block
+with no primary entry is $O(k^{3+2/h}/N)$. Use Markov's inequality
+with a sufficiently large fixed multiplier and the local lemma
+with degree $2h$ since no group spans more than $h+1$ blocks. In every block simultaneously, all lists
+have enough reserves and at most $m_0=C'_{h,T,M}k^{3+2/h}/N$ rows
+lack a primary entry.
+
+
+\textbf{Repair.}
+Select a primary entry wherever possible and fill the other rows
+one at a time. The following deterministic bound applies even to
+arbitrary prescribed shifts $\sigma_t(i)$.
+
+\begin{lem}\label{repair}
+Suppose the primary rows are Sidon in every window after each shift.
+No single reserve can participate in a pair-sum equality with three
+primary terms in one window after the same shift. If every reserve
+row has at most $m$ reserve rows within distance less than $k$,
+including itself, then more than
+\[
+                  |T|(1+2m)(2k)^2
+\]
+available reserves per such row suffice to complete any finite
+instance.
+\end{lem}
+
+\begin{proof}
+For a new row $i$ fix a shift and write $v_a$ for the shifted entries.
+There are at most $2k$ old positions nearby. Exclude the choices
+giving $2v_i=v_a+v_b$ for any such pair, at most $(2k)^2$ choices.
+Taking $a=b$ also prevents equality with an old entry.
+
+A new equality $v_i+v_a=v_b+v_c$ in a window, with all of $a,b,c$
+old, requires at least one old reserve row. Either $a$ is such a row,
+or we can arrange that $b$ is such a row by interchanging $b,c$.
+These two cases cost at most $2m(2k)^2$ choices. An equality with
+$i$ on both sides reduces by cancellation to equality of two entries,
+already controlled. Each equation excludes at most one choice for
+the new unshifted value. Sum over shifts.
+\end{proof}
+
+A neighborhood here meets at most three blocks, so $m$ can be
+taken as $\lfloor3m_0\rfloor$. The cost is
+$O_{h,T,M}(k^2+k^{5+2/h}/N)$, less than $2c^2N$ on choosing the
+constant in $N$ large enough. This proves Theorem~\ref{second} by
+the finite argument and the same compactness step as before.
+
+
+\phead{9}{A consequence for prime pairs}
+
+For $i\ge1$ put
+$A_i=\{p:\ p,\ 2i-p\ \text{are prime}\}$ and $k_i=\lfloor\log_2 i\rfloor$.
+
+\begin{cor}\label{primes}
+There is an absolute $C$ with the following property. On a tail of
+the positive integers, one can select $x_i\in A_i$ simultaneously
+at every position satisfying
+\begin{equation}\label{primebound}
+ |A_i|\ge k_i^2\exp\!\left(C\,\sqrt{\log k_i}\right),
+\end{equation}
+so that both columns $x_i,2i-x_i$ are Sidon on the selected positions
+in every $[n,n+k_n)$. Positions not satisfying \eqref{primebound}
+may be omitted. If the bound holds eventually everywhere, the
+selection covers every position on a tail.
+\end{cor}
+
+\begin{proof}
+The classical almost-all binary Goldbach estimate
+\cite[opening of Section 1]{ak} implies that for every fixed $A>0$,
+all but $O_A(2^j/j^A)$ indices $2^j\le i<2^{j+1}$ have
+$|A_i|\gg 2^j/j^2$. Indeed the singular series on even numbers
+is bounded below, proper prime powers contribute
+$O(2^{j/2}j^3)$ in von Mangoldt weights, and each ordered prime
+pair contributes at most $O(j^2)$. The estimate applies on the
+dyadic interval for $2i$.
+
+In the first quarter of each sufficiently large dyadic block choose
+a run $B_j$ of $4j$ consecutive such rich positions. This is possible
+by the estimate with $A=3$, partitioning the quarter into disjoint
+runs. Between $B_j$ and $B_{j+1}$ use Theorem~\ref{main} with
+$k=j+2$, $u_i=i$, $T=\{0,-2\}$. The larger constant in
+\eqref{primebound} absorbs the change from $k_i$ to $k$. Give
+omitted positions arbitrary auxiliary lists of the required size,
+then forget their choices. For this finite application extend the
+lists by arbitrary lists outside the interval.
+
+
+No required window can see two different intervening pieces, since
+a separating run is longer than the window that could cross it.
+It remains to insert the rich positions. Each position of $B_j$
+can interact with only $O(j)$ other positions. For a fixed column,
+at most $O(j^3)$ values are forbidden by the three-old-entry equations
+and the two-old-entry midpoint equations, as in Lemma~\ref{repair}
+with all old entries treated as possible conflicts. This is less
+than the number of available entries. Insert the runs successively,
+starting at the first sufficiently large run and considering windows
+starting there or later.
+\end{proof}
+
+The corollary permits exceptions. The almost-all estimate supplies
+separating runs, but it does not prove \eqref{primebound} at each
+position. No assertion is made about the least admissible starting
+index. The quadratic lower bound for arbitrary lists need not hold
+for these particular sets of primes.
+
+\phead{10}{Verification and scope}
+
+The Lean module \texttt{WindowRulers} proves the finite repair bound
+of Lemma~\ref{repair} for integer shifts. It also proves the pair
+recovery step from equal index sums and equal second power sums
+modulo a prime for consecutive indices, and converts unique pair
+sums to distinct absolute distances. The independent check specializes
+the repair statement to the two columns with prescribed sum $2i$.
+The Fourier estimates, probabilistic arguments and prime application
+are paper proofs.
+
+The accompanying exact checks test the rounding rule, the ambiguity
+count, pair recovery and the two types of repair exclusions on small
+examples. They do not test the asymptotic hypotheses.
+
+\textbf{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, writing, formalization
+and checks. This research preprint has not undergone peer review.
+
+
+\phead{11}{References and further questions}
+
+Can the subpolynomial factor in Theorem~\ref{main} be removed?
+The present proof pays for prescribing a particular label,
+for meeting both prescriptions across a change of coordinate,
+and for eliminating nonzero discrepancies before choosing entries.
+
+A second question is whether arbitrary lists can be treated at the
+same scale for varying window lengths without high-supply separating
+runs. The prime application uses such runs only to connect different
+coding primes. The main theorem needs no special rows when $k$ is
+fixed.
+
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{7pt}
+\bibitem{paired} lfalive,
+\href{https://github.com/lfalive/math-papers/blob/main/paper/paired-rulers/paper.pdf}
+{\emph{Extending two Golomb rulers with prescribed row sums}},
+research preprint, 18 December 2026.
+\bibitem{et} P. Erd\H{o}s and P. Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some
+related problems}, J. London Math. Soc. \textbf{16} (1941), 212--215.
+\bibitem{lists} lfalive,
+\href{https://github.com/lfalive/math-papers/blob/main/paper/freiman-lists/paper.pdf}
+{\emph{Freiman homomorphisms with prescribed lists}},
+research preprint, 19 December 2026.
+\bibitem{mt} R. A. Moser and G. Tardos,
+\href{https://arxiv.org/abs/0903.0544}
+{\emph{A constructive proof of the general Lov\'asz local lemma}},
+J. ACM \textbf{57} (2010), Article 11.
+\bibitem{ak} M. Akeno,
+\href{https://arxiv.org/abs/2606.29559}
+{\emph{On the level of distribution of Goldbach primes and its
+applications}}, arXiv:2606.29559 (2026).
+\end{thebibliography}
+\end{document}
