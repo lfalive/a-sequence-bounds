@@ -1,0 +1,688 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Fourth traces of prime Hankel matrices in short bands},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace HANKEL MATRICES}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\N}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\linespread{1.07}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\oo}{\Omega}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\ee}{\mathrm e}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\log n}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Q}{\mathcal Q}
+\begin{document}
+{\LARGE\bfseries\color{ink}Fourth traces of prime Hankel matrices\\[3pt]in short bands\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+We estimate the fourth trace of a real symmetric matrix indexed by
+primes whose entries depend on their sum. The coefficients on a
+short band of even sums are arbitrary. We separate repeated row and
+column indices, then count the remaining rectangles by an upper bound
+sieve. The third moment of a singular series controls all coefficient
+choices. For a logarithmic band, a lower bound on the average number
+of representations weighted by the squared coefficients suffices for
+a small normalized fourth trace. The required scale is necessary
+for a uniform conclusion. For almost every even starting point the
+fourth trace is comparable with the sum of fourth powers of the
+entries, simultaneously for all coefficients. We also count rectangles
+in grids of prime pairs using the local fourth moments of forbidden
+residue classes.
+
+\phead{1}{A trace estimate}
+All unmarked logarithms are natural. Let $n$ tend to infinity
+through even integers. Write $L=\log n$ and
+let $H$ be an integer with $cL\le H=o(n)$ for some constant $c>0$.
+Take any subset $\PP$ of the primes up to $n+2H$.
+For $i\in I=\{0,\ldots,H-1\}$ let $m_i=n+2i$ and
+$r_i=\#\{(p,q)\in\PP^2:p+q=m_i\}$. For real coefficients $w_i$ put
+\[
+ A_{pq}=\begin{cases}
+    w_i & p+q=m_i,\ i\in I,\\
+    0   & \text{otherwise},
+ \end{cases}
+ \qquad W=\sum_i w_i^2,\qquad U=\sum_i w_i^4 .
+\]
+Write
+\[
+ M=\operatorname{tr}(A^2)=\sum_i r_i w_i^2,\qquad
+ D=\sum_{p,q} A_{pq}^4=\sum_i r_i w_i^4,\qquad
+ G=\operatorname{tr}(A^4).
+\]
+
+\begin{thm}\label{main}
+With the absolute constants $C_3,C_4$ of Section~7, uniformly
+over $\PP$ and the weights,
+\begin{align}
+ D\le G &\le 2WM+(C_4+o(1))\,\frac{nH}{L^4}\,W^2,\label{first}\\
+ G &\le D+(2C_3+o(1))\,\frac{nH}{L^3}\,U
+                  +(C_4+o(1))\,\frac{nH}{L^4}\,W^2.\label{second}
+\end{align}
+\end{thm}
+
+\newpage
+\phead{2}{Two consequences}
+For $M>0$ the normalized fourth trace $G/M^2$ is the sum of
+squares of the normalized squared singular values. Its reciprocal
+is a measure of the number of significant singular values.
+
+\begin{cor}\label{criterion}
+Suppose $H\sim\log_2 n$ and put $X=n/H^3$. For all sufficiently
+large $n$, if $W>0$ and $M/W\ge146 X$, then
+\[
+                          G/M^2<1/X.
+\]
+In particular $\min_i r_i\ge146 X$ suffices for this conclusion
+for every nonzero vector. Conversely, if every such vector gives
+$M>0$ and $G/M^2<1/X$, then $\min_i r_i>X$.
+\end{cor}
+
+The ratio $M/W$ is a weighted average. It can be large even if
+some of the $r_i$ vanish. The converse tests a vector supported
+on one coefficient. The two bounds match in order, with a gap in
+the multiplier. The choice of base two fixes the numerical constant.
+
+\begin{thm}\label{typical}
+Fix $0<c<C$ and $B>0$. Outside a set of $O_{B,c,C}(Y/(\log Y)^B)$
+even $n\in(Y,2Y]$, the following hold simultaneously for
+$cL\le H\le CL$, all $\PP$ containing every prime below $n$
+and all real coefficient vectors.
+\[
+                           D\le G\ll_{c,C} D .
+\]
+For nonzero vectors $M>0$. The smallest and largest attainable
+normalized traces satisfy
+\[
+ \inf_{w\ne0}\frac{G}{M^2}\asymp_{c,C}\frac{L}{n},
+ \qquad
+ \sup_{w\ne0}\frac{G}{M^2}\asymp_{c,C}\frac{L^2}{n}.
+\]
+Equal coefficients attain the smaller order. Some single coefficient
+attains the larger order.
+\end{thm}
+
+Theorem~\ref{main} uses no lower bound on prime representations.
+Theorem~\ref{typical} uses the classical almost-all binary Goldbach
+estimate. The exceptional set is chosen before the coefficients,
+the prime set and the width. The results give no uniform lower
+bound for the representations of individual even integers.
+
+\textbf{Context.}
+The arithmetic large sieve is used in the form recorded by
+Kowalski~\cite{large}. The local averages we need are related to
+the singular series moments studied in~\cite{moments}. Here some
+differences of roots have size comparable with $n$, even when the
+averaging interval is logarithmic.
+
+\newpage
+\phead{3}{Separate the repeated indices}
+Expand $G=\sum_{p,r,q,t}A_{pq}A_{rq}A_{pt}A_{rt}$.
+Let $B$ be the contribution of $p=r$, $q\ne t$, and $R$ that of
+$p\ne r$, $q\ne t$. The two cases with just one repeated index
+have equal contributions by symmetry. Hence
+\begin{equation}\label{split}
+ G=D+2B+R,\qquad D+B=\sum_p\Big(\sum_q A_{pq}^2\Big)^2\le WM .
+\end{equation}
+The inequality holds because each row sees a given sum at most once.
+Also $G=\sum_{p,r}(\sum_q A_{pq}A_{rq})^2\ge D+B$.
+In particular $D\le G\le 2WM+|R|$, even for signed coefficients.
+
+For $R$ let $i,j,h,l$ label the four sums in the displayed order.
+The index set is
+\[
+ \Q=\{(i,j,h,l)\in I^4:i+l=j+h,\ i\ne j,\ i\ne h\}.
+\]
+For $\mathbf v=(i,j,h,l)\in\Q$ the primes are
+\begin{equation}\label{forms}
+             p,\quad p+m_j-m_i,\quad m_i-p,\quad m_h-p.
+\end{equation}
+Write $N_{\mathbf v}$ for the number of $p$ for which all four
+values belong to $\PP$. These four affine forms have distinct
+integer roots, since $m_j+m_h-m_i=m_l>0$.
+Thus
+\[
+             R=\sum_{\mathbf v\in\Q} N_{\mathbf v} w_i w_j w_h w_l.
+\]
+
+\begin{lem}\label{four}
+For arbitrary coefficients $g_{\mathbf v}\ge0$,
+\[
+ \sum_{\mathbf v\in\Q}g_{\mathbf v}|w_i w_j w_h w_l|
+    \le W^2\Big(\sum_{\mathbf v\in\Q}g_{\mathbf v}^3\Big)^{1/3}.
+\]
+\end{lem}
+\begin{proof}
+Apply H\"older with exponents $3$ and $3/2$. For the second factor,
+$|w_i w_j w_h w_l|^{3/2}$ is the geometric mean of the four
+products of three squared entries formed by omitting one slot.
+Bound it by their arithmetic mean. Any three slots determine the
+fourth, so each product sums to at most $W^3$.
+\end{proof}
+
+For $B$ use $i\ne h$ and the three forms $p,m_i-p,m_h-p$.
+Their multiplicities $N_{ih}$ give $B=\sum_{i\ne h}N_{ih} w_i^2 w_h^2$.
+In this case Cauchy--Schwarz gives
+$B\le U(\sum_{i\ne h}N_{ih}^2)^{1/2}$.
+
+\newpage
+\phead{4}{A uniform upper bound sieve}
+For $2\le d\le8$ and a tuple $\mathbf a$ of $d$ distinct integers,
+write $\nu_\ell$ for the number of distinct residues of its entries
+modulo a prime $\ell$. Define
+\[
+ s_\ell(\mathbf a)=\frac{1-\nu_\ell/\ell}{(1-1/\ell)^d},
+ \qquad \Sg_d(\mathbf a)=\prod_\ell s_\ell(\mathbf a).
+\]
+Outside the prime divisors of the differences,
+$s_\ell=1+O(\ell^{-2})$. We allow a zero factor.
+
+\begin{lem}\label{sieve}
+Let $d$ affine linear forms of slopes $\pm1$ have distinct
+integer roots $\mathbf a$. The number of integers in $[1,n+2H]$
+at which all the forms are positive primes is at most
+\begin{equation}\label{sel}
+  (2^d d!+o(1))\frac{n}{L^d}\Sg_d(\mathbf a)
+        + O(\sqrt n).
+\end{equation}
+The errors are uniform in the roots.
+\end{lem}
+
+\begin{proof}
+Put $Q=\sqrt n/L$. If $\nu_\ell=\ell$ for some prime, each solution
+has a form equal to that prime, giving at most $d$ solutions. Otherwise
+discard at most $dQ$ inputs at which any form is a prime at most $Q$.
+The arithmetic large sieve \cite[eqs.~(1)--(2)]{large} bounds the
+remaining count by
+\[
+ \frac{n+2H+Q^2}{\HH_a(Q)},\quad
+ \HH_a(x)=\sum_{\substack{q\le x\\q\ {\rm squarefree}}}
+                   \prod_{\ell\mid q}a_\ell,\qquad
+ a_\ell=\frac{\nu_\ell}{\ell-\nu_\ell}.
+\]
+For clarity we supply the denominator estimate giving the classical
+sieve multiplier in \eqref{sel}.
+
+The comparison factors are $b_\ell=(1-1/\ell)^{-d}-1$.
+We have
+\begin{equation}\label{base}
+   \HH_b(x)\ge
+   \sum_{a_1\cdots a_d\le x}\frac1{a_1\cdots a_d}
+      \ge\frac{(\log x)^d}{d!}\qquad (x\ge1).
+\end{equation}
+Indeed, expanding the geometric series in each $b_\ell$ counts
+all tuples of positive integers for which the product of the distinct
+prime divisors of $a_1\cdots a_d$ is at most $x$.
+The second bound follows by integrating $\prod_j dt_j/t_j$ over
+$t_j\ge1$ with $\prod_jt_j\le x$. Rounding each $t_j$ down bounds
+the integral by the sum. Logarithmic coordinates give the volume
+of a simplex.
+
+\newpage
+\textbf{Comparison with a cutoff.}
+Consider the sum of multiplicative weights over a family of subsets
+closed under taking subsets. Fix the other factors, and vary the
+factor $u$ at one prime. The sum has the form $A+uB$ with
+$0\le B\le A$ since removing the prime preserves admissibility.
+For $u,v\ge0$,
+\[
+           A+vB\le\max\{1,(1+v)/(1+u)\}\,(A+uB).
+\]
+The cost of replacing $a_\ell$ by $b_\ell$ is therefore at most
+$\max\{1,s_\ell(\mathbf a)\}$, including for sums restricted by
+the product of the selected primes.
+
+Put $y=\log L$, $P_y=\prod_{\ell\le y}\ell=n^{o(1)}$ and
+$x=Q/P_y$. A superscript $>y$ on $\HH$ restricts every prime factor
+of the index to be larger than $y$. Allow all subsets of the small
+primes in combination with large-prime products at most $x$. Then
+\begin{align*}
+ \HH_a(Q)&\ge \Big(\prod_{\ell\le y}(1+a_\ell)\Big)\,\HH_a^{>y}(x),\\
+ \HH_b(x)&\le \Big(\prod_{\ell\le y}(1+b_\ell)\Big)\,\HH_b^{>y}(x),\\
+ \HH_b^{>y}(x)&\le
+       \Big(\prod_{\ell>y}\max\{1,s_\ell(\mathbf a)\}\Big)\,\HH_a^{>y}(x).
+\end{align*}
+As $s_\ell\ge(1-d/\ell)/(1-1/\ell)^d\ge1-O(\ell^{-2})$
+for $\ell>y$, the product in the last line is at most
+$(1+O(1/y))\prod_{\ell>y}s_\ell$. Thus \eqref{base} gives
+\[
+ \HH_a(Q)\ge \frac{(1-o(1))(\log x)^d}{d!\,\Sg_d(\mathbf a)}
+           = \frac{(1-o(1))L^d}{2^d d!\,\Sg_d(\mathbf a)}.
+\]
+All comparison losses are independent of the roots.
+This proves \eqref{sel}.
+\end{proof}
+
+\phead{5}{Averages over the labels}
+For the two families of forms in Section~3 set
+\[
+ \A_3=\{(i,h)\in I^2:i\ne h\},\qquad \A_4=\Q.
+\]
+The root tuples $\mathbf a_{\mathbf v}$ are $(0,m_i,m_h)$ and
+$(0,m_i-m_j,m_i,m_h)$ respectively. The variables used for
+averaging are the first $d-1$ labels, with $l$ determined when
+$d=4$. Put $v_3=1$ and $v_4=2/3$.
+
+\newpage
+For an odd prime $\ell$, let $Z_{d,\ell}$ denote $s_\ell$ for
+a tuple with first entry zero and the other $d-1$ entries
+independent uniform residues modulo $\ell$. Define
+\[
+                    \B_d=\prod_{\ell>2}\mathbb E Z_{d,\ell}^{d-1}.
+\]
+The mean of $Z_{d,\ell}$ is one. Indeed a further independent
+residue avoids zero with probability $1-1/\ell$ and, given this,
+avoids the other entries with probability $(1-1/\ell)^{d-1}$.
+The probability of any collision in the tuple is $O(1/\ell)$.
+Without a collision $Z_{d,\ell}=1+O(\ell^{-2})$, and in every
+case $Z_{d,\ell}=1+O(1/\ell)$. Thus each moment in the product
+is $1+O(\ell^{-3})$ by expansion around the mean.
+
+\begin{lem}\label{mean}
+For $d=3,4$, as $n$ tends to infinity,
+\begin{equation}\label{av}
+ \frac1{H^{d-1}}\sum_{\mathbf v\in\A_d}\Sg_d(\mathbf a_{\mathbf v})^{d-1}
+     = v_d\,2^{(d-1)^2}\B_d+o(1).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+At $\ell=2$ all roots are even, giving $s_2=2^{d-1}$.
+For every odd modulus the other roots are an invertible affine
+change of the $d-1$ free labels. In the four-form case the first
+nonconstant root gives $2(i-j)$ and the other two give $n+2i,n+2h$.
+This is a bijection since two is invertible.
+
+For a fixed product of small primes, the labels in $\A_d$ are
+asymptotically uniform in each residue box. For $d=3$ the domain
+is a square with the diagonal removed. For $d=4$ the extra
+restriction is $0\le j+h-i<H$. After scaling by $H$ this cuts a
+fixed polytope from the unit cube, and deleting equal labels
+$i=j$ or $i=h$ costs $O(H^2)$ triples. Each fixed residue class
+gives a Riemann sum for the same volume. The volume is $2/3$
+since the number of solutions of $i+l=j+h$ in $I^4$ is
+$(2H^3+H)/3$, by triangular sum counts. The Chinese remainder
+theorem therefore gives \eqref{av} with both products truncated at
+any fixed prime bound.
+
+\newpage
+\phead{6}{Uniform control of large primes}
+Let $\langle\cdot\rangle$ denote a sum over $\A_d$ divided by
+$H^{d-1}$. Write $\Delta$ for the product of the absolute
+differences of the roots. Its factors are among
+\[
+              m_i,m_j,m_h,m_l,\quad 2|i-j|,\quad 2|i-h|.
+\]
+All are nonzero. Each is the absolute value of an affine expression
+with a free label of coefficient $\pm2$. With the others fixed, that label
+runs over at most $H$ consecutive integers, with possible deletions.
+
+For any of these factors $b$, put
+$g(b)=\prod_{\ell\mid b}(1-1/\ell)^{-1}$. For every fixed $A>0$,
+\begin{equation}\label{uniform}
+                         \langle g(b)^A\rangle\ll_{A,c}1 .
+\end{equation}
+Indeed $\ell>H$ contributes $O(\log n/(H\log H))$ in total to
+$\log g(b)$ since $b\ll n$. Separate the factor two. For odd
+$\ell\le H$ put $e_\ell=(1-1/\ell)^{-A}-1\ll_A1/\ell$.
+On expanding the product over divisors, the fraction of label
+tuples for which an odd squarefree $q$ divides $b$ is at most
+$1/q+1/H$ in our normalization. Thus the remaining mean is at most
+\[
+ \prod_{2<\ell\le H}(1+e_\ell/\ell)
+       +\frac1H\prod_{2<\ell\le H}(1+e_\ell)
+    \ll_A 1+\frac{(\log H)^A}{H}
+\]
+by Mertens' product theorem.
+
+Both the full singular series $S$ and its truncation $S_y$ at
+$y\ge5$ are bounded by $\prod_{b} g(b)^d$, with the product over
+the differences for that tuple. Indeed the local factor is at
+most one when the roots are distinct modulo $\ell$. By
+\eqref{uniform} and H\"older, all their fixed positive moments
+are bounded uniformly in $y$.
+
+If $S_y=0$, then $S=0$. Otherwise
+\[
+ |\log(S/S_y)|\ll
+   y^{-1}+\sum_{\substack{y<\ell\le H\\\ell\mid\Delta}}\frac1\ell
+                  +\frac{\log n}{H\log H}.
+\]
+In the norm $\langle |\,\cdot\,|^2\rangle^{1/2}$ the middle sum
+is $O(\sum_{\ell>y}\ell^{-3/2})$ by the triangle inequality
+and the divisibility bound for each difference.
+
+\newpage
+For $a=d-1$ use
+$|S^a-S_y^a|\le a(S^a+S_y^a)|\log(S/S_y)|$
+on the nonzero terms. Cauchy--Schwarz and the moment bound give
+\[
+        \limsup_{n\to\infty}\langle |S^a-S_y^a|\rangle\ll_c y^{-1/2}.
+\]
+Sending $y$ to infinity proves Lemma~\ref{mean}.
+\end{proof}
+
+\phead{7}{The constants and the trace bound}
+Set
+\[
+ C_3=48\cdot4\,\B_3^{1/2},\qquad
+ C_4=384\cdot8\,\big(2\B_4/3\big)^{1/3}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemma~\ref{sieve} with $d=4$ to each multiplicity
+$N_{\mathbf v}$. By the triangle inequality in $\ell^3(\Q)$ and
+Lemma~\ref{mean},
+\begin{align*}
+ \Big(\sum_{\mathbf v\in\Q} N_{\mathbf v}^3\Big)^{1/3}
+   &\le (384+o(1))\frac{n}{L^4}
+          \left(\sum_{\mathbf v\in\Q}\Sg_4(\mathbf a_{\mathbf v})^3
+          \right)^{1/3}+O(H\sqrt n)\\
+   &\le(C_4+o(1))\frac{nH}{L^4}.
+\end{align*}
+Lemma~\ref{four} with $g_{\mathbf v}=N_{\mathbf v}$ bounds $|R|$
+by the last expression times $W^2$. This proves \eqref{first}.
+Similarly, using $d=3$ and the Euclidean norm,
+\[
+ \Big(\sum_{i\ne h}N_{ih}^2\Big)^{1/2}
+            \le (C_3+o(1))\frac{nH}{L^3}.
+\]
+By Section~3 the last bound times $U$ controls $B$.
+Now \eqref{split} proves \eqref{second}.
+\end{proof}
+
+\textbf{Numerical bounds.}
+For odd $\ell$ the counts of the residue tuples with
+$\nu=1,2,\ldots,d$ distinct roots, in order, are
+\begin{align*}
+ d=3:\quad &1,\quad 3(\ell-1),\quad(\ell-1)(\ell-2),\\
+ d=4:\quad &1,\quad 7(\ell-1),\quad6(\ell-1)(\ell-2),
+                           \quad(\ell-1)(\ell-2)(\ell-3).
+\end{align*}
+Indeed a partition into $\nu$ equality classes specifies one class
+at zero and the rest at distinct nonzero residues.
+
+\newpage
+For $d=4$ and $\ell\ge101$ write $Z=Z_{4,\ell}$.
+The local formula gives $|Z-1|\le7/\ell^2$ when the roots are
+distinct and $|Z-1|\le4/\ell$ always, by using
+$(1-1/\ell)^4\ge 1-4/\ell$. Since collisions have probability at
+most $6/\ell$,
+\[
+ 0\le\mathbb E Z^3-1
+   =\mathbb E\big((Z-1)^2(Z+2)\big)
+   \le4(49/\ell^4+96/\ell^3)\le400/\ell^3 .
+\]
+At cutoff $Y=10^4$ the product tail is between one and
+$\exp(200/Y^2)\le(1-200/Y^2)^{-1}$.
+Using the counts of Section~7 for the 1,228 odd primes up to $Y$
+gives the rational bounds
+\begin{equation}\label{numerical}
+          5.9119<\B_4<5.9120,\qquad
+          \frac{C_4}{(\log 2)^4}<21022.
+\end{equation}
+The accompanying \texttt{checks/exact.py} verifies these finite
+comparisons by integer arithmetic, using
+$\log 2=2\operatorname{arctanh}(1/3)>2\sum_{j=0}^6 3^{-2j-1}/(2j+1)>0.693147$.
+
+\begin{proof}[Proof of Corollary~\ref{criterion}]
+As $H/L\to1/\log 2$, by \eqref{first} and \eqref{numerical}
+we have $G\le2WM+21022 XW^2$ for sufficiently large $n$.
+Thus for $M\ge146 X W>0$,
+\[
+        XG/M^2\le2/146+21022/146^2<1.
+\]
+A vector with just one nonzero coefficient $w_i=1$ gives a
+partial matching matrix, allowing a diagonal entry. Each nonzero
+row contains a single one and these ones occur in distinct columns.
+Hence $M=G=r_i$, proving the converse.
+\end{proof}
+
+\textbf{An estimate for other widths.}
+For arbitrary $H\ge2$ the fourth-moment restriction bound of
+\cite[Theorem~1 and Proposition~5]{sifted} gives
+\[
+                     G\ll\frac{H}{(\log(2H))^2}WM .
+\]
+Indeed the sequence on the sums has support in $2H$ consecutive
+integers. Restricting to $\PP$ is an orthogonal compression,
+which does not increase the operator norm. The sum of the fourth
+powers of the singular values is at most the squared operator norm
+times $M$. This bound requires no lower restriction on the width.
+
+\newpage
+\phead{8}{Almost all even starting points}
+\begin{proof}[Proof of Theorem~\ref{typical}]
+For an even integer $m$ write
+\[
+ \mathfrak s(m)=2\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right)
+           \prod_{\substack{\ell>2\\\ell\mid m}}\frac{\ell-1}{\ell-2}.
+\]
+It is bounded below by an absolute positive constant and
+$\mathfrak s(m)\ll g(m)^2$ with $g$ as in Section~6.
+
+Use the classical almost-all binary Goldbach formula recalled in
+\cite[Section~1]{ak}. With $\Lambda$ the von Mangoldt function,
+\[
+   \sum_{a+b=m}\Lambda(a)\Lambda(b)
+        =\mathfrak s(m)m+O_B(Y/(\log Y)^{B+4})
+\]
+outside $O_B(Y/(\log Y)^{B+4})$ even integers $m$ in $(Y,4Y]$,
+using two dyadic intervals. Exclude any even $n\in(Y,2Y]$ for
+which one of $n+2i$, $0\le i<C\log(2Y)$, is exceptional.
+This costs at most $O_{B,C}(Y/(\log Y)^{B+3})$ starting points.
+
+For the others, uniformly in $i$,
+\begin{equation}\label{good}
+                r_i=(1+o(1))\frac{n}{L^2}\mathfrak s(m_i).
+\end{equation}
+Indeed proper prime powers cost $O(\sqrt Y(\log Y)^3)$ in the
+weighted sum. Prime pairs with either member below $Y/(\log Y)^4$
+cost $O(Y/(\log Y)^2)$ in weight, and all the remaining pairs
+have both logarithms $(1+o(1))L$. Requiring both primes to belong
+to $\PP$ loses at most $O(H+1)$ pairs since $\PP$ contains every
+prime below $n$.
+
+In particular $D\gg nU/L^2$. As $W^2\le HU$, \eqref{second}
+implies $G\ll_C D$, and \eqref{first} gives the reverse inequality.
+Writing $s_i=\mathfrak s(m_i)$ we conclude that
+\begin{equation}\label{ratio}
+              \frac{G}{M^2}\asymp_{c,C}\frac{L^2}{n}
+                  \frac{\sum_i s_i w_i^4}{(\sum_i s_i w_i^2)^2}.
+\end{equation}
+
+By the proof of \eqref{uniform} on the single label $i$,
+$\sum_i s_i\ll_c H$. The reverse bound follows since $s_i\gg1$.
+By Cauchy--Schwarz the last fraction in \eqref{ratio} is at least
+$1/\sum_i s_i$, with equality for identical nonzero coefficients.
+It is at most $1/\min_i s_i$, with equality when the vector is
+supported on one minimizing index. Since $\min_i s_i\asymp_c1$
+this proves both claims.
+\end{proof}
+
+
+\newpage
+\phead{9}{Rectangles in grids of prime pairs}
+Here is another application of the sieve in Section~4. Keep $n$ even
+and put $B=2^h\asymp\sqrt n$. For any integer $u$, stride
+$s\in\{1,2\}$ and positive integer $J$, consider the $J$ by $B$
+array of integers
+\[
+          p_{ij}=u+s(Bi+j),\qquad 0\le i<J,\quad 0\le j<B .
+\]
+Mark any subset of cells for which $3\le p_{ij}<n$ and both
+$p_{ij}$ and $n-p_{ij}$ are prime. Let $T$ be its zero-one matrix
+and $F$ its total number of ones. Use $\mathfrak s(n)$ of Section~8.
+For odd primes $\ell$ put
+\[
+ \Omega_\ell=\{0,n\bmod\ell\},\quad
+ \beta_\ell=1-|\Omega_\ell|/\ell,\quad
+ \Psi(n)=\prod_{\ell>2}
+       \left(1+\frac{D_\ell}{\beta_\ell^4}\right),
+\]
+where $D_\ell=E_\ell(\Omega_\ell)/\ell^3-(1-\beta_\ell)^4$
+and $E_\ell$ counts ordered additive quadruples modulo $\ell$.
+
+\begin{thm}\label{grid}
+Uniformly over $J,u,s$ and the marked cells,
+\begin{equation}\label{gridineq}
+ \operatorname{tr}((TT^{\top})^2)\le
+ O(\sqrt n\, F)+
+ (16\cdot 2^8\,8!\,\Psi(n)+o(1))\frac{n^2\mathfrak s(n)^4}{L^8}.
+\end{equation}
+The constants can depend on the comparison bounds for $B/\sqrt n$.
+Moreover $1\le\Psi(n)<4$.
+\end{thm}
+
+\begin{proof}
+The trace counts ordered rectangles, allowing repeated rows or
+columns. In each row there are at most $B$ marks and in each
+column at most $1+n/(sB)$, proving the first term for repetitions.
+For a rectangle with both indices changing, let $p$ be the first
+entry and put $d=sBa$, $e=sb$ for the two steps. The four entries
+are $p+x$ for $x\in\{0,d,e,d+e\}$. Necessarily
+\[
+ 0<|a|<n/(sB),\qquad 0<|b|<B,\qquad 2\mid e,\qquad |d|+|e|<n .
+\]
+The parity follows since all marks are odd. There are at most
+$2n$ step pairs, since for $s=1$ only even $b$ occur.
+Each triple $(p,a,b)$ specifies at most one ordered rectangle.
+We may drop the column constraint on $p$ for an upper bound.
+
+\newpage
+Apply Lemma~\ref{sieve} with $d$ there equal to eight to the four
+forms $p+x$ and their reflections $n-p-x$. The roots in
+$\{-x,n-x\}$ over the four shifts are all distinct. Indeed
+$|d|\ge sB>|e|>0$ separates the shifts, and their span is less
+than $n$. The additive errors sum to $O(n^{3/2})$.
+
+Divide each eight-form singular series by $\mathfrak s(n)^4$.
+The factor at two becomes $2^7/2^4=8$. At odd $\ell$ the resulting
+factor $R_\ell$ is the fraction of residues $p$ for which all four
+$p+x$ avoid $\Omega_\ell$, divided by $\beta_\ell^4$.
+For independent uniform $d,e$ modulo $\ell$ its mean is
+\[
+  \frac{E_\ell(\mathbb F_\ell\setminus\Omega_\ell)}
+       {\ell^3\beta_\ell^4}
+       =1+D_\ell/\beta_\ell^4 .
+\]
+The first equality of counts uses the parametrization by $p,d,e$.
+The formula on the right is the complement identity in
+\cite[Section~7]{sifted}. Only the finite identity is used, so
+the density restriction for small primes there is unnecessary.
+
+For a fixed cutoff, dropping $|d|+|e|<n$ after truncation gives
+an upper bound for the sum of the nonnegative truncated products.
+The two step indices in this enlarged box are asymptotically
+uniform modulo each fixed odd modulus, even after the parity test,
+since the multipliers are powers of two. The Chinese remainder
+theorem therefore bounds that sum by $2n$ times the corresponding
+product of means, up to $o(n)$ uniformly in the residues of $n$.
+
+On the original step set, the tail estimate of Section~6 applies
+to $R_\ell$. Indeed outside divisors of the nonzero numbers
+$t,t\pm n$ for $t=d,e,d+e,d-e$, the four forbidden translates
+are disjoint and $R_\ell=1+O(\ell^{-2})$. Otherwise
+$0\le R_\ell\le\beta_\ell^{-4}\le(1-1/\ell)^{-12}$.
+Each number is affine in one step index with a signed power of
+two as coefficient. In the enlarged box, divisibility by odd $q$
+has frequency at most $1/q+O(n^{-1/2})$, treating positive and
+negative ranges separately. Thus \eqref{uniform} and the logarithmic
+tail argument hold on the original set with scale $\sqrt n$ and
+normalization by $n$. This proves \eqref{gridineq}.
+
+Finally $D_\ell/\beta_\ell^4$ equals $1/(\ell-1)^3$ if $\ell\mid n$
+and $(6\ell-16)/(\ell-2)^4$ otherwise. The latter is larger,
+and at most $8/\ell^3$ for $\ell>30$. The product using the larger
+values up to $30$ is below $3.73$, with tail at most $\exp(4/30^2)$.
+\end{proof}
+
+\newpage
+\textbf{A sufficient count for a grid.}
+For either $\alpha=1$ or $\alpha=2$, Theorem~\ref{grid} implies
+\[
+ \frac{\operatorname{tr}((TT^{\top})^2)}{F^2}\ll L^{-\alpha}
+ \quad\text{if}\quad F\gg\frac{n\,\mathfrak s(n)^2}{L^{4-\alpha/2}} .
+\]
+The marked cells may include only part of the prime pairs. This is
+a sufficient condition, and no lower estimate on their number
+is assumed in the trace bound.
+\phead{10}{Verification and scope}
+The module \texttt{PrimeHankel} proves the following finite results
+in Lean~4.
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item \texttt{trace\_split} and \texttt{trace\_upper} give
+       \eqref{split} and the upper estimate using a row bound.
+       The theorem \texttt{diagonal\_lower} gives $D\le G$.
+ \item \texttt{four\_labels} proves Lemma~\ref{four} by a polynomial
+       arithmetic--geometric mean inequality for six terms.
+ \item \texttt{hankel\_trace} proves the upper bound
+       $G\le2WM+ZW^2$ from $\sum N_{\mathbf v}^3\le Z^3$ for
+       any positive parameter $Z$. It includes the identity grouping
+       the rectangles by their four sum labels.
+ \item \texttt{cutoff\_compare} proves the multiplicative comparison
+       on every downward-closed family in Section~4.
+ \item \texttt{threshold} proves the sufficient numerical test and
+       \texttt{singleton\_trace} gives $G=D$ for a symmetric matrix
+       supported on a partial matching.
+\end{itemize}
+The reader's check specializes the row and trace estimates to
+integer sum labels given the mass and rectangle bounds. The prime
+counts, singular series estimates, grid theorem and limiting
+results have paper proofs. The exact checks also test signed matrices, root counts
+and finite sieve sums.
+
+\textbf{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, formalization, checks
+and writing. This research preprint has not undergone peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{large} E. Kowalski,
+\href{https://people.math.ethz.ch/~kowalski/dual-large-sieve.pdf}
+{\emph{An alternate argument for the arithmetic large sieve inequality}}.
+\bibitem{moments} E. Kowalski,
+\emph{Averages of Euler products, distribution of singular series and
+the ubiquity of Poisson distribution},
+\href{https://arxiv.org/abs/0805.4682}{arXiv:0805.4682}.
+\bibitem{sifted} lfalive,
+\href{https://github.com/lfalive/math-papers/blob/main/paper/sifted-fourth/paper.pdf}
+{\emph{A cubic criterion for fourth moments on sifted sets}},
+research preprint, 19 December 2026.
+\bibitem{ak} M. Akeno,
+\emph{On the level of distribution of Goldbach primes and its applications},
+\href{https://arxiv.org/abs/2606.29559}{arXiv:2606.29559}.
+\end{thebibliography}
+\endgroup
+\end{document}

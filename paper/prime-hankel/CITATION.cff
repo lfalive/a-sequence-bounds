@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the preprint and include the proof commit for reproducibility."
+type: software
+title: "Fourth traces of Hankel matrices and weighted rectangle counts in Lean 4"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "Hankel matrices"
+  - "sieve methods"
+  - "prime tuples"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Fourth traces of prime Hankel matrices in short bands"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/prime-hankel/paper.pdf"

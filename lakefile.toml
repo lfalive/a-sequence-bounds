@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel"]
 
 [[require]]
 name = "mathlib"
@@ -49,3 +49,7 @@ srcDir = "paper/sifted-fourth/lean"
 [[lean_lib]]
 name = "WindowRulers"
 srcDir = "paper/window-rulers/lean"
+
+[[lean_lib]]
+name = "PrimeHankel"
+srcDir = "paper/prime-hankel/lean"
