@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "SidonErasures"]
 
 [[require]]
 name = "mathlib"
@@ -33,3 +33,7 @@ srcDir = "paper/sidon-subsets/lean"
 [[lean_lib]]
 name = "CyclicRepresentatives"
 srcDir = "paper/cyclic-representatives/lean"
+
+[[lean_lib]]
+name = "SidonErasures"
+srcDir = "paper/sidon-erasures/lean"

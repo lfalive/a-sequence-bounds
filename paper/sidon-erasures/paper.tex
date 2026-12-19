@@ -1,0 +1,423 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Sidon erasures in several prime-pair graphs},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE NUMBER THEORY \enspace / \enspace SIDON ERASURES}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\N}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\linespread{1.12}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Sidon erasures in several prime-pair graphs\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+How many Sidon sets must one delete from the primes to destroy every
+representation of each of $k$ given integers as a sum of two distinct
+primes? For targets of size $X$ outside a common exceptional set, we
+obtain a lower bound of order at least
+$\sqrt{kX}\log\log X/(\log X)^2$ when $k=o(\log X/\log\log X)$.
+The bound includes explicit local factors. Targets with the same
+residues at small primes admit a factor $k$ in place of $\sqrt{k}$.
+We prove a weighted estimate for overlapping residue sets and allow
+partial erasures. The proof combines a translation count for disjoint
+parts of a Sidon set with an upper bound sieve for three linear forms.
+The finite translation estimates have Lean~4 proofs.
+
+\phead{1}{One choice of vertices for many graphs}
+For even $N$ let $G_N$ have vertex set the primes and edges
+$\{p,q\}$ with $p+q=N$ and $p<q$. It is a matching. A set of integers
+is \emph{Sidon} if each nonzero difference has at most one ordered
+representation. Let $\tau(\N)$ be the fewest Sidon sets whose union
+meets every edge of every $G_N$ with $N\in\N$. These sets may overlap,
+and their choice may depend on all targets.
+
+Write $L=\log X$, $\ell=\log\log X$, and define
+\[
+ C_2=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right),\qquad
+ S(N)=\prod_{\substack{p>2\\p\mid N}}\frac{p-1}{p-2},\qquad
+ K=e^\gamma\sqrt{C_2/2}.
+\]
+Products indexed by $p$ run over primes and $\gamma$ is Euler's constant.
+
+\begin{thm}\label{main}
+For each fixed $A>0$ there is a set $\G_X$ of even integers in
+$(X/2,X]$, missing $O_A(X/L^A)$ even integers there, such that
+uniformly for nonempty $\N\subseteq\G_X$ with $k=|\N|=o(L/\ell)$,
+\begin{equation}\label{mainineq}
+  \tau(\N)\ \ge\ (1-o(1))\, K\,\frac{\ell}{L^2}
+       \left(\sum_{N\in\N} N S(N)\right)^{1/2}.
+\end{equation}
+If the targets are all congruent modulo
+$P=\prod_{p\le L/3}p$, then, writing $M=\max\N$, we also have
+\begin{equation}\label{cluster}
+  \tau(\N)\ \ge\ (1-o(1))\, K\,\frac{\ell}{L^2}
+        \sqrt{\frac{S(M)}{M}}\,\sum_{N\in\N}N .
+\end{equation}
+\end{thm}
+
+\newpage
+\phead{2}{Local information and the weighted estimate}
+The exceptional set is chosen before the deletions. In particular, for
+each $\eps>0$, almost every even $N$ still has a distinct prime pair
+after deleting \emph{any} family of at most
+\[
+ (1-\eps)K\sqrt{N S(N)}\,\frac{\log\log N}{(\log N)^2}
+\]
+Sidon sets. This follows from \eqref{mainineq} with $X$ dyadic.
+For several targets, applying the single-target result repeatedly
+would only give the maximum of the individual bounds. The sum of
+squares in \eqref{mainineq} uses the common choice of deleted sets.
+
+Bailleul and Riblet \cite[Lemma 2.2 and Theorem 2.1]{br} restrict
+the Erd\H{o}s--Tur\'an small-difference argument to invertible residue
+classes to bound Sidon sets of primes. We use the same scale of moduli
+and impose primality at both ends of an edge. Our focus is the
+joint restriction on many graphs. A related use of congruences and
+bounded difference multiplicities appears in \cite[Section 2]{cm}.
+Density theorems such as \cite{as} study the sums represented by a
+given subset of the primes.
+
+Set $z=L/3$ and retain only edges with both endpoints exceeding $z$.
+For $N_i\in\N$ the possible endpoint residues lie in
+\[
+ R_i=\{r\bmod P:\gcd(r(N_i-r),P)=1\},\quad
+ \delta_i=|R_i|/P .
+\]
+For nonnegative weights $c_i$ define the weighted size of their
+combined support by
+\begin{equation}\label{volume}
+ \V(c)=\frac1P\sum_{r\bmod P}\int_0^X
+     \max_{\substack{i:\ r\in R_i\\ u<N_i}} c_i^2\,du ,
+ \qquad \max\varnothing=0 .
+\end{equation}
+A single nonzero weight $c_i=1$ gives $N_i\delta_i$.
+
+\begin{thm}\label{weighted}
+Use the same $\G_X$ as in Theorem~\ref{main}. For any nonempty
+$\N=\{N_1,\ldots,N_k\}\subseteq\G_X$, let $f_i$ be the fraction of
+the retained edges of $G_{N_i}$ met by the union of $t$ Sidon sets.
+There is an absolute $D>0$ such that for all $c_i\ge0$,
+\begin{equation}\label{strong}
+ t\sqrt{\V(c)}\ \ge\ (1-o(1))\,\frac{C_2}{L^2}
+   \sum_{i=1}^k c_i N_i S(N_i)\,
+   \frac{f_i^2}{f_i+D(k-1)\ell/L},
+\end{equation}
+where $0/0$ means zero. The error is uniform in all these choices,
+with no restriction on $k$.
+\end{thm}
+
+\newpage
+\phead{3}{A common supply of differences}
+Let $A_i$ be disjoint finite sets of integers with Sidon union $A$.
+For a nonempty finite set $B$ of translations, write $b=|B|$.
+Choose arbitrary finite $W_i\supseteq A_i+B$ and define
+\[
+ V_B(c)=\sum_{x\in\bigcup_i W_i} \max_{i:\, x\in W_i} c_i^2.
+\]
+
+\begin{lem}\label{finite}
+There are integers $e_i\ge0$ satisfying
+\begin{equation}\label{unweighted}
+ \sum_i e_i\le b(b-1),\qquad
+ |A_i|^2 b^2\le |W_i|\,\bigl(e_i+b|A_i|\bigr).
+\end{equation}
+Moreover, for any $c_i\ge 0$,
+\begin{equation}\label{weightedfinite}
+ \left(\sum_i c_i|A_i|\right)^2
+   \le V_B(c)\left(1+\frac{|A|-1}{b}\right).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write $r_i(x)$ for the number of representations $x=a+h$ with
+$a\in A_i$, $h\in B$, and $r(x)=\sum_i r_i(x)$. Distinct
+representations give $a-a'=h'-h\ne0$. For each ordered pair $h,h'$
+of distinct translations there is at most one ordered pair $a,a'$
+in the union. Hence
+\[
+ \sum_x r(x)(r(x)-1)\le b(b-1).
+\]
+Take $e_i=\sum_x r_i(x)(r_i(x)-1)$ and apply Cauchy--Schwarz
+to each $r_i$ on $W_i$. This proves \eqref{unweighted}. For the
+weighted claim let $m(x)=\max_{i:x\in W_i}c_i$. Then
+\[
+ b\sum_i c_i|A_i|=\sum_x\sum_i c_i r_i(x)
+ \le \sum_x m(x) r(x)
+ \le \sqrt{V_B(c)}\,\sqrt{b|A|+b(b-1)}.\qedhere
+\]
+\end{proof}
+
+The separate estimates in \eqref{unweighted} already imply
+\[
+ \sum_{i:\,W_i\ne\varnothing}\frac{|A_i|^2}{|W_i|}
+ \le 1+\frac{|A|-1}{b}.
+\]
+Charging a full $b(b-1)$ to each $A_i$ would lose the gain for
+several targets. Formula \eqref{weightedfinite} also charges each
+point of overlapping supports just once.
+
+\newpage
+\phead{4}{Placing the translations}
+In Lemma~\ref{finite} suppose that $A_i\subseteq [1,N_i]$ is supported
+on $R_i$ modulo $P$, and $X/2<N_i\le X$. Take
+\[
+ b=\lfloor X^{7/12}\rfloor,\quad B=\{0,P,\ldots,(b-1)P\},
+ \qquad
+ W_i=\{x\in[1,N_i+bP]\cap\mathbb Z:x\bmod P\in R_i\}.
+\]
+The prime number theorem gives $P=X^{1/3+o(1)}$. Thus
+$bP=o(X)$. The distinct positive differences of $A$ give
+$\binom{|A|}{2}\le X$, so $|A|/b=o(1)$.
+
+For a fixed residue $r$ put $g_r(u)=\max_{i:r\in R_i,\,u<N_i} c_i^2$.
+This decreasing step function is constant on $[0,X/2]$. The sum of
+the squared maxima defining $V_B(c)$ on this residue class is at most
+\[
+   \frac1P\int_0^X g_r(u)\,du+(b+1)g_r(0).
+\]
+Indeed each nonempty superlevel set along the residue class extends
+to $\max N_i+bP$ over the relevant indices and has at most
+$\max N_i/P+b+1$ points. Integrate in the level. Since the integral
+of $g_r$ is at least $(X/2)g_r(0)$, the relative loss is at most
+$2(b+1)P/X$. This also covers $g_r=0$ and does not grow with $k$.
+It follows from \eqref{weightedfinite} that
+\begin{equation}\label{continuous}
+      \sum_i c_i|A_i| \le (1+o(1))\sqrt{\V(c)} .
+\end{equation}
+
+For later use the Chinese remainder theorem gives
+\begin{align}
+ \delta_i
+ &=\prod_{\substack{p\le z\\p\mid N_i}}(1-1/p)
+   \prod_{\substack{p\le z\\p\nmid N_i}}(1-2/p) \notag\\
+ &=(1+o(1))\,2e^{-2\gamma} C_2 S(N_i)/\ell^2 .\label{delta}
+\end{align}
+To see this, divide by $\prod_{p\le z}(1-1/p)^2$. The factor at
+$2$ is $2$. The odd factors give the truncated product for
+$C_2 S(N_i)$. Mertens' product theorem and $\log z\sim\ell$ give
+\eqref{delta}, uniformly since
+\[
+ \sum_{\substack{p\mid n\\p>z}}1/p
+ \le \frac{\log n}{z\log z}=o(1)\qquad (1\le n\le X^2).
+\]
+In particular $S(N_i)/S(N_j)=1+o(1)$ whenever
+$N_i\equiv N_j\bmod P$.
+
+\newpage
+\phead{5}{The two counting inputs}
+Write $H_i$ for the set of endpoints of the retained matching for
+$N_i$, and $h_i=|H_i|/2$ for its number of edges. We will use
+\begin{equation}\label{inputs}
+ h_i=(1+o(1))\,\frac{C_2 N_i S(N_i)}{L^2},
+ \qquad
+ |H_i\cap H_j|\ll h_i\,\frac{\ell}{L}\quad (i\ne j).
+\end{equation}
+
+\textbf{Edges.} The classical almost-all binary Goldbach formula,
+in the form recalled at the start of \cite{ak}, gives
+\[
+ \sum_{m+n=N}\Lambda(m)\Lambda(n)
+   =2C_2 S(N)N+O_A(X/L^{A+2})
+\]
+for all even $N\in(X/2,X]$ with $O_A(X/L^A)$ exceptions. Here
+$\Lambda$ is the von Mangoldt function. Take $\G_X$ to consist of the
+good even integers. The total weight from proper prime powers is
+$O(\sqrt X L^3)$ by counting bases and exponents. There are
+$O(X/L^4)$ ordered representations with either summand below $X/L^4$,
+of weight $O(X/L^2)$ in total. On the remaining prime pairs both
+logarithms are $L+O(\ell)$. Removing the possible diagonal and
+dividing the ordered count by two proves the first part of
+\eqref{inputs}, since $S(N)\ge1$ and $z<X/L^4$.
+
+\textbf{Overlaps.} Each common endpoint gives three primes at
+$x,N_i-x,N_j-x$. For each prime $p$ let
+$\nu_p=|\{0,N_i,N_j\}\bmod p|$ and $\mu_p=|\{0,N_i\}\bmod p|$.
+If $\nu_p=p$ then $p\le3$ and some value must be $p$, impossible for
+retained edges once $z>3$. Otherwise the uniform upper bound sieve
+for three linear forms \cite[Theorem 2.5]{ford} gives
+\[
+ |H_i\cap H_j|
+    \ll \frac{X}{L^3}\,\prod_p(1-\nu_p/p)(1-1/p)^{-3}.
+\]
+The forms are primitive and their determinant product has absolute
+value $N_iN_j|N_i-N_j|\ne0$. Divide this product of local densities
+by $2C_2 S(N_i)=\prod_p(1-\mu_p/p)(1-1/p)^{-2}$. If
+$p\nmid n=N_j|N_i-N_j|$ then $\nu_p=\mu_p+1$, so the quotient at
+$p$ is at most one. Otherwise it is $(1-1/p)^{-1}$. Thus the ratio
+is $O(\ell)$ by Mertens' theorem up to $z$ and the tail estimate
+on the preceding page. This proves \eqref{inputs}.
+
+\newpage
+\phead{6}{Sharing a deleted endpoint}
+\begin{proof}[Proof of Theorem~\ref{weighted}]
+Assign each deleted prime at most $X$ to one of the $t$ Sidon sets
+that contain it. For target $i$ choose one deleted endpoint from each
+hit retained edge. The resulting set $U_i\subseteq H_i$ has size
+$f_i h_i$ by the matching property. A vertex may belong to many
+$U_i$. Write $d(x)=|\{i:x\in U_i\}|$.
+
+Assign each $x\in\bigcup_i U_i$ uniformly to one target containing it
+in $U_i$. The expected number $a_i$ assigned to $i$ satisfies
+\[
+ a_i=\sum_{x\in U_i}\frac1{d(x)}
+ \ \ge\ \frac{|U_i|^2}{|U_i|+\sum_{j\ne i}|U_i\cap U_j|}
+ \ \ge\ h_i\,\frac{f_i^2}{f_i+D(k-1)\ell/L}
+\]
+by Cauchy--Schwarz and \eqref{inputs}. Empty sets contribute zero.
+Every outcome gives disjoint target blocks within each Sidon set.
+Apply \eqref{continuous} to each such partition and add over the
+$t$ sets. Taking expectations yields
+$\sum_i c_i a_i\le (1+o(1))t\sqrt{\V(c)}$. The first estimate in
+\eqref{inputs} finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For full erasure $f_i=1$, and $k=o(L/\ell)$ makes the last factor
+in \eqref{strong} uniformly $1+o(1)$. Take $c_i=1$ for all $i$.
+The inequality
+\[
+ \V(\mathbf 1)\le\sum_i N_i\delta_i
+   =(1+o(1))\frac{2e^{-2\gamma} C_2}{\ell^2}\sum_i N_i S(N_i)
+\]
+and \eqref{strong} give \eqref{mainineq}. If all targets agree modulo
+$P$ then the sets $R_i$ coincide. Now
+$\V(\mathbf 1)=M\delta_j$ where $N_j=M$, and every
+$S(N_i)=(1+o(1))S(M)$. This gives \eqref{cluster}.
+\end{proof}
+
+Such clusters occur among good targets. Since $P=X^{1/3+o(1)}$,
+some residue class contains $\gg X/P$ members of $\G_X$ by averaging.
+For arbitrary residues, $R_i$ consists only of units. Hence
+$\V(\mathbf 1)\le X\varphi(P)/P\sim e^{-\gamma}X/\ell$ as an
+upper estimate. In particular \eqref{strong} also implies
+\[
+ \tau(\N)\gg
+ \frac{\sqrt{X\ell}}{L^2}\,\frac{k}{1+(k-1)\ell/L}
+\]
+for every nonempty subset of $\G_X$, even when $k$ is large.
+
+\newpage
+\phead{7}{Choosing the weights}
+The best weight in Theorem~\ref{weighted} can depend on how the
+residue sets overlap. Write $V(I)=\V(\mathbf 1_I)$ for an index
+set $I$. This is an explicit sum of maxima,
+\[
+     V(I)=\frac1P\sum_{r\bmod P}\max_{i\in I:\ r\in R_i} N_i .
+\]
+Let $a_i>0$ be arbitrary demands, for instance the coefficients of
+$c_i$ in \eqref{strong} after omitting zero terms, and write
+$a(I)=\sum_{i\in I}a_i$.
+
+\begin{prop}\label{opt}
+For ordered partitions $B_1,\ldots,B_m$ of the indices put
+$I_j=B_1\cup\cdots\cup B_j$, $I_0=\varnothing$, and
+$v_j=V(I_j)-V(I_{j-1})$. Then
+\[
+ \max_{c\ge0,\,c\ne0}\frac{(\sum_i a_i c_i)^2}{\V(c)}
+   =\max_{(B_1,\ldots,B_m)}\ \sum_{j=1}^m\frac{a(B_j)^2}{v_j},
+\]
+where the right side ranges over partitions with $v_j>0$ and
+strictly decreasing ratios $a(B_j)/v_j$.
+\end{prop}
+
+\begin{proof}
+Normalize $\V(c)=1$. The feasible set is compact since
+$\V(c)\ge c_i^2N_i\delta_i$ for every $i$. A maximizing vector is
+positive in each coordinate. Indeed raising a zero weight to $h>0$
+gains $a_i h$ in the numerator before squaring and increases $\V$
+by at most $h^2 N_i\delta_i$.
+
+Group equal weights in descending order $u_1>\cdots>u_m>0$.
+In the integral \eqref{volume} the part first covered by block $B_j$
+has size $v_j$. Thus $\V(c)=\sum_j v_j u_j^2$. If $v_j=0$,
+increasing $u_j$ slightly would improve the quotient. At this
+interior maximum in the ordered block variables, differentiating the
+quotient gives $u_j$ proportional to $a(B_j)/v_j$. Substitution gives
+the claimed sum. Conversely every partition on the right realizes
+its value by taking these ratios as the weights.
+\end{proof}
+
+For instance, two supports of size $3$ with union of size $5$ and
+demands $(5,2)$ give the optimum $25/3+4/2=31/3$, by weights
+$(5/3,1)$. Equal weights give $49/5$. This example concerns the
+support calculation alone.
+
+\newpage
+\phead{8}{Finite checks and scope}
+The Lean~4 module \texttt{SidonErasures} proves two finite results
+over the natural numbers. Its theorem \texttt{simultaneous} establishes
+\eqref{unweighted} by counting collisions and applying Cauchy--Schwarz
+on each block. The theorem \texttt{weighted} proves \eqref{weightedfinite}
+before division by $b^2$, allowing a nonnegative weight on each
+element of $A$ and any majorant on the translates. Take the element
+weight to be $c_i$ on $A_i$ and the majorant to be $m$ from
+Lemma~\ref{finite}. The prime estimates, target allocation and
+optimization are paper proofs.
+
+The standard-library Python check enumerates small Sidon sets,
+assignments to blocks, and translating sets, testing the finite
+inequalities in 45,765 weighted cases. It tests 96 allocations of shared
+endpoints, checks the optimization example, and compares direct
+residue counts with 396 local products. These tests are independent of the asymptotic
+estimates.
+
+For each single even $N$, whether or not it belongs to $\G_X$,
+the same translation argument with $X=N$ bounds the size of a Sidon
+subset of $\{p\in\Pp:N-p\in\Pp\}$ by
+\[
+ (1+o(1))e^{-\gamma}\sqrt{2 C_2 S(N)N}\,/\,\log\log N .
+\]
+Indeed the omitted small primes and their reflections contribute at
+most $2z$ additional elements. This upper bound alone does not give
+a lower bound on the number of edges. The restriction to good targets
+enters through the first estimate of \eqref{inputs}. We do not know
+whether the erasure thresholds have the right order of magnitude.
+
+\textbf{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, formalization, tests and
+writing. This preprint has not undergone peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{br} A. Bailleul and R. Riblet,
+\emph{Sidon sets in primes},
+\href{https://arxiv.org/abs/2612.29225}{arXiv:2612.29225} (2026).
+\bibitem{cm} E. Croot, J. Mao, C. Pohoata, A. Sheffer and C. H. Yip,
+\emph{A combinatorial large sieve for Sidon sets, distances, and norm forms},
+\href{https://arxiv.org/abs/2606.17487}{arXiv:2606.17487} (2026).
+\bibitem{as} A. Alsetri and X. Shao,
+\emph{Density versions of the binary Goldbach problem},
+\href{https://arxiv.org/abs/2405.18576}{arXiv:2405.18576} (2024).
+\bibitem{ak} M. Akeno,
+\emph{On the level of distribution of Goldbach primes and its applications},
+\href{https://arxiv.org/abs/2606.29559}{arXiv:2606.29559} (2026).
+\bibitem{ford} K. Ford,
+\emph{Sieve Methods}, lecture notes, University of Illinois,
+\href{https://ford126.web.illinois.edu/sieve2023.pdf}{Spring 2023}.
+\end{thebibliography}
+\endgroup
+\end{document}
