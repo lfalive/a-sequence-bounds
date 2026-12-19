@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows"]
 
 [[require]]
 name = "mathlib"
@@ -82,3 +82,7 @@ roots = ["MarkCode", "MarkCount", "MarkVariance", "MarkCheb", "MarkBudget", "Mar
 [[lean_lib]]
 name = "SidonCrowds"
 srcDir = "paper/sidon-pairs/lean"
+
+[[lean_lib]]
+name = "JointWindows"
+srcDir = "paper/window-rulers/lean"
