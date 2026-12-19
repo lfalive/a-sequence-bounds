@@ -1,8 +1,8 @@
 # 筛集上傅里叶四次矩的立方和判据
 
-lfalive · 2026 年 12 月 19 日 · 研究预印本
+lfalive · 研究预印本 · 首发于 2026 年 12 月 19 日 · 2026 年 12 月 19 日修订（第二版）
 
-[阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
+[阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff) · [首版](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/sifted-fourth/paper.pdf)
 
 取有限多个素数。对每个素数 $p$，删去一组剩余类 $\Omega_p$，所占比例为 $\theta_p\le1/4$。在连续 $N$ 个整数中，记通过所有筛选的集合为 $A$，预期密度为 $V=\prod_p(1-\theta_p)$。要求 $N\ge2$ 且不小于筛选所用的每个素数。
 
@@ -25,6 +25,26 @@ $$
 
 上界证明给每个加法四元组的和与差分配权重，再用局部正特征向量反映禁类分布。所需的筛法输入为算术大筛不等式，另用对数加权控制大因数的贡献。下界只需考察一个完整周期。
 
+## 四次及以上的所有偶次矩
+
+第 12 至 17 节把两个判据推广到任意固定整数 $h\ge 2$。允许 $0\le\theta_p<1$，记 $\beta_p=1-\theta_p$，仍要求上述对数加权和有统一上界。对 $2h$ 次矩使用的归一化因子为
+
+$$
+N^{h-1}V^h\left(\sum_a |f(a)|^2\right)^h .
+$$
+
+**任意放置禁类。** 统一常数存在当且仅当所有保留比例都有共同的正下界，且 $\sum_p\theta_p^{2h-1}$ 一致有界。例如取 $\log p_j$ 与 $2^j$ 同阶的素数列，每处禁用 $\lfloor p_j/(4j^a)\rfloor$ 类，判据恰为 $a>1/(2h-1)$。
+
+**固定放置禁类。** 假设各处 $\beta_p\ge\delta>0$。定理 6 给出的充要条件是 $\sum_pD_{p,h}$ 一致有界，其中
+
+$$
+D_{p,h}=\sum_{r=1}^{p-1}\left|\frac1p\sum_{x\in\Omega_p} e^{2\pi i rx/p}\right|^{2h}.
+$$
+
+如果保留比例没有共同的正下界，即使 $\sum_p D_{p,h}/\beta_p^{2h}$ 趋于零，最优常数仍可能趋于无穷。第 13 节给出一个例子，在一批稀疏的保留类里增加一小段连续区间，就能让权重集中到这段区间。
+
+[Bera 与 Viswanadham 的定理 1.1](https://arxiv.org/pdf/2512.21640v3#page=2) 处理所有大于二的实数次矩，所用条件包括 $|\Omega_p|\le M p^{1/4}$。在满足对数加权和要求时，本文的判据允许在任意大的素数处禁用固定正比例的类。
+
 ## 验证范围
 
 | 结果 | 范围 | 验证方式 |
@@ -33,6 +53,8 @@ $$
 | 引理 2、3 和第 7–10 节 | 算术大筛、带权补全、局部傅里叶分析与谱估计 | 论文证明 |
 | 第 3–6、8–10 节 | 截断、等差数列估计的合并、和差交换、谱界中的标量不等式与局部归一化 | [Lean 4 源码](lean/SiftedFourth.lean) 与[读者核验](checks/Check.lean) |
 | 命题 5 | 素数下标的矩阵估计和最优量级 | 论文证明 |
+| 定理 6 和第 12 至 17 节 | 偶次矩、异常标签、保留比例反例及高维大筛 | 论文证明 |
+| 高次矩算例 | 3,024 组带符号的局部分布、2,230 个按异常标签分类的局部解及 20 组因数平均值 | [精确算术](checks/higher.py) |
 | 有限算例 | 459 种禁类、8 个完整周期、127 个集合中的 4,544 个四元组和 10 个局部矩阵的 4,256 个顶点，另有 12 个乘积展开算例 | [精确算术](checks/exact.py) |
 
 小规模矩阵测试使用正整数向量验证最大特征值的上界，并逐对核对合法补全的权重归一化。对一般筛族的结论由正文证明。
@@ -43,6 +65,7 @@ $$
 lake build SiftedFourth
 lake env lean paper/sifted-fourth/checks/Check.lean
 python paper/sifted-fourth/checks/exact.py
+python paper/sifted-fourth/checks/higher.py
 tectonic paper/sifted-fourth/paper.tex
 ```
 

@@ -36,7 +36,7 @@
 \begin{document}
 {\LARGE\bfseries\color{ink}A cubic criterion for fourth moments\\[3pt]on sifted sets\par}
 \medskip
-{\large lfalive}\hfill{\small 19 December 2026}
+{\large lfalive}\hfill{\small First posted and revised 19 December 2026 (v2)}
 \medskip
 
 \textbf{Abstract.}
@@ -48,10 +48,11 @@ The criterion is boundedness of $\sum_p\theta_p^3$. A weighted count
 of pairs exchanges the sum and difference in an additive quadruple.
 Normalizing both local densities cancels a quadratic loss. Conversely,
 consecutive forbidden classes give a cubic obstruction by the Chinese
-remainder theorem. For fixed forbidden sets the exact criterion
-uses the sum of their nonconstant local fourth moments. We prove it
-by placing positive eigenvector weights on pairs, and obtain a
-sharp order bound for Hankel matrices indexed by primes.
+remainder theorem. For fixed forbidden sets the criterion
+uses their nonconstant local Fourier moments. We extend both
+criteria to all even powers $2h\ge4$ and any fixed positive lower
+bound on the allowed densities. The cubic power becomes $2h-1$.
+A concentration example shows why the lower bound matters.
 
 \phead{1}{The uniform constant}
 Fix $C\ge1$. A finite profile consists of integers
@@ -118,10 +119,17 @@ estimates for enveloping sieves attached to systems of linear forms,
 for every fixed exponent above two. Ramar\'e \cite{ra} studies the
 dependence on the exponent, well-spaced sampling and intervals.
 Ramar\'e and Ruzsa \cite{rr} study additive bases inside general
-sifted sequences. We focus on the fourth moment, with variable,
-possibly unbounded numbers of forbidden classes and a worst case
-over all their placements. For bounded $\nu_p$ the cubic sum is
-automatically bounded.
+sifted sequences.
+
+Bera and Viswanadham \cite[Theorem~1.1]{bv} obtain estimates for
+all real powers above two. They assume $\nu_p\le M p^{1/4}$,
+a polylogarithmic bound on the reciprocal sieve density, and sieve
+up to $z\le N^{1/4}$, with normalization by a truncated sum
+$G(z)$. Their size assumption makes the cubic sum automatically
+bounded. Here we study even powers and allow a positive fraction
+of classes to be removed at arbitrarily large primes subject to
+\eqref{dim}. We ask for necessary and sufficient conditions at
+the product density.
 
 \textbf{Idea of proof.}
 Orthogonality expresses $\E(f)$ as a sum over $a+b=c+d$.
@@ -132,10 +140,11 @@ difference $a-c=d-b$. Each of the two pair counts then carries a
 weight from the other count. The local normalizations are essential
 when the quadratic sums diverge.
 
-The proof uses a standard arithmetic large sieve bound, recalled
-below, and two elementary truncations by the logarithm of a divisor.
-Neither step needs a bound on $\max_p\nu_p$. Sections~7--10 refine
-the result by retaining the shapes of the forbidden sets.
+\textbf{Revision.} Sections~12--17 extend the criteria to all
+even powers $2h\ge4$, treat smaller allowed densities, and give
+a concentration example. Sections~1--11 retain the notation and
+theorem numbers of the
+\href{https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/sifted-fourth/paper.pdf}{first version}.
 
 \newpage
 \phead{3}{A large sieve bound in progressions}
@@ -590,7 +599,449 @@ theorem gives the claimed sharpness.
 \end{proof}
 
 \newpage
-\phead{12}{Finite verification and scope}
+\phead{12}{All higher even moments}
+
+For the rest of the paper let $h\ge2$ be a fixed integer.
+Retain the finite support, interval length and dimension
+condition~\eqref{dim} of Section~1, but now allow $0\le\nu_p<p$.
+For fixed forbidden sets $\oo=(\oo_p)_p$ put
+\[
+ D_{p,h}=\sum_{r\ne0}|\widehat{1_{\oo_p}}(r)|^{2h},
+ \qquad
+ \kk_h(\oo)=
+ \sup_{I,\,f\ne0}
+ \frac{\displaystyle\int_0^1\left|\sum_{a\in A} f(a)e^{2\pi i a\alpha}
+                       \right|^{2h}d\alpha}
+      {\displaystyle N^{h-1} V^h\left(\sum_{a\in A}|f(a)|^2\right)^h}.
+\]
+As before, normalize the local transform by $1/p$ and write
+$\beta_p=1-\theta_p$. Let $\kk_h(\nu)$ be the supremum over all
+placements with the specified sizes.
+
+\begin{thm}\label{all}
+Fix $0<\delta<1$. If $\beta_p\ge\delta$ for every $p$, there is
+a constant $K_{h,\delta}$ such that
+\begin{equation}\label{allineq}
+ \frac1h\prod_p\left(1+\frac{D_{p,h}}{\beta_p^{2h}}\right)
+ \ \le\ \kk_h(\oo)
+ \ \ll_{C,h,\delta}\ \prod_p(1+K_{h,\delta}D_{p,h}).
+\end{equation}
+For a family with common $C$ and $\delta$, uniform boundedness
+is therefore equivalent to boundedness of $\sum_pD_{p,h}$.
+For a family of sizes with common $C$, allowing all placements,
+uniform boundedness of $\kk_h(\nu)$ is equivalent to the two conditions
+\[
+ \inf_{\nu,p}\beta_p>0,\qquad
+ \sup_\nu\sum_p\theta_p^{2h-1}<\infty .
+\]
+\end{thm}
+
+Indeed, since $0\le D_{p,h}\le1$, we have
+$\log(1+D_{p,h}/\beta_p^{2h})\ge D_{p,h}/2$.
+Thus the products in~\eqref{allineq} give the fixed-placement
+criterion. For $\theta_p\le1/4$ and $h=2$, Theorems~\ref{main} and
+\ref{shape} give explicit constants. The new proof also handles
+small allowed densities. Its main difficulty already occurs for
+the fourth moment. A few prescribed pairs can have far more
+completions than the average, even if $D_{p,2}$ is small.
+
+\textbf{Lower bound.} Write $B_p=\mathbb F_p\setminus\oo_p$.
+The number of ordered pairs of $h$-tuples in $B_p$ with the same
+sum is $p^{2h-1}(\beta_p^{2h}+D_{p,h})$, by orthogonality.
+Take one full period and $f=1_A$ as in Section~6. Each sum modulo
+the period splits into at most $h$ integer sums. Cauchy--Schwarz
+therefore proves the lower bound, without any restriction on $\delta$.
+For the empty profile use the same comparison modulo $2$ with $N=2$.
+
+\newpage
+\phead{13}{The role of the allowed density}
+
+For a set $E\subset\mathbb F_p$ of density $\rho$,
+\[
+  \sum_{r\ne0}|\widehat{1_E}(r)|^{2h}\le\rho^{2h-1}
+\]
+by Parseval and the bound $\rho$ for each coefficient. For an
+interval of $m$ consecutive classes, $1\le m\le p/2$, every integer
+$1\le r\le p/(2m)$ gives
+\[
+ |\widehat{1_E}(r)|=
+ \frac{\sin(\pi rm/p)}{p\sin(\pi r/p)}\ge\frac{2m}{\pi p}.
+\]
+There are at least $p/(4m)$ such frequencies.
+Choosing consecutive forbidden classes also makes the allowed
+classes consecutive. By applying the last bound to the smaller
+interval we get, when $\theta_p>0$,
+\[
+ \frac{D_{p,h}}{\beta_p^{2h}}\gg_h
+ \begin{cases}
+       \theta_p^{2h-1},& \theta_p\le1/2,\\
+       1/\beta_p,&\theta_p>1/2 .
+ \end{cases}
+\]
+The lower bound in~\eqref{allineq} now forces both conditions for
+arbitrary placements. Conversely the elementary upper bound
+$D_{p,h}\le\theta_p^{2h-1}$ and~\eqref{allineq} suffice.
+For example the lacunary family in Section~2 has uniformly bounded
+constants for the $2h$-th moment over all placements exactly for $\beta>1/(2h-1)$,
+where $\beta$ is the exponent used there.
+
+\textbf{Why fixed placements need a density assumption.}
+Use one active prime $p\to\infty$, so~\eqref{dim} holds with $C=1$.
+Put $b=p^{-1/(4h)}$, choose
+\[
+       \frac{2h}{2h-1}<a<\frac h{h-1},\qquad m=\lfloor pb^a\rfloor .
+\]
+A set $B_0$ of $\lfloor pb\rfloor$ allowed classes can be chosen
+with nonconstant Fourier $2h$-th moment $O_h(1/p)$. Indeed, for a
+uniform set of this size the probability of containing $2h$
+distinct elements is at most $(|B_0|/p)^{2h}$. Only $O_h(p^{2h-2})$
+solutions of the equal-sums equation have repeated entries, since
+each equality of two slots imposes a second independent equation.
+Use the local identity of Section~12 and take an outcome no worse
+than the mean.
+
+Enlarge $B_0$ by the interval $[0,m-1]$ to get $B$ with density
+$\beta_p\sim b$. Apply the elementary Fourier bound to $B\setminus B_0$.
+The triangle inequality gives
+\[
+ D_{p,h}\ll_h p^{-1}+(m/p)^{2h-1}=o(\beta_p^{2h}).
+\]
+But on $I=[0,p-1]$, take $f=1_{[0,m-1]}$. There are at most $hm$
+integer sums, so the numerator is at least $m^{2h-1}/h$. Thus
+$\kk_h(\oo)\gg_h b^{a(h-1)-h}\to\infty$ even though the single
+product factor in~\eqref{allineq} tends to one.
+
+\newpage
+\phead{14}{Local completions and exceptional labels}
+
+We prove the upper bound in Theorem~\ref{all}. Fix one prime,
+write $B=B_p$, $\beta=\beta_p\ge\delta$, $\theta=1-\beta$,
+$D=D_{p,h}$, and work in $\mathbb F_p$. Constants in
+Sections~14--16 may depend on $h,\delta$. Consider solutions
+$Q=(x_1,\ldots,x_{2h})\in B^{2h}$ of
+\[
+    \sum_{r=1}^{2h}\varepsilon_r x_r=0,\qquad
+    \varepsilon_r=
+    \begin{cases}1,&r\le h,\\ -1,&r>h.\end{cases}
+\]
+Take a separate copy of $B^J$ for every $h$-subset $J$ of the
+slots. There are $s=\binom{2h}h$ copies. A solution selects one
+vertex $i=(J,x_J)$ in each copy, written $i\in Q$.
+
+For a fixed copy put $m_J=\sum_{r\in J}\varepsilon_r x_r$.
+Denote by $p^{h-1}u_J(m)$ the number of tuples of that copy with
+$m_J=m$. This is also the number of completions of any vertex
+with that label, since the signs in $J^c$ are a permutation of
+the negatives of those in $J$. Thus $u_{J^c}(-m)=u_J(m)$.
+The function $u_J$ is a normalized convolution of $h$ indicators
+of $B$ or $-B$. Consequently
+\begin{equation}\label{rowvar}
+ \frac1p\sum_m |u_J(m)-\beta^h|^2=D,\qquad
+ \max_m |u_J(m)-\beta^h|
+ \le\sum_{r\ne0}|\widehat{1_B}(r)|^h\le\beta\theta^{h-1}.
+\end{equation}
+For the last inequality use $|\widehat{1_B}(r)|\le\theta$ for
+$r\ne0$ and $\sum_{r\ne0}|\widehat{1_B}(r)|^2=\beta\theta$.
+
+Choose $0<\eta\le1/4$ and call a label bad in its copy when
+$|u_J(m)/\beta^h-1|>\eta$. Declare vertices bad according to
+their labels. There are $O_\eta(Dp)$ bad labels per copy by
+\eqref{rowvar}. Keep only good vertices and solutions all of
+whose vertices are good. We first work with $D$ sufficiently
+small in terms of $h,\delta,\eta$.
+
+For fixed $i$ in copy $J$, the complementary vertex in a solution
+has the same status. Every other copy $J'$ contains a nonempty
+proper subset of the free slots. Its label is uniform as the
+free tuple runs over the full affine hyperplane of completions
+before imposing $B$. Indeed the label and the defining equation
+are independent linear forms on those slots, even at $p=2$.
+Hence at most $O_\eta(Dp^{h-1})$ solutions at $i$ contain a bad
+vertex in any such $J'$. For good $i$, this bounds all deletions.
+
+\newpage
+Write $\mathcal U$ for the good vertices and put
+\[
+ L=\frac1{s p^{h-1}\beta^h}\sum_{Q\ {\rm kept}}\chi_Q\chi_Q^\top ,
+ \qquad e=\mathbf 1/\sqrt{|\mathcal U|},
+\]
+using the incidence vectors of the kept solutions. We have
+$|\mathcal U|=s(\beta p)^h(1+O_\eta(D))$, since each label
+occurs at most $p^{h-1}$ times per copy. A row sum at $i$ is the
+number of kept completions divided by $p^{h-1}\beta^h$. Thus
+\begin{equation}\label{momrow}
+ 1-2\eta\le (L\mathbf 1)_i\le1+\eta,\qquad
+ \|(L-\mathrm{Id})e\|_2^2\ll_\eta D,\qquad
+ \langle e,Le\rangle\le1+O_\eta(D).
+\end{equation}
+For the second estimate use~\eqref{rowvar}, the multiplicity
+bound on labels and the bound on deletions. For the third,
+the total sum of entries before deletion is
+$s(\beta p)^h(1+D/\beta^{2h})$ by Section~12, and can only
+decrease.
+
+\phead{15}{A uniform gap on the orthogonal complement}
+
+We claim that for $k=8h+2$ there is $\kappa>0$ depending only
+on $h,\delta$, independent of $\eta$, such that
+\begin{equation}\label{mixh}
+                   (L^k)_{ii'}\ge\kappa/|\mathcal U|
+                     \qquad(i,i'\in\mathcal U).
+\end{equation}
+The required upper threshold on $D$ may depend on $\eta$.
+
+Fix a good vertex $i$ in copy $J$ and a slot $r\in J$.
+Write $i(z)$ for the same vertex with slot $r$ changed to
+$z\in B$. Fix $t\notin J$ and let $N_i(y)$ count the kept
+solutions at $i$ with $x_t=y$. Each count is at most $p^{h-2}$,
+and their sum is at least $\delta^h p^{h-1}/2$ by~\eqref{momrow}.
+Thus with $c=\delta^h/4$ we have
+\[
+ C_i=\{y:N_i(y)\ge c p^{h-2}\}\subseteq B,\qquad |C_i|\ge cp .
+\]
+
+For $z\in\mathbb F_p$ count completions with $x_t\in C_i$ and
+the other free coordinates in $B$, before deletions, divided by
+$p^{h-1}$. This function of $z$ is a signed convolution of
+$1_{C_i}$ with $h-1$ copies of $1_B$, up to translation and
+reflection. It has mean at least $c\delta^{h-1}$ and variance
+at most
+\[
+ \sum_{\xi\ne0}|\widehat{1_{C_i}}(\xi)|^2
+                         |\widehat{1_B}(\xi)|^{2h-2}
+ \le D^{(h-1)/h}
+\]
+by Parseval and $\max_{\xi\ne0}|\widehat{1_B}(\xi)|^{2h}\le D$.
+All but $O(D^{(h-1)/h}p)$ values of $z$ give at least half the
+stated mean. Within $B$, exclude also the $O_\eta(Dp)$ values
+with a bad label at $i(z)$. The deletions at any remaining
+$i(z)$ cost $O_\eta(D)$ after normalization. Therefore
+$\sum_{y\in C_i}N_{i(z)}(y)\gg p^{h-1}$ with constants independent
+of $\eta$ once $D$ is sufficiently small.
+
+\newpage
+Using the intermediate copy $(J\setminus\{r\})\cup\{t\}$ gives
+\[
+ (L^2)_{i,i(z)}\ge
+ \frac{\sum_{y\in C_i}N_i(y)N_{i(z)}(y)}
+      {(s p^{h-1}\beta^h)^2}\gg 1/p .
+\]
+Indeed the intermediate vertex consists of the common entries
+off slot $r$, together with $x_t=y$. The two matrix entries in
+that summand count solutions at the two ends separately. If two good vertices agree off slot $r$, at least
+$\delta p/2$ choices of $z$ work for both. By symmetry, the
+entry of $L^4$ between them is $\gg1/p$.
+
+To connect any two good vertices of the same copy, first change
+one slot at a time to reach an intermediate tuple $v\in B^J$,
+then change one slot at a time to reach the destination.
+Use a fixed order on both legs, allowing unchanged values.
+At any intermediate step the label involves at least one
+coordinate of $v$ with unit coefficient. Thus only $O_\eta(Dp^h)$
+choices of $v$ meet a bad label. There remain $\gg p^h$ choices,
+giving distinct midpoints. Multiplying the $2h$ bounds for $L^4$
+and summing over these choices gives $(L^{8h})_{ii'}\gg p^{-h}$.
+Every row of $L$ has mass at least $1/(2s)$ in this copy, by
+\eqref{momrow}. One further step on either end proves~\eqref{mixh}.
+
+Fix $\eta$ small enough that $(1+\eta)^k\le1+\kappa/2$, reducing
+$\kappa$ to be less than one if necessary. From now on take
+$D\le D_0(h,\delta)$ sufficiently small for all preceding bounds.
+For a unit vector $y\perp e$,
+\[
+ \langle y,Ly\rangle^k\le\langle y,L^ky\rangle
+   =\langle y,(L^k-\kappa ee^\top)y\rangle\le 1-\kappa/2.
+\]
+The first step is Jensen's inequality on the nonnegative
+eigenvalues of $L$. The last uses the nonnegative entries of the
+symmetric matrix and its maximum row sum. Hence
+$\langle y,Ly\rangle\le1-\xi$ for some $\xi=\xi(h,\delta)>0$.
+
+For $\|ae+y\|_2=1$ with $y\perp e$,
+\eqref{momrow} gives
+\[
+ 2|a\langle y,Le\rangle|
+ \le \xi\|y\|_2^2+\xi^{-1}a^2\|(L-\mathrm{Id})e\|_2^2
+ \le \xi\|y\|_2^2+O(a^2 D).
+\]
+Combining with the constant term in~\eqref{momrow} proves that
+the largest eigenvalue satisfies
+\begin{equation}\label{upperh}
+                         \lambda\le 1+O(D).
+\end{equation}
+The fractional power of $D$ in the convolution estimate was used
+only to establish a fixed gap. The squared error in~\eqref{momrow}
+is what yields the linear dependence on $D$.
+
+\newpage
+\phead{16}{Restoring the deleted solutions}
+
+We assign positive weights $w(Q,i)$ to every incidence, including
+those removed in Section~14. They will satisfy
+\begin{align}
+ \prod_{i\in Q}w(Q,i)&\ge1,\qquad
+ \frac1{p^{h-1}}\sum_{Q\ni i} w(Q,i)
+           \le\beta^h(1+K_{h,\delta}D),\label{localh}\\
+ 1-\frac{\min_{Q'\ni i} w(Q',i)}{w(Q,i)}
+        &\le C_{h,\delta}\theta\qquad (i\in Q).\label{osch}
+\end{align}
+If $D>D_0$, set all weights to one. There are at most $p^{h-1}$
+completions at any vertex, so a sufficiently large $K_{h,\delta}$
+works since $\beta\ge\delta$.
+
+For $D\le D_0$ take a nonnegative eigenvector $v$ of $L$ for
+$\lambda$ with maximum one. As in Section~9, \eqref{mixh}
+makes its minimum positive. For kept solutions put
+\[
+              w(Q,i)=\frac{\sum_{j\in Q}v_j}{s v_i}.
+\]
+The product is at least one by the arithmetic--geometric mean
+inequality. For each good vertex,
+\[
+ \frac1{p^{h-1}}\sum_{\substack{Q\ni i\\ Q\ {\rm kept}}}w(Q,i)
+   =\beta^h \frac{(Lv)_i}{v_i}=\beta^h\lambda .
+\]
+
+On a deleted solution having both good and bad vertices use the
+weight $\beta^h/2$ at each bad vertex and $(2/\beta^h)^{s-1}$
+at each good one. On an entirely bad solution use ones.
+Both products are at least one. At a good vertex the deleted
+solutions add $O(D)$ to the normalized sum. At a bad vertex the
+mixed solutions contribute at most $\beta^h/2$, and the entirely
+bad ones contribute $O(D)$. Indeed they must have a bad label in
+a copy other than the fixed copy and its complement. Such a copy
+exists since $h\ge2$, and Section~14 applies. This proves
+\eqref{localh} by~\eqref{upperh} and $\beta\ge\delta$.
+
+For \eqref{osch} only sufficiently small $\theta$ needs attention,
+since the left side is at most one. In that range there are no bad
+labels by~\eqref{rowvar}, $\lambda\ge\langle e,Le\rangle\ge1$,
+and every row sum is $1+O(\theta)$. Thus $L^k$ also has row sums
+$1+O(\theta)$. As in Section~9, subtract $\kappa ee^\top$ and
+apply the remaining matrix to $v$. For $t=\min_i v_i$ we obtain
+$\lambda^k(1-t)\le(1-\kappa)(1-t)+O(\theta)$, hence
+$1-t\ll\theta$. The kept weights lie in $[t,1/t]$, proving
+\eqref{osch}.
+
+\newpage
+\phead{17}{A sieve in the free coordinates}
+
+Put $k=h-1$, $Q_0=N^{1/4}$, $z=N^\omega$ with
+$0<\omega\le 1/(100hC)$, and $P_z=\prod_{p\le z}p$.
+Take allowed sets $T_p\subseteq\mathbb F_p^k$ of positive density
+$u_p$ with $1-u_p\le h\theta_p$. For an integer $1\le d\le Q_0$
+and any vector $b\bmod d$ we have
+\begin{equation}\label{box}
+ \#\{x\in I^k:x\equiv b\bmod d,\ x\bmod p\in T_p\ (p\le z)\}
+ \ll_h (N/d)^k\prod_{\substack{p\le z\\p\nmid d}}u_p.
+\end{equation}
+Indeed write $x=b+dy$, omit all primes dividing $d$, and use the
+inverse affine map on each remaining $T_p$. The allowed densities
+are unchanged. The vectors $y$ lie in a cube of side $M=\lceil N/d\rceil$.
+The multidimensional arithmetic large sieve
+\cite[Theorem~10.1.1]{serre} gives the upper bound
+\[
+ \frac{2^k\max(M,Q_0^2)^k}
+ {\displaystyle\sum_{\substack{q\mid P_z,\ (q,d)=1\\ q\le Q_0}}
+              \prod_{p\mid q}\frac{1-u_p}{u_p}}.
+\]
+The theorem applies to any
+allowed sets, with density one at primes not used.
+Since $N/d\ge N^{3/4}$ the maximum is $M\ll N/d$. By~\eqref{mass}
+the mean of $\log q$ for the untruncated denominator is at most
+$hC\log z$ (zero for $z<2$). Truncation thus keeps at least half
+the product. This proves~\eqref{box}.
+
+\textbf{A direct check of the sieve input.}
+Here is a short proof with a larger constant depending only on $k$.
+Translate the set of surviving vectors to $Y\subset[0,M]^k$,
+translating the local sets accordingly, and put
+$S(\alpha)=\sum_{y\in Y}e^{2\pi i\alpha\cdot y}$. For each $q$
+in the denominator multiply the centered functions
+$1_{T'_p}/u_p-1$ over $p\mid q$, where $T'_p$ are the transformed
+allowed sets. Each factor has zero constant term. Thus by the Chinese
+remainder theorem the product has frequencies of exact order $q$,
+mean square
+$g(q)=\prod_{p\mid q}((1-u_p)/u_p)$, and value $g(q)$ on $Y$.
+Cauchy--Schwarz on the Fourier expansion gives
+\[
+ \sum_{\operatorname{ord}(\alpha)=q}|S(\alpha)|^2
+                 \ge |Y|^2g(q).
+\]
+Distinct points of orders at most $Q_0$ are separated in the
+maximum norm on the torus by at least $Q_0^{-2}\ge1/M$.
+Use disjoint boxes of side $1/M$ centred at them, ignoring boundaries.
+On an interval $J$ of that length the fundamental theorem of calculus
+and Cauchy--Schwarz give, for $t\in J$,
+\[
+ |u(t)|^2\le 2M\int_J|u|^2+\frac2M\int_J |u'|^2 .
+\]
+Iterate in all coordinates, sum over the boxes and use Parseval.
+Each mixed derivative in $j$ distinct coordinates has squared
+integral at most $(2\pi M)^{2j}|Y|$. Thus the sum over all the
+frequencies is $\ll_k M^k|Y|$, as needed.
+
+\newpage
+\textbf{Applying the weights.}
+On an integer solution of the signed equation with entries in $A$
+form the product $W_J=\prod_{p\le z} w_p(Q_p,i_{p,J})$ for each
+copy, using the reduced solution $Q_p$ and its vertex $i_{p,J}$.
+Every slot belongs to $s/2$ copies. Thus~\eqref{localh} and the
+arithmetic--geometric mean inequality give
+\[
+ \prod_{r=1}^{2h}|f(x_r)|
+ \ \le\ \frac1s\sum_J W_J\prod_{r\in J}|f(x_r)|^2 .
+\]
+We bound the sum of $W_J$ with $J$ and all its entries fixed.
+
+Take $k=h-1$ of the remaining coordinates as the vector $x$.
+The last entry is determined over the integers and modulo
+every prime since its coefficient is a unit. At $p$ let $T_p$
+be the vectors completing the fixed entries to a solution over
+$B_p$. If a $T_p$ is empty the count is zero. Otherwise
+$1-u_p\le h\theta_p$ by the union bound, because each of the $h$
+free entries, including the determined one, is individually uniform
+on the full vector space. This uses $h\ge2$.
+
+On $T_p$ write the incidence weight as $b_p(1+g_p(x))$,
+with $b_p$ its minimum and $g_p\ge0$. Extend $g_p$ by zero outside
+$T_p$. Then \eqref{localh} and~\eqref{osch} give
+\[
+ b_p(u_p+\bar g_p)\le\beta_p^h(1+K_{h,\delta}D_{p,h}),\quad
+ \bar g_p=p^{-k}\sum_x g_p(x),\qquad
+ \frac{g_p(x)}{1+g_p(x)}\le C_{h,\delta}\theta_p.
+\]
+Reduce $\omega$ so that $C_{h,\delta}C\omega\le1/100$.
+By~\eqref{mass}, for each $x$ we may bound
+$\prod_{p\le z}(1+g_p(x))$ by twice its nonnegative expansion
+over $d\mid P_z$ with $d\le Q_0$.
+
+Discard the interval condition on the determined entry and all
+sieve conditions above $z$. For a retained divisor $d$ apply
+\eqref{box} separately on each vector class modulo $d$.
+The coefficient $\prod_{p\mid d}g_p(x)$ sums over the classes to
+$d^k\prod_{p\mid d}\bar g_p$ by the Chinese remainder theorem.
+At the primes dividing $d$ this includes only legal completions,
+since $g_p$ vanishes off $T_p$. Restore the minima and extend the
+divisor sum by positivity. With the fixed entries understood,
+\begin{align*}
+ \sum_{\rm completions} W_J
+ &\ll_h N^k\left(\prod_{p\le z} b_p\right)
+       \sum_{d\mid P_z}
+        \prod_{\substack{p\le z\\p\nmid d}}u_p
+        \prod_{p\mid d}\bar g_p\\
+ &=N^k\prod_{p\le z}b_p(u_p+\bar g_p)\\
+ &\ll_{C,h,\delta} N^k V^h\prod_p(1+K_{h,\delta}D_{p,h}).
+\end{align*}
+For the last step use $-\log\beta_p\le\theta_p/\delta$ and
+$\sum_{z<p\le N}\theta_p\le C/\omega$.
+Summing over the fixed entries of $J$ contributes
+$(\sum_a|f(a)|^2)^h$. Orthogonality and absolute values now give
+the upper bound in~\eqref{allineq}, completing the proof of
+Theorem~\ref{all}. \hfill$\square$
+
+\newpage
+\phead{18}{Finite verification and scope}
 The Lean~4 module \texttt{SiftedFourth} establishes the following
 finite pieces of the proof.
 \begin{itemize}\setlength{\itemsep}{2pt}
@@ -615,14 +1066,15 @@ finite pieces of the proof.
        $M$ by twice the corresponding ordinary sum of squared counts,
        for any finite family of labels in $[0,2M)$.
 \end{itemize}
-The large sieve application, local Fourier computation, asymptotic
-arguments and matrix bounds have paper proofs. The accompanying
-Python check uses exact arithmetic for small systems. It varies the
-forbidden residues, verifies the two signs of the normalized
-correlations and compares the periodic and ordinary counts.
+The large sieve, local Fourier arguments, matrix application and
+the extension in Sections~12--17 have paper proofs. The script
+\texttt{exact.py} checks local correlations and periodic counts.
 For ten local matrices it tests positive integer vectors $v$ with
 $Lv\le(1+54D)v$ coordinatewise, then checks the normalization in
-Section~10 at each pair with $\lambda$ replaced by $(Lv)_i/v_i$.
+Section~10 with $\lambda$ replaced by $(Lv)_i/v_i$.
+The script \texttt{higher.py} checks signed distributions, deletions
+at good and bad labels, and divisor averages in up to three free
+coordinates. These are finite examples.
 
 \textbf{Acknowledgment.}
 OpenAI Codex assisted with the mathematics, formalization, tests and
@@ -640,6 +1092,11 @@ J. Th\'eor. Nombres Bordeaux \textbf{18} (2006), 147--182,
 \emph{Additive properties of dense subsets of sifted sequences},
 J. Th\'eor. Nombres Bordeaux \textbf{13} (2001),
 \href{https://www.numdam.org/item/JTNB_2001__13_2_559_0/}{559--581}.
+\bibitem{bv} T. Bera and G. K. Viswanadham,
+\emph{Restriction estimates with sifted integers},
+\href{https://arxiv.org/abs/2512.21640v3}{arXiv:2512.21640v3} (2026).
+\bibitem{serre} J.-P. Serre, \emph{Topics in Galois Theory},
+\href{https://indico.math.cnrs.fr/event/11410/attachments/4760/7351/SerreTopicsGaloisTheory.pdf}{Theorem~10.1.1, p.~103}.
 \bibitem{ko} E. Kowalski,
 \href{https://people.math.ethz.ch/~kowalski/dual-large-sieve.pdf}
 {\emph{An alternate argument for the arithmetic large sieve inequality}},

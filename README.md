@@ -28,7 +28,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 - **Distinct subset sums in two columns.** Lists of $32s^5 2^s+1$ pairs per row suffice if each coordinate is injective within each row. The exponential base is sharp. For disjoint lists of prime pairs, $(3/8+\varepsilon)s^2 2^s$ suffice for large $s$. Lean checks the finite bound.
 - **Fourth traces of prime Hankel matrices.** Averaging a four-form sieve over short intervals gives a uniform bound for arbitrary real weights and identifies the typical range of normalized traces. A grid version counts rectangles of prime representations.
 - **Simultaneous Sidon selections.** For all large $k$, arbitrary lists of $k^2\exp(O(\sqrt{\log k}))$ integers suffice to make both $x_i$ and $2i-x_i$ Sidon on every $k$ consecutive rows. The exponent is sharp. Lean verifies pair recovery, finite repair and uniqueness of distances.
-- **Fourth moments on sifted sets.** Under a logarithmic sieve-dimension bound, the sum of cubed forbidden densities characterizes uniform fourth-moment estimates over all placements. For fixed forbidden sets the criterion uses local additive energies. Lean verifies finite parts of the sieve and spectral estimates.
+- **Fourth moments on sifted sets.** Under a logarithmic sieve-dimension bound and a positive lower bound on the allowed densities, the cubic criterion extends to all even moments $2h\ge4$ with power $2h-1$. Fixed placements are governed by the local Fourier moments. Lean verifies finite parts of the fourth-moment proof.
 - **Freiman homomorphisms with prescribed lists.** One partial map takes all $k$ labels on each of $k$ lists of size $k\exp(O(\sqrt{\log k}))$, even after prescribed offsets. Free labels give Sidon representatives with asymptotic constant below 12.983. Lean verifies a finite bound with limiting constant 13.
 - **Sidon erasures.** A common family of Sidon sets must hit every prime pair for several targets. Outside a single exceptional set we obtain a joint lower bound, a stronger estimate for congruent targets, and a version for partial erasures. The finite weighted inequality is formalized.
 - **Cyclic images** · Any set of at least $2k(\log_2 k)^{\log_2 3}$ integers has a subset mapping bijectively onto the cyclic group of order $k\ge2$ while preserving two-term equalities. The lower bound is $(1-o(1))k\log k$. Lean verifies the finite criteria, including 619 candidates for $k=31$.
@@ -60,6 +60,7 @@ lake env lean paper/window-rulers/checks/Check.lean
 python paper/window-rulers/checks/exact.py
 lake env lean paper/sifted-fourth/checks/Check.lean
 python paper/sifted-fourth/checks/exact.py
+python paper/sifted-fourth/checks/higher.py
 lake env lean paper/freiman-lists/checks/Check.lean
 lake env lean paper/freiman-lists/checks/Bound.lean
 python paper/freiman-lists/checks/exact.py
@@ -88,7 +89,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 - [从每行选一对数，让两列分别具有互异子集和](paper/twin-selections/README.zh.md) · 反向安排区间使两列都能恢复子集，得到最优指数底数 2。素数对还可用匹配降低多项式因子。
 - [短带上的素数 Hankel 矩阵四阶迹](paper/prime-hankel/README.zh.md) · 将四个素数条件按标签平均，得到对全部实权重成立的四阶迹上界和几乎处处的最佳、最差量级。另给网格矩形的计数界。
 - [重叠窗口中的多列 Sidon 选点](paper/window-rulers/README.zh.md) · 任意候选表有 $k^2\exp(O(\sqrt{\log k}))$ 个元素时，可让两列在每个长度为 $k$ 的窗口内都成为 Sidon 集。结论对充分大的 $k$ 成立，次数 2 最优。
-- [筛集上傅里叶四次矩的立方和判据](paper/sifted-fourth/README.zh.md) · 在对数加权筛维数有界时，任意放置禁类的统一四次矩估计等价于禁类比例的立方和有界。固定放置时，判据改用局部加法能量。
+- [筛集上傅里叶四次矩的立方和判据](paper/sifted-fourth/README.zh.md) · 若保留比例有正下界且对数加权筛维数有界，四次矩的立方和判据可推广到 $2h\ge4$ 次矩，指数为 $2h-1$。固定放置时，使用局部傅里叶矩。
 - [带指定候选集的 Freiman 同态](paper/freiman-lists/README.zh.md) · 每表有 $k\exp(O(\sqrt{\log k}))$ 个整数，同一映射就能在每表取遍全部标号，还能为各元素指定偏移。自由分配标号时，Sidon 代表元的渐近上界常数小于 12.983。模数选取对应常数 13 的有限界已用 Lean 证明。
 - [多个素数配对图的 Sidon 集删除问题](paper/sidon-erasures/README.zh.md) · 给多个偶数同时删除素数分拆，按允许的余数集合重叠程度估计删除所需的 Sidon 集数。允许少量例外偶数。
 - [把整数集的一个子集映满循环群](paper/cyclic-representatives/README.zh.md) · 对每个循环标号都选出一个代表，并保持二项和等式。模 31 时，619 个互异整数就够。
