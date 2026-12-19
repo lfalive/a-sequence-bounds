@@ -36,13 +36,14 @@
 \textbf{Abstract.}
 How many distinct integers guarantee a subset with a bijective Freiman
 $2$-homomorphism onto the cyclic group of order $k$? We give a lower
-bound of $(2/3-o(1))k\log k$ and an upper bound of order
+bound of $k(\log k-4\log\log k-O(1))$ and an upper bound of order
 $k(\log k)^{\log_2 3}$. For the upper bound we project the integers
 at random and translate rows of residues. Rows indexed by binary
 vectors admit enough translations to cover the group while preserving
-all equalities of pair sums. The lower bound uses a small subset whose
-labels determine an extension to the ambient interval.
-The finite upper bound has a Lean~4 proof.
+all equalities of pair sums. For the lower bound, Fourier
+samples encode extensions of consistent labellings to an interval.
+For $k=31$ we prove $F(31)\le619$ by estimating vacancies in
+overlapping intervals. Lean~4 verifies the finite criteria used here.
 
 \phead{1}{Requiring the entire image}
 
@@ -59,9 +60,9 @@ $2$-homomorphism. Its inverse need not preserve sums.
 Put $\lambda=\log_2 3$. As $k\to\infty$,
 \[
  \boxed{\displaystyle
-     (2/3-o(1))k\log k\ \le\ F(k)\ \le\ 24k(\log_5 k)^\lambda .}
+     k(\log k-4\log\log k-O(1))\ \le\ F(k)\ \le\ 2k(\log_2 k)^\lambda .}
 \]
-Here $\log$ without a subscript denotes the natural logarithm.
+The upper bound holds for all $k\ge2$. Unsubscripted logarithms are natural.
 \end{thm}
 
 A Sidon set of size $k$ satisfies~\eqref{hom} under any bijective
@@ -75,7 +76,7 @@ and gives a partial choice of representatives.
 We require every label to occur. Our method uses several rows, each
 containing most of the desired labels after a random projection.
 We choose their translations jointly so that the labels missing from
-one row occur in another. Section~5 gives examples with exact finite
+one row occur in another. Section~6 gives examples with exact finite
 parameters.
 
 \newpage
@@ -178,96 +179,165 @@ modulo $k$. Cancelling the rows, dividing by $m$ and cancelling
 the shifts gives~\eqref{hom}.
 \end{proof}
 
-For the upper bound in Theorem~\ref{main}, take $d$ least with
-$2^d>\log_5 k$, $t=2^d$, $m=3^d$, and $T=\lfloor tk/5\rfloor+1$.
-Then $k<5^t$ and $tk-T<4T$, so $n=8mk$ works.
-For $k\ge5$ we have $m\le3(\log_5 k)^\lambda$.
+\textbf{Choosing the depth.}
+For $k\ge2$ choose $t=2^d$ so that $x=(\log_2 k)/t\in[1,2]$.
+Put $m=3^d=t^\lambda$. On this interval $2^x-1\le x^\lambda$.
+Indeed, for $g(s)=\log(2^{e^s}-1)$ and $a=e^s\log 2$ we have
+\[
+ g'(s)=\frac{a}{1-e^{-a}},\qquad
+ g''(s)=\frac{a(1-(1+a)e^{-a})}{(1-e^{-a})^2}>0.
+\]
+The chord from $(0,0)$ to $(\log2,\log3)$ gives
+$g(\log x)\le\lambda\log x$. Take $T=\lceil tk/2^x\rceil$.
+Since $2^{xt}=k$, the first inequality of~\eqref{threshold}
+holds. For $M=2k(\log_2 k)^\lambda$,
+\[
+ \frac{tk-T}{T}(2mk-1)\le x^\lambda(2mk-1)
+ =M-x^\lambda\le M-1<\lfloor M\rfloor .
+\]
+Thus $n=\lfloor M\rfloor$ works, proving the upper bound.
 
 \newpage
-\phead{4}{Small sets determining the labels}
+\phead{4}{Encoding the graph of a labelling}
 
-Write $[N]=\{1,\ldots,N\}$. We first show that any sufficiently
-dense subset of $[N]$ has a small subset whose three-term expressions
-reach all of it.
+Write $[N]=\{1,\ldots,N\}$. A labelling $f:W\to C_k$ is
+\emph{consistent} if every equality of two pair sums in $W$ implies
+equality of the corresponding label sums.
 
-\begin{lem}\label{seed}
-Suppose $W\subseteq[N]$, $|W|=k\ge N^{2/3}$, and $N\ge2$.
-Some $S\subseteq W$ of size $O(N^{1/3}\log N)$ satisfies
-$W\subseteq S+S-S$.
+\begin{lem}\label{encode}
+For $2\le k\le N$ there is a family of at most
+$\exp(O((N/k)\log^2 N))$ functions $[N]\to C_k$ such that every
+consistent labelling of any $k$-element $W\subseteq[N]$ extends
+to a member of the family.
 \end{lem}
-\begin{proof}
-Set $r=\lceil64N^{1/3}\rceil$. At each step let $U$ consist of the
-points still to cover, with $s=|U|$. If $s<r$, include all of $U$ in
-$S$ and stop. Otherwise, for $x\in U$ count
-\[
- L(x)=|\{(b,w,v)\in U\times W\times W\mid x+v=b+w\}|.
-\]
-At least half the $x$ have $L(x)\ge sk^2/(4N)$.
-Indeed, let $B$ be the set failing this bound. Restricting $b$ to
-$B$ and using Cauchy--Schwarz on at most $2N$ possible sums gives
-\[
- \sum_{x\in B}L(x)
- \ \ge\ \sum_j |\{(x,v)\in B\times W\mid x+v=j\}|^2
- \ \ge\ \frac{|B|^2k^2}{2N}.
-\]
-If $B$ is nonempty, comparison gives $|B|<s/2$.
 
-Draw three independent lists of $r$ samples each, uniformly with
-replacement from $U,W,W$ respectively. Fix a good $x$. Each triple
-of indices gives $x=b+w-v$ with probability
-$\theta=L(x)/(sk^2)\ge1/(4N)$. For the count $Z$ of successful
-index triples,
+Fix such a labelling. Work in $G=C_{2N}\times C_k$ of order $Q=2Nk$
+and put
 \[
- \E Z=r^3\theta,\qquad
- \Var Z\le r^3\theta+3r^5\theta/k+3r^4\theta/s .
+ D=\{(x,f(x)):x\in W\},\qquad F=\mathbf 1_D,\qquad \delta=k/(2N).
 \]
-Indeed, terms sharing no sampling position are independent.
-For one shared position, after exposing the first triple the other
-two fresh samples include a uniform sample from $W$. Success has
-conditional probability at most $1/k$. For two shared positions
-the fresh sample has at least $s$ possibilities. The counts of ordered
-pairs in these cases are at most $3r^5$ and $3r^4$. Coincidences of
-values across lists do not identify sampling positions.
+Since $2\le x+y\le2N$ for $x,y\in W$, equal first coordinates of
+pair sums in $G$ imply equal sums in the integers. Consistency then
+gives $|D+D|\le2N$. Moreover
+\begin{equation}\label{graph}
+ x\in W,\ (x,c)\in D+D-D \quad\Longrightarrow\quad c=f(x).
+\end{equation}
 
-Thus $\pp(Z=0)\le\Var Z/(\E Z)^2\le16/64^3+12/64<1/2$.
-Some three lists cover at least $s/4$ points. Add their entries to
-$S$ and repeat. After $O(\log N)$ steps this proves the claim, since
-each selected point also represents itself as $x+x-x$.
+\textbf{Balancing the representation counts.}
+For $a,b\in D$ put $A_{ab}=|(a+D)\cap(b+D)|$. On the compact simplex
+of probability vectors on $D$ choose $\mu$ minimizing
+$E=\mu^\top A\mu$. Extend $\mu$ by zero to $G$. For
+$r(t)=\sum_{b\in D}\mu_b F(t-b)$ we have
+\[
+ \sum_t r(t)=k,\qquad
+ E=\sum_t r(t)^2\ge \frac{k^2}{|D+D|}\ge k\delta
+\]
+by Cauchy--Schwarz. For each $a\in D$ let $e_a$ be its unit vector.
+The right derivative at $u=0$ of the quadratic form on
+$(1-u)\mu+u e_a$ is $2((A\mu)_a-E)$ and is nonnegative.
+Thus $(A\mu)_a\ge E$ simultaneously at every $a\in D$.
+
+Put $\eta=E/k\ge\delta$. The real function
+\[
+ H(z)=\frac1{k\sqrt\eta}\sum_{v\in D}r(z+v)
+\]
+vanishes outside $D+D-D$ and satisfies
+$H(a)=(A\mu)_a/(k\sqrt\eta)\ge\sqrt\eta$ on $D$.
+By~\eqref{graph}, for each $x\in W$ it separates the correct label
+from all the others by at least $\sqrt\delta$.
+
+\newpage
+\phead{5}{Sampling the Fourier coefficients}
+
+\begin{proof}[Proof of Lemma~\ref{encode}]
+Use the functions of Section~4 with the normalizations
+\[
+ \widehat B(\chi)=Q^{-1}\sum_{z\in G}B(z)\overline{\chi(z)},
+ \qquad
+ (B*C)(z)=Q^{-1}\sum_{t\in G}B(t)C(z-t).
+\]
+Here $\chi$ ranges over the $Q$ characters of $G$.
+With $\widetilde F(t)=F(-t)$ we have
+\[
+ r=Q\,\mu*F,\qquad
+ H=\frac{Q}{k\sqrt\eta}\,r*\widetilde F
+   =\frac{Q^2}{k\sqrt\eta}\,\mu*F*\widetilde F.
+\]
+Parseval gives
+\[
+ \sum_\chi|\widehat\mu(\chi)\widehat F(\chi)|^2
+   =Q^{-3}\sum_t r(t)^2=\frac{k\eta}{Q^3},\qquad
+ \sum_\chi|\widehat F(\chi)|^2=\frac{k}{Q}.
+\]
+Consequently Cauchy--Schwarz yields
+\[
+ \sum_\chi|\widehat H(\chi)|
+ \le\frac{Q^2}{k\sqrt\eta}
+      \left(\frac{k\eta}{Q^3}\right)^{1/2}
+      \left(\frac{k}{Q}\right)^{1/2}=1 .
+\]
+
+Write $\widehat H(\chi)=a_\chi+\mathrm i b_\chi$. Sample the function
+$2\operatorname{sgn}(a_\chi)\chi$ with probability $|a_\chi|/2$
+and $2\mathrm i\operatorname{sgn}(b_\chi)\chi$ with probability
+$|b_\chi|/2$ for each $\chi$. Assign the remaining probability to
+the zero function. The mean is $H$ by Fourier inversion.
+Take $m=\lceil128\delta^{-1}\log(4Q)\rceil$ independent samples and
+let $P$ be the real part of their average. Since each real part lies
+in $[-2,2]$, Hoeffding's inequality~\cite{hoeffding} and a union bound
+give
+\[
+ \pp\big(\|P-H\|_\infty>\sqrt\delta/4\big)
+ \le2Q\exp(-m\delta/128)\le 1/2 .
+\]
+
+Each sample is one of $4Q+1$ symbols. From a record of $m$ samples,
+assign to each $x\in[N]$ a label maximizing $P(x,c)$ over $c\in C_k$,
+breaking ties by least residue. For an approximation within the stated
+error, the unique maximizer at every $x\in W$ is $f(x)$. The decoding
+rule requires no knowledge of $W$ or $\mu$. The family of outputs
+over all records has size at most
+$(4Q+1)^m=\exp(O((N/k)\log^2 N))$, as desired.
 \end{proof}
 
 \newpage
-\phead{5}{The lower bound and finite examples}
+\phead{6}{The lower bound and finite examples}
 
 \begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
-Fix $0<a<b<2/3$ and then a small constant $0<\rho<1$ with
-$c=-b\log(1-\rho)/\rho<2/3$. Take
-$N=\lfloor bk\log k/\rho\rfloor$. For large $k$, $k\ge N^{2/3}$.
-If $W\subseteq[N]$ has size $k$ and admits the required map $f$,
-take $S$ as in Lemma~\ref{seed}. The set $S$ and its labels specify
-one extension $h:[N]\to C_k$ of $f$. For $x$ with a representation
-$x=u+v-w$ in $S+S-S$, use the first triple in lexicographic order
-and put $h(x)=f(u)+f(v)-f(w)$. Put $h(x)=0$ elsewhere. On $W$
-every available triple gives the correct label by~\eqref{hom}.
+Let $L=\log k$ and let $C>0$ be a fixed constant to be chosen.
+For sufficiently large $k$, put
+\[
+ \rho=1/L,\qquad N=\lfloor kL(L-4\log L-C)\rfloor.
+\]
+Then $k\le N\le kL^2$. The family from Lemma~\ref{encode} has size
+at most $\exp(C_0 L^4)$ for an absolute $C_0$ independent of $C$.
+Keep each integer in $[N]$ independently with probability $\rho$,
+obtaining $A$. If $A$ contains a $k$-element set with a consistent
+bijective labelling, some $h$ in the family has $h(A)=C_k$.
 
-There are at most $\exp(O(N^{1/3}\log^2 N))$ such functions, by
-listing $O(N^{1/3}\log N)$ point-label pairs. Keep each integer of
-$[N]$ independently with probability $\rho$, obtaining $A$.
-For one fixed $h$, its fibres have sizes $n_i$ summing to $N$.
-Independence, $1-u\le e^{-u}$ and convexity give
+For fixed $h$ let $n_i$ be the sizes of its fibres. Independence and
+convexity give
 \[
  \pp(h(A)=C_k)=\prod_i(1-(1-\rho)^{n_i})
- \le\exp(-k(1-\rho)^{N/k})\le \exp(-k^{1-c}).
+ \le \exp\left(-\sum_i(1-\rho)^{n_i}\right)
+ \le \exp\big(-k(1-\rho)^{N/k}\big).
 \]
-Since $1-c>1/3$, the union bound tends to zero. Meanwhile
-$\E |A|\sim bk\log k$ and $\Var |A|\le\E |A|$, so
-$|A|\ge\lfloor ak\log k\rfloor$ with probability tending to one.
-Delete excess points to get that exact size. No required subset can
-appear upon deletion. Letting $a$ approach $2/3$ finishes the proof.
+Since $\log(1-1/L)\ge-1/L-1/L^2$ for $L\ge2$,
+\[
+ \log\big(k(1-\rho)^{N/k}\big)
+ \ge L-(L-4\log L-C)(1+1/L)\ge4\log L+C-1.
+\]
+Choose $C$ with $e^{C-1}>C_0$. A union bound over the family shows
+that the probability of any full image tends to zero. Meanwhile
+$\E |A|=\rho N$ and $\Var |A|\le kL$, so with probability tending
+to one $|A|\ge\rho N-k$. The two conclusions hold simultaneously
+for some $A$, giving $F(k)\ge k(\log k-4\log\log k-O(1))$.
 \end{proof}
+
 
 For $t=2^d$, $m=3^d$, choose the smallest $T$ with $kT^t\ge(tk)^t$,
 then the smallest $n$ meeting~\eqref{threshold}. The table takes the
-best $0\le d\le6$.
+best $0\le d\le6$. The appendix improves the first row to $619$.
 \begin{center}
 \begin{tabular}{rrrrr}
 \toprule
@@ -283,7 +353,7 @@ $k$ & $t$ & $m$ & $T$ & Sufficient $n$\\
 \end{center}
 
 \newpage
-\phead{6}{Scope and formal verification}
+\phead{7}{Scope and formal verification}
 
 The same upper bound applies to finite subsets of every torsion-free
 abelian group. The subgroup generated by the finite set is a copy of
@@ -316,15 +386,23 @@ These residues lie below $q/2$, so congruent pair sums agree as
 integers. A sufficiently large $q$ absorbs the rounding error in the
 strict size inequality. The Lean proof also verifies Lemma~\ref{double},
 the binary-row criterion, and the numerical case $k=31$.
-The lower bound and asymptotic deductions have paper proofs.
+The file \texttt{CyclicFour.lean} verifies the sharper
+Theorem~\ref{four} using widths that are multiples of
+$\lfloor q/55800\rfloor$.
+The lower bound, the logarithmic estimates and the last paragraph
+of the appendix have paper proofs.
 
 \textbf{Independent checks.} The companion \texttt{Check.lean} states
 the conclusion with a bijection onto the cyclic group.
-The short program \texttt{exact.py} computes the table with integer
-arithmetic and verifies the two inequalities defining $T$.
+The program \texttt{exact.py} computes the table with integer
+arithmetic, checks the appendix by rational arithmetic and tests
+the graph identities in small cases.
 
 \begingroup\small
 \begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{hoeffding} W. Hoeffding,
+\href{https://doi.org/10.1080/01621459.1963.10500830}{\emph{Probability inequalities for sums of bounded random variables}},
+J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
 \bibitem{br} A. Bailleul and R. Riblet, \emph{On the largest Sidon subset in a finite subset of $\mathbb R^N$},
 \href{https://arxiv.org/abs/2605.03181v1}{arXiv:2605.03181v1}.
 \bibitem{kss} J. Koml\'os, M. Sulyok and E. Szemer\'edi, \emph{Linear problems in combinatorial number theory},
@@ -336,4 +414,122 @@ J. Number Theory \textbf{82} (2000), 165--187.
 research preprint, 19 December 2026.
 \end{thebibliography}
 \endgroup
-\end{document}
+\newpage
+\phead{A}{Overlapping intervals and four rows}
+
+\begin{thm}\label{four}
+Every set of $619$ distinct integers contains a subset admitting a
+bijective Freiman $2$-homomorphism onto $C_{31}$.
+\end{thm}
+
+We make two changes to the upper bound. First we estimate the probability
+of an empty interval using two translates that overlap it. Then we
+choose the four rows and the order of their translations after seeing
+the vacancies.
+
+\textbf{A bound for empty intervals.}
+Use the pairwise independent uniform points of Section~3, with $n=619$.
+Let $p(w)$ and $s(w)$ denote the probabilities of zero and one point,
+respectively, in an interval of length $w$ on the circle. These
+probabilities are independent of the starting point. Write
+\[
+ H(w,d)=6-4nw+n(n-1)(w^2+2d^2).
+\]
+We claim that for $0\le 2d\le w$ and $w+2d\le1$,
+\begin{equation}\label{vacancies}
+ 6p(w)\le H(w,0),\qquad
+ 10p(w)\le H(w,d)+4p(w+d).
+\end{equation}
+If the interval contains $X$ points, then
+\[
+ 6\mathbf 1_{\{X=0\}}+2\mathbf 1_{\{X=1\}}\le (X-2)(X-3).
+\]
+Taking expectations gives $6p(w)+2s(w)\le H(w,0)$.
+For the second inequality, translate the interval to the right by
+$d$. The probability that the translate is empty but the original
+interval is occupied is $p(w)-p(w+d)$. On this event all the original
+hits lie in the left end of length $d$. Repeat with the translate to
+the left. Since the two ends are disjoint, the cases of a single hit
+charge at most $s(w)$ in total. For two or more hits in either end,
+charge the number of unordered pairs in that end. Pairwise
+independence therefore gives
+\[
+  2(p(w)-p(w+d))\le s(w)+n(n-1)d^2,
+\]
+which proves~\eqref{vacancies}.
+
+Measure lengths in units of $1/55800$. Start with the first inequality
+at length $152$. Apply the second backwards at lengths $143,132,118,100$,
+each time taking $d$ to be the gap to the next larger length. This gives
+\[
+  279\,p(1/558)
+  \le\frac{54482783851}{435937500}<125.
+\]
+Consequently among the $279$ intervals
+$[j/279,(j+1/2)/279)$, $0\le j<279$, at most $124$ are empty for
+some projection.
+
+\newpage
+\phead{A.1}{Choosing the rows}
+
+Index the intervals by $(j\bmod 9,j\bmod 31)$ using the Chinese
+remainder theorem. For row $a\in C_9$ let $E_a\subseteq C_{31}$ be
+its set of empty columns. In each of the three classes modulo $3$
+choose a pair of rows $a,a+3$ with fewest vacancies in total.
+Each of the three possible pairs omits a different row, so the
+minimum is at most two thirds of the class total. The three minima
+sum to at most $\lfloor 2\cdot124/3\rfloor=82$. Two of them must sum
+to at most $54$, since otherwise twice the total would be at least
+$3\cdot55$. Thus for some $a,b$ distinct modulo $3$ the square
+\[
+ \begin{matrix}
+ A=E_a & B=E_b\\
+ C=E_{a+3} & D=E_{b+3}
+ \end{matrix}
+\]
+has at most $54$ vacancies altogether.
+
+We seek $z,v\in C_{31}$ with
+\[
+ A\cap(B-z)\cap(C-v)\cap(D-z-v)=\varnothing.
+\]
+The two possible orders of translation have costs
+$|A||B|+|C||D|$ and $|A||C|+|B||D|$. Their sum is
+$(|A|+|D|)(|B|+|C|)\le27^2$. By transposing the square if necessary
+the first cost is less than $12\cdot31$. It equals
+\[
+ \sum_z \big(|A\cap(B-z)|+|C\cap(D-z)|\big).
+\]
+For some $z$ the two sizes sum to at most $11$, so their product
+is at most $30$. Choose $v$ outside $(C\cap(D-z))-(A\cap(B-z))$
+to obtain the required empty intersection. Undo any
+transposition by interchanging $z$ and $v$.
+
+For each label $i$ choose an occupied cell of the form
+\[
+ \big(a+(b-a)x+3y,\ i+zx+vy\big),\qquad x,y\in\{0,1\},
+\]
+and an integer projecting into its interval. An equality of two pair
+sums gives equality of both coordinate sums, by the interval argument
+of Section~3. Reduction of the first coordinate modulo $3$ recovers
+the sum of the $x$ digits because $b-a$ is a unit modulo $3$.
+After cancelling that sum, the first coordinate modulo $9$ recovers
+the sum of the $y$ digits. The shifts thus cancel in the second
+coordinate, proving~\eqref{hom} and Theorem~\ref{four}.\hfill$\square$
+
+\textbf{Other orders.}
+For general $k,n$, take $p$ from the experiment with $n$ points.
+Suppose nonnegative integers $u,t,h$ satisfy
+\[
+ \lfloor u^2/4\rfloor<k,\quad t^2<8k(u+1),\quad
+ \left\lfloor\tfrac23\lfloor 2h/3\rfloor\right\rfloor\le t,\quad
+ 9k\,p(1/(18k))<h+1.
+\]
+Then $F(k)\le n$. Index the $9k$ intervals as in Section~3 using $m=9$.
+At most $h$ vacancies give a square with at most $t$ of them. In row
+$(x,y)$ use indices $a+(b-a)x+3y+9j\bmod 9k$ for $j\in C_k$.
+This just renumbers each row by a translation. The cheaper order has
+cost at most $t^2/8$, leaving two sets of combined size at most $u$ and
+product less than $k$. With $j=i+zx+vy$ the digit calculation still
+applies. Cancel the equal integer digit sums and divide by nine to
+recover the label sum modulo $k$.\end{document}
