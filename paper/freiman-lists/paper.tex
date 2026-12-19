@@ -46,17 +46,17 @@
 Given $k$ lists of integers, we seek one representative per list
 so that equal pair sums of representatives force equal sums of
 indices modulo $k$. We prove that lists of size
-$k\exp(O(\sqrt{\log k\log\log k}))$ suffice, with arbitrary overlaps.
+$k\exp(O(\sqrt{\log k}))$ suffice, with arbitrary overlaps.
 In fact, one partial Freiman homomorphism takes \emph{every} value
 on \emph{every} list. Our proof uses several random affine maps to
 the circle.
 A high moment of the weighted count for each label is controlled
 by the rank of an integer matrix. We count the exceptional
-frequencies using lattice points in boxes. Translating the labels
+frequencies by bounding the growth of sums of their coordinates. Translating the labels
 according to an auxiliary Sidon colouring reduces the Fourier
 coefficients while preserving equalities of pair sums.
 With freely assigned labels, a single projection and Hall's theorem
-give Sidon representatives from lists of size $(16+o(1))k^2$
+give Sidon representatives from lists of size $12.983k^2$ for large $k$
 and $B_h$ representatives from lists of order $k^h$ for each fixed
 $h\ge2$. The finite Sidon bound has a Lean~4 proof.
 
@@ -80,12 +80,14 @@ $2$-homomorphism $f:X\to C_k$ with
 \]
 The same conclusion holds for sets of size at least
 \begin{equation}\label{size}
-        k\exp\!\left(B\sqrt{\log k\log\log k}\right)
+        k\exp\!\left(B\sqrt{\log k}\right)
 \end{equation}
 for an absolute constant $B$ and all sufficiently large $k$.
+In both statements one may prescribe any functions $b_i:A_i\to C_k$
+and require $\{f(x)-b_i(x):x\in X\cap A_i\}=C_k$ for each $i$.
 \end{thm}
 
-Choose $x_i\in X\cap A_i$ with $f(x_i)=i\bmod k$. These integers
+With $b_i=0$, choose $x_i\in X\cap A_i$ with $f(x_i)=i\bmod k$. These integers
 are distinct and $x_i+x_j=x_u+x_v$ implies $i+j=u+v$ in $C_k$.
 One may instead prescribe any permutation of the labels after
 constructing the map.
@@ -146,15 +148,15 @@ Write $\e(y)=\exp(2\pi\mathrm i y)$. The Fourier transform of $\psi$ is
  \Phi(\xi)=\int_{\R}\psi(r)\e(-\xi r)\,dr
  =\left(\frac{\sin(\pi\xi/4)}{\pi\xi/4}\right)^2,\qquad\Phi(0)=1 .
 \]
-For an absolute $\gamma>0$ we have, writing $\norm{\cdot}$ for distance to $\Z$,
+Write $C=10$. We will use
 \begin{equation}\label{phi}
- 0\le\Phi(y)\le\exp(-\gamma\norm{y}^2),\quad
- \sum_{n\in\Z}\Phi(n+y)\le C,\quad
- \sum_{|n+y|>R}\Phi(n+y)\le C/R\quad(R\ge1).
+ 0\le\Phi(y)\le1,\qquad
+ \sum_{n\in\Z}\sup_{n\le y<n+1}\Phi(y)\le C.
 \end{equation}
-The first bound follows by Taylor expansion at zero and a uniform
-bound below $1$ away from zero. The other two use $\Phi(y)\ll(1+y^2)^{-1}$.
-We enlarge the absolute constant $C\ge4$ as necessary.
+Indeed, the two intervals adjacent to zero contribute at most $2$.
+The remaining terms contribute at most $4\sum_{j\ge1}j^{-2}$ since
+$\Phi(y)\le2/y^2$ for $y\ne0$. Thus $\sum_n\Phi(n+y)\le C$
+for every $y$.
 
 For $a\in C_k$ define the continuous periodic function
 \[
@@ -213,49 +215,76 @@ $C^{ts}$. Each other row belongs to their span and contributes mass
 at most $M_s(\mathbf u)$. This yields~\eqref{momentbound}.
 \end{proof}
 
-\phead{4}{Mass in a rational subspace}
+\phead{4}{Growth of sums of frequencies}
 
-\begin{lem}\label{mass}
-For $1\le s\le t$ and all $\mathbf u$ as above,
+For $\mathbf u\in C_k^t$ and an integer $B\ge1$ put
 \[
- M_s(\mathbf u)\le L_s:= C^{s+1}(1+t-s)^{-1/8}.
+ G_B(\mathbf u)=\{\mathbf h\cdot\mathbf u:
+        \mathbf h\in\Z^t,\ \norm{\mathbf h}_\infty\le B\}\subseteq C_k.
 \]
+Here $\norm{\cdot}_\infty$ denotes the supremum norm. The next
+estimate connects mass in a subspace with small growth of these sets.
+
+\begin{lem}\label{growth}
+If $M_s(\mathbf u)\ge\eta>0$, then for every $B\ge1$,
+\begin{equation}\label{smallgrowth}
+        |G_B(\mathbf u)|\le e^{11t}(1+\log k) B^s/\eta .
+\end{equation}
 \end{lem}
 
 \begin{proof}
-Choose $s$ pivot coordinates of an $s$-dimensional subspace $V$,
-so projection onto them is injective on $V$. For fixed $c$ the
-weights on those coordinates sum to at most $C^s$ even without the
-subspace constraint. There is at most one completion in $V$.
-By~\eqref{phi} its remaining factors are bounded by
-$\prod_{\ell\in J}\exp(-\gamma\norm{cu_\ell/k}^2)$, where $J$ is the
-set of $m=t-s$ nonpivot coordinates. For $m=0$ this already suffices.
-Otherwise H\"older's inequality bounds the average of this product by
-\[
-       \max_{a\in C_k\setminus\{0\}}
-               \E_{c\in\U}\exp(-\gamma m\norm{ca/k}^2).
-\]
-The exclusion of zero in \emph{every} coordinate of $\mathbf u$
-is used here.
+Fix a rational subspace of dimension $s$ carrying mass at least
+$\eta/2$ and let $V\subseteq\R^t$ be its real span. Partition the
+points $\mathbf y=\mathbf v/k$ in this space into half-open unit
+cubes with integral vertices. In any one cube and for each fixed
+unit $c$ there is at most one such point satisfying
+$\mathbf y\equiv c\mathbf u/k\bmod\Z^t$. The sum over cubes of
+the supremum of $\prod_i\Phi(y_i)$ is at most $10^t$ by~\eqref{phi}.
+Hence some cube contains lifts $\mathbf y_c$ for a set $S$ of at
+least $\eta\,\varphi(k)/(2\cdot10^t)$ distinct units $c$.
+Different units may have the same lift. Here $\varphi$ is Euler's
+totient function.
 
 \newpage
-For $a$ of additive order $r\ge2$ the fraction $ca/k$ modulo $1$
-is uniform among reduced fractions with denominator $r$. Indeed,
-reduction of units modulo a divisor is surjective by the Chinese
-remainder theorem. For $0<\rho<1/2$,
-\begin{equation}\label{unit}
- \pp_{c\in\U}(\norm{ca/k}\le\rho)\ll \sqrt{\rho}.
-\end{equation}
-The probability is zero for $r<1/\rho$. Otherwise counting reduced
-residues in the two end intervals by inclusion-exclusion gives
-$2\rho+O(\tau(r)/\varphi(r))$, where $\tau$ and $\varphi$ are the
-divisor count and Euler totient. We have $r/\varphi(r)\le\tau(r)$
-and $\tau(r)\ll r^{1/4}$. The latter follows from
-$e+1\le p^{e/4}$ for $p\ge16$ and a constant factor at each smaller
-prime. Thus $\tau(r)/\varphi(r)\ll r^{-1/2}\le\sqrt\rho$.
-For $m>16$ use $\rho=m^{-1/4}$ in~\eqref{unit}. The average is
-$O(m^{-1/8})+\exp(-\gamma\sqrt m)$. Bounded $m$ costs an absolute
-factor.
+For $\lambda\in C_k$ and $\xi\in V$ put
+\[
+ F_\lambda(\xi)=
+  \sum_{c\in S}\e\!\left(\langle\xi,\mathbf y_c\rangle
+                                      -c\lambda/k\right).
+\]
+Take any $\lambda\in G_B(\mathbf u)$ and a corresponding
+$\mathbf h$ in the defining box. Let $\xi_0$ be the
+orthogonal projection of $\mathbf h$ onto $V$. Then
+$\norm{\xi_0}_2\le\sqrt t B$ and every summand at
+$\xi_0$ equals one. Using Lebesgue measure in
+orthonormal coordinates of $V$ and the Fourier transform of a
+Gaussian gives
+\begin{align*}
+ \int_V |F_\lambda(\xi)|^2
+               e^{-\pi\norm{\xi-\xi_0}_2^2}
+                   \,d\xi
+ &=\sum_{c,c'\in S}e^{-\pi\norm{\mathbf y_c-\mathbf y_{c'}}_2^2}\\
+ &\ge e^{-\pi t}|S|^2 ,
+\end{align*}
+since the lifts belong to a common unit cube. Also
+\[
+ e^{-\pi\norm{\xi-\xi_0}_2^2}
+ \le e^{\pi t}\exp(-\pi\norm{\xi}_2^2/(2B^2)).
+\]
+The right side is independent of $\lambda$. By orthogonality,
+$\sum_{\lambda\in C_k}|F_\lambda(\xi)|^2=k|S|$.
+Summing the integral estimate over $\lambda\in G_B(\mathbf u)$
+and enlarging the sum to $C_k$ for the upper bound yields
+\[
+ |G_B(\mathbf u)|\le e^{2\pi t}(\sqrt2 B)^s\, k/|S|.
+\]
+Finally
+\[
+ \frac k{\varphi(k)}
+   =\prod_{p\mid k}(1+1/p)\prod_{p\mid k}(1-p^{-2})^{-1}
+   \le\zeta(2)\sum_{a\le k}a^{-1}\le2(1+\log k).
+\]
+Combining these inequalities and $s\le t$ proves~\eqref{smallgrowth}.
 \end{proof}
 
 \phead{5}{Counting exceptional frequencies}
@@ -264,101 +293,76 @@ factor.
 For $\eta>0$ and $1\le s\le t$,
 \begin{equation}\label{countbound}
  \#\{\mathbf u:M_s(\mathbf u)\ge\eta\}
- \le k^s\eta^{-(2t+1)}
-       \exp\!\big(O(t^2+st\log(2t)+t\log(1+\log k))\big).
+ \le k^s e^{30t^2}(1+\log k)^{t+2}\eta^{-t-2}.
 \end{equation}
 \end{lem}
 
+\newpage
 \begin{proof}
-Fix such a vector $\mathbf u$ of additive order $r$ in $C_k^t$.
-Take an $s$-dimensional rational subspace $V$ carrying mass at least
-$\eta/2$. Divide the points $\mathbf y=\mathbf v/k$ in this space
-into boxes indexed by $R_i=1,2,4,\ldots$ for $1\le i\le t$.
-Use $|y_i|\le1$ if $R_i=1$, and $R_i/2<|y_i|\le R_i$ otherwise.
-Since $\sum_R\prod_i(2R_i)^{-1}=1$, one box carries mass at least
-$(\eta/2)\prod_i(2R_i)^{-1}$.
+Fix such a vector $\mathbf u$. Let
+$R=\{\mathbf h\in\Z^t:\mathbf h\cdot\mathbf u=0\text{ in }C_k\}$.
+For $b\ge0$ let $R_b$ be the members of $R$ of supremum norm
+at most $b$ and let $d(b)$ be the dimension of their rational span.
+Write $\lambda_i$ for the smallest $b$ with $d(b)\ge i$. These
+integers are between $1$ and $k$, since $k\Z^t\subseteq R$.
 
-A unit multiple of $\mathbf u$ is uniform among $\varphi(r)$
-possibilities. The contribution of one point in this box is at most
-$C^t\prod_i R_i^{-2}/\varphi(r)$ by the decay of $\Phi$.
-Consequently the set $S$ of points of positive mass in the box
-satisfies
-\begin{equation}\label{boxlower}
-                |S|\ge C^{-t}\eta\,\varphi(r)\prod_i R_i.
+\textbf{A lower bound for growth.}
+We claim that for every integer $B\ge1$,
+\begin{equation}\label{growthlower}
+ |G_B(\mathbf u)|\ge 4^{-t}\prod_{i=1}^t\min(B,\lambda_i).
 \end{equation}
-Here and below $C$ may increase.
+Indeed, each fibre of $\mathbf h\mapsto\mathbf h\cdot\mathbf u$
+on the box of radius $B$ has size at most $|R_{2B}|$, by
+subtracting any one point in the fibre. Split $R_{2B}$ successively
+into classes modulo $2^jR$ for $j=0,1,\ldots$. A class at level
+$j$ splits into at most $2^{d(4B/2^j)}$ classes at the next level.
+To see this, subtract one member of the class from each other
+member and divide by $2^j$. The resulting vectors lie in
+$R_{4B/2^j}$. The group they generate is free abelian of rank
+at most $d(4B/2^j)$, and so has at most $2^{d(4B/2^j)}$ images
+modulo $2R$. This counts the subclasses. We use classes modulo
+$2^jR$ throughout, also for even $k$.
+
+For $2^j>4B$ all classes are singletons. Thus
+\[
+ |R_{2B}|\le\prod_{j\ge0}2^{d(4B/2^j)}
+       \le \prod_{i=1}^t\max(1,8B/\lambda_i).
+\]
+Dividing the box size $(2B+1)^t$ by this bound proves~\eqref{growthlower}.
+
+\textbf{Counting by relations.}
+Set $\ell=t-s$ and
+$D=e^{13t}(1+\log k)/\eta$. If $\ell>0$, compare
+\eqref{smallgrowth} and~\eqref{growthlower} at $B=\lambda_\ell$
+to get
+\[
+                   \prod_{i=1}^\ell\lambda_i\le D .
+\]
+This holds also for $\ell=0$ because $\eta\le10^t$ whenever the
+set being counted is nonempty.
 
 \newpage
-Let $W$ be the rational span of $S$, of dimension $\ell$ with
-$1\le\ell\le s$, and choose an integral lift $\mathbf u_0$ of
-$\mathbf u$. Consider
+There exist $\ell$ rationally independent rows of $R$ of norms
+$\lambda_1,\ldots,\lambda_\ell$, by successively extending a basis
+of the nested spans. Record $b_i=\lfloor\log_2\lambda_i\rfloor$.
+Since $\sum_i b_i\le\lfloor\log_2D\rfloor$, the number of
+nonnegative integer tuples $(b_i)$ is at most
+$2^{\ell+\lfloor\log_2D\rfloor}\le2^t D$ by stars and bars.
+Each row has at most $(5\cdot 2^{b_i})^t$ choices. Thus the number
+of row systems is at most $2^t5^{t^2}D^{t+1}$.
+
+For each system choose a nonsingular $\ell$-column minor $H'$.
+Fixing the other $s$ entries of $\mathbf u$ leaves at most
+$|\det H'|\le\ell!\,D$ choices of the remaining entries. Indeed,
+the kernel of $H'$ modulo $k$ injects into
+$\Z^\ell/H'\Z^\ell$ by sending the class of $\mathbf x$ to
+the class of $H'\mathbf x/k$. The latter group has size $|\det H'|$.
+For $\ell=0$ we simply allow all $k^t$ vectors.
+We obtain the upper bound
 \[
- \Gamma=W\cap\Z^t,\qquad
- \Lambda=W\cap\big(\Z^t+\Z\,\mathbf u_0/k\big).
+                k^s\,2^t5^{t^2} t!\,D^{t+2}.
 \]
-Then $S\subseteq\Lambda$ and $[\Lambda:\Gamma]\le r$ by reduction
-modulo $\Z^t$. The group $\Gamma$ is free abelian of rank $\ell$,
-since $W$ is spanned by rational vectors.
-
-Form a matrix with the $\ell$ basis vectors of $\Gamma$ as rows.
-Choose $\ell$ coordinates $I$ maximizing the absolute value
-$\Delta$ of the corresponding minor. Coordinate projection $\pi$
-onto $I$ is injective on $W$, and $\pi\Gamma$ has index $\Delta$
-in $\Z^\ell$. Thus the covolume of $\pi\Lambda$ is at least
-$\Delta/r$.
-
-Choose $\ell$ independent points in $\pi S$ generating a sublattice
-$L'$ of $\pi\Lambda$. A half-open fundamental parallelepiped of
-$L'$ spanned by them lies in $\prod_{i\in I}[-\ell R_i,\ell R_i]$.
-For each coset of $L'$ the translates of this parallelepiped by
-points of $\pi S$ in that coset are disjoint, all inside
-$\prod_{i\in I}[-(\ell+1)R_i,(\ell+1)R_i]$. Comparing volumes and
-summing over cosets gives
-\[
- |S|\,\frac{\Delta}{r}
- \le |S|\,\operatorname{covol}(\pi\Lambda)
- \le (2(\ell+1))^\ell\prod_{i\in I}R_i .
-\]
-Together with~\eqref{boxlower} this yields
-\begin{equation}\label{height}
- \Delta\le H_0:= C^t(4t)^s(1+\log k)/\eta,
-\end{equation}
-using
-\[
- \frac r{\varphi(r)}
-   =\prod_{p\mid r}(1+1/p)\prod_{p\mid r}(1-p^{-2})^{-1}
-   \le \zeta(2)\sum_{a\le r}a^{-1}\ll1+\log k .
-\]
-
-\textbf{Counting the subspaces.}
-For fixed $I,\ell,\Delta$ there are at most $\Delta^{2\ell}$
-possibilities for $\pi\Gamma$. In triangular Hermite normal form
-the positive diagonal entries multiply to $\Delta$, giving at most
-$\Delta^\ell$ choices. Reducing the entries above each diagonal
-entry modulo that entry gives at most $\Delta^\ell$ further choices.
-
-\newpage
-Each remaining coordinate is a rational linear form on the pivot
-coordinates, with coefficient vector in $[-1,1]^\ell$ by Cramer's
-rule and the maximality of $\Delta$. Its values on $\pi\Gamma$ are
-integers. These vectors therefore belong to the dual lattice of
-$\pi\Gamma$, which contains $\Z^\ell$ with index $\Delta$
-by the inverse transpose basis formula. Each of the $\Delta$
-cosets contains at most $3^\ell$ points in this box. The resulting
-$t-\ell$ forms specify $W$.
-
-For fixed $W$ the possible $\mathbf u$ belong to the reduction of
-$\Gamma$ modulo $k$. Indeed, $k\mathbf y\in\Gamma$ for
-$\mathbf y\in S$ and reduces to a unit multiple of $\mathbf u$.
-Since $\Gamma$ has rank $\ell$, there are at most $k^\ell$
-reductions, even for composite $k$. There are at most $2^t$ choices
-of $I$ including all values of $\ell$. Since
-$2\ell+(t-\ell)\le2t$, summing over $\Delta\le H_0$ bounds the
-count by
-\[
-             2^t\,3^{st} k^s H_0^{2t+1}.
-\]
-Substitution from~\eqref{height} proves~\eqref{countbound}.
+Since $t\ge2$, substitution gives~\eqref{countbound}.
 \end{proof}
 
 \phead{6}{Weight at each rank}
@@ -368,27 +372,22 @@ over all $\mathbf u$ and all $d$-row matrices of rational rank $s$.
 No equations involving $\mathbf x$ are imposed in $T_s$.
 
 \begin{cor}\label{rank}
-For $d\ge6t$ and $1\le s\le t$,
-\begin{align}
- T_s&\le k^s \exp\!\big(O(E_s)\big)
-           \left(C^{s+1}(1+t-s)^{-1/8}\right)^d,\label{rawrank}\\
- E_s&=t^2+st\log(2t)+t\log(1+\log k)+t\log d .\notag
-\end{align}
+For $d=6t$ and $1\le s\le t$,
+\begin{equation}\label{rawrank}
+ T_s\le k^s \exp(50t^2)(1+\log k)^{t+2}.
+\end{equation}
 \end{cor}
 
 \begin{proof}
-Put $p=d-s\ge5t$ and use Lemmas~\ref{mass} and~\ref{count} to get
-\begin{align*}
- \sum_{\mathbf u}M_s(\mathbf u)^p
- &=\int_0^{L_s}p\eta^{p-1}
-           \#\{\mathbf u:M_s(\mathbf u)\ge\eta\}\,d\eta\\
- &\le k^s\exp\!\big(O(E_s)\big)
-       \frac{p}{p-2t-1}L_s^{p-2t-1}.
-\end{align*}
-The fraction is at most $2$. The choice of the $s$ basis rows in
-Lemma~\ref{moment} costs at most $\binom ds C^{ts}$. Replacing the
-last power of $L_s$ by $L_s^d$ costs at most $(1+t)^{(s+2t+1)/8}$.
-Both costs are absorbed by $\exp(O(E_s))$.
+For fixed $c$ the $s$ pivot coordinates in any $s$-dimensional
+subspace determine a row. Their weights sum to at most $10^s$
+by~\eqref{phi}, and other factors are at most one. Thus
+$M_s(\mathbf u)\le10^s$. For $p=d-s\ge5t$, integrate
+Lemma~\ref{count} against $p\eta^{p-1}$ from $0$ to $10^s$. This
+bounds $\sum_{\mathbf u}M_s(\mathbf u)^p$ by
+$2k^s e^{30t^2}(1+\log k)^{t+2}10^{sp}$ since
+$p/(p-t-2)\le2$. Multiply by $\binom ds10^{ts}$ as in
+Lemma~\ref{moment} and use $ts+sp\le6t^2$.
 \end{proof}
 
 \newpage
@@ -397,10 +396,10 @@ Both costs are absorbed by $\exp(O(E_s))$.
 
 For the rest of the proof set
 \[
-  L=\log k,\qquad H=\log L,\qquad X_0=\sqrt{LH}.
+  L=\log k,\qquad X_0=\sqrt L.
 \]
-Fix constants $0<c_0<c_1$ and $A_0>0$. Take any even $t$ with
-$c_0\sqrt{L/H}\le t\le c_1\sqrt{L/H}$, and put
+Fix constants $0<c_0<1/10$ and $A_0>0$. Take any even $t$ with
+$c_0 X_0\le t\le X_0/10$, and put
 \[
  d=6t,\qquad E=\lceil300(A_0+1)\rceil.
 \]
@@ -460,7 +459,7 @@ are independent, and
 \begin{equation}\label{weight}
                 W_*(x)\le 4^d(4M/q)^E\le \exp(O(X_0)).
 \end{equation}
-Constants from here through Section~8 may depend on $c_0,c_1,A_0$.
+Constants from here through Section~8 may depend on $c_0,A_0$.
 
 \textbf{Fourier weights.}
 Set $P(x)=W_*(x)$ and $D_b(x)=W_*(x)(k\ind_{\{f_*(x)=b\}}-1)$,
@@ -511,15 +510,15 @@ For large $k$,
 For every coordinate, summing $\Phi(v/M)$ over all $v\in\Z$ costs
 at most $CM$ by~\eqref{phi}, splitting into classes modulo $M$.
 If a row must lie in a fixed $s$-dimensional subspace, the pivot
-argument of Lemma~\ref{mass} bounds its mass by $(CM)^s$ before
+argument of Corollary~\ref{rank} bounds its mass by $(CM)^s$ before
 using any saving in $\kappa$.
 
 For $D_b$ first fix the rank $j\in[1,s]$ of the $d$ original rows.
 By Corollary~\ref{rank},
 \[
- T_j\le k^j\exp\!\big(O(t^2+jX_0)\big).
+ T_j\le k^j\exp(50t^2)(1+L)^{t+2}\le k^{j+1}.
 \]
-Here $t\log(2t)+t\log(1+\log k)=O(X_0)$ and $d=6t$.
+Here $50t^2\le L/2$ and $(t+2)\log(1+L)=o(L)$.
 Every one of the $Et$ factors of $\kappa$ saves $q^{-1/3}$ by
 \eqref{small}. Choose $s-j$ colour rows extending the original
 span to rank $s$. Sum those rows freely and restrict the others
@@ -528,7 +527,7 @@ to the resulting span. Thus
  U_s\le q^{-Et/3}\sum_{j=1}^s
          T_j \binom E{s-j}(CM)^{t(s-j)+Es}.
 \]
-Since $t^2=o(L)$, the factor $\exp(O(t^2))$ costs less than $k$.
+The factor $k$ in the bound on $T_j$ is absorbed in $q^{-Et/3}$.
 Use $k^{j+(s-j)/10}\le k^s$ and $E\log(CM)=O(X_0)$ to obtain
 \eqref{uweight}. Rank zero cannot occur since $\mathbf u$ has
 nonzero components.
@@ -549,29 +548,33 @@ and the weight equals one.
 \textbf{Simultaneous coverage.}
 We finish Theorem~\ref{main}. Fix $A_0=6$, for example, and
 truncate all lists to the same size $N\ge k\exp(BX_0)$.
-For each list $A$ put $P_A^*=\sum_{x\in A}P(x)$ and
-$Q_{A,b}^*=\sum_{x\in A}D_b(x)$. By independence at distinct
+For each $A=A_i$ and $g=0$ or $g=b_i$, put
+$P_A^*=\sum_{x\in A}P(x)$ and
+$Q_{A,b,g}^*=\sum_{x\in A}D_{b+g(x)}(x)$. By independence at distinct
 inputs and~\eqref{weight},
 \[
  \pp(P_A^*<N/2)\le 4\exp(O(X_0))/N.
 \]
-Integration in the independent slopes of all $d+E$ rows gives,
-as in Lemma~\ref{moment},
+The targets $b+g(x)$ affect only the character phases, which
+have absolute value one. Thus the rank bounds hold uniformly in
+these targets. Integration in the independent slopes of all $d+E$
+rows gives, as in Lemma~\ref{moment},
 \[
- \frac{\E|Q_{A,b}^*|^t}{N^t}
+ \frac{\E|Q_{A,b,g}^*|^t}{N^t}
  \le\sum_{s=1}^t N^{-s}U_s
  \le k^{-A_0}\sum_{s=1}^t (k/N)^s\exp(O(sX_0)).
 \]
 For sufficiently large fixed $B$ the last sum is at most one.
 Markov's inequality costs $4^t=k^{o(1)}$ at threshold $N/4$.
-A union bound over the $k$ lists and $k^2$ list-label pairs
+A union bound over the $k$ lists and $2k^2$ triples $(i,b,g)$
 makes both requirements simultaneous with probability $1-o(1)$.
-On this event each label in each list has total weight at least
+On this event each value of $f_*(x)-g(x)$ in each list has
+weight at least
 $N/(4k)$, proving both assertions of Theorem~\ref{main}.
 
 More generally, for fixed $a>0$, take $A_0=a+4$ and increase $B$
 accordingly. Conditional on all $P_A^*\ge N/2$, which holds with
-probability $1-o(1)$, the probability that some list-label pair
+probability $1-o(1)$, the probability that some triple
 has total weight below $N/(4k)$ is at most $k^{-a}$ for large $k$.
 
 \newpage
@@ -687,7 +690,7 @@ quadratic. The Chinese remainder theorem identifies the product
 group with $C_{p(p-1)}$. Apply Theorem~\ref{free} with $h=2$.
 \end{proof}
 
-For example $k=31$ and $p=61$ give $\SN_2(31)\le15\,650$.
+Section~11 improves the constant for Sidon representatives.
 The bound applies to completely different lists. When all lists
 coincide, the problem reduces to finding a large Sidon subset,
 as in~\cite{kss,affine}.
@@ -705,20 +708,108 @@ of sums persist under the linear form.
 Can one obtain an upper bound $k(\log k)^{O(1)}$ for the simultaneous
 coverage problem in Theorem~\ref{main}?
 The colour shifts save a factor $q^{Et/3}$ in the moment bound.
-The restrictions on $t$ here arise from the cost of specifying the
-rational subspaces and of summing the independent colour rows.
+The restrictions on $t$ here arise from the cost of counting the
+frequency vectors and of summing the independent colour rows.
 For Sidon representatives a different question remains.
-How small can the constant in~\eqref{finite} be made for arbitrary
+How small can the leading constant be made for arbitrary
 lists? Already identical intervals require
 $\SN_2(k)\ge (1-o(1))k^2$ by the classical Sidon bound~\cite{et}.
 
 \newpage
-\phead{11}{A finite formulation and verification}
+\phead{11}{A smaller constant for Sidon representatives}
+
+The sum of squares in the potential of Section~9 counts all
+ordered pairs in each cell. Removing the diagonal makes the
+integrality of the cell counts useful.
+
+\begin{thm}\label{thirteen}
+For $k\ge26$ and any prime $p$ satisfying $2(p-1)>5k$,
+\[
+                 \SN_2(k)\le\left\lceil26kp/5\right\rceil .
+\]
+Moreover, with $c_*=(15+\sqrt{33})/8$,
+\[
+ \boxed{\displaystyle
+ \limsup_{k\to\infty}\frac{\SN_2(k)}{k^2}
+ \le\frac{2c_*^4}{(4c_*-6)(c_*-1)} < 12.983 .}
+\]
+\end{thm}
+
+\begin{proof}
+Use Ruzsa's $q=p-1$ labels modulo $pq$ as in Section~10.
+Let $c>1$, $0<a<1$, $\mu=ck$ and suppose $N\ge2p\mu$.
+After the random projection of Theorem~\ref{free}, independently
+keep each hit with probability $2p\mu/N$. This makes the mean
+number of retained hits exactly $\mu$ per list. Continue to use
+$n_{ib}$ and $Y_i$ for the counts after thinning. We now put
+\[
+      H_i=a(Y_i-\mu)^2+\sum_{b\in J} n_{ib}(n_{ib}-1).
+\]
+Pairwise independence gives $\E H_i\le a\mu+\mu^2/q$. Thus
+\begin{equation}\label{eh}
+        \E\sum_i H_i<a\mu^2
+        \qquad\text{whenever}\qquad
+        q>\frac{ck}{a(c-1)}.
+\end{equation}
+
+As before, suppose $s$ lists together hit fewer than $s$ labels.
+For each of these lists we will show $sH_i\ge a\mu^2$.
+This is automatic when $s=1$. Otherwise set $d=s-1$ and $Y=Y_i$.
+By Cauchy--Schwarz,
+\[
+       H_i\ge a(Y-\mu)^2+Y^2/d-Y .
+\]
+The minimum of this quadratic over real $Y$ is
+\[
+             \frac{a\mu^2-d(a\mu+1/4)}{1+ad}.
+\]
+
+\newpage
+Consequently $sH_i\ge a\mu^2$ whenever
+\begin{equation}\label{smallset}
+         (1-a)\mu^2\ge s\big(\mu+1/(4a)\big).
+\end{equation}
+For large $s$ we use that $n(n-1)\ge4n-6$ for every integer $n$.
+Applying this to the at most $s-1$ occupied cells gives
+\begin{equation}\label{largeset}
+  sH_i\ge s\big(a(Y-\mu)^2+4Y-6(s-1)\big)
+      \ge s\big(4\mu-6s+6-4/a\big).
+\end{equation}
+
+\textbf{Finite bound.}
+Take $c=13/5$, $a=13/20$. Condition~\eqref{eh} is $2q>5k$.
+If $s\le9k/10$, the left side of~\eqref{smallset} minus the right
+side is at least $13k^2/500-9k/26\ge0$.
+For $9k/10\le s\le k$, minimizing $s(4\mu-6s)$ at the endpoints
+gives from~\eqref{largeset}
+\[
+       sH_i\ge(22/5)k^2-2k/13\ge(2197/500)k^2=a\mu^2
+\]
+for $k\ge26$. Thus a projection with total cost below $a\mu^2$
+satisfies Hall's condition. This proves the finite bound.
+For $k=31$, $p=79$ gives $\SN_2(31)\le12\,735$.
+
+\textbf{Asymptotic bound.}
+Set $c=c_*$ and take any fixed $a$ slightly below $(4c-6)/c^2$.
+Since $2.59<c<2.60$, one has $(1-a)c>9/10$.
+Thus~\eqref{smallset} holds for $s\le9k/10$ for large $k$.
+For $s\ge9k/10$, the smaller endpoint value of $s(4\mu-6s)$
+is $(4c-6)k^2$. Since $4c-6>ac^2$,~\eqref{largeset} suffices
+for all large $k$. Again Hall's condition holds for some outcome.
+
+By the prime number theorem we may take $q=p-1$ just above the
+threshold~\eqref{eh} with $q\sim ck/(a(c-1))$. Taking
+$N=\lceil2pck\rceil$ bounds the limsup by $2c^2/(a(c-1))$.
+Letting $a$ increase to $(4c-6)/c^2$ proves the claim.
+\end{proof}
+
+\newpage
+\phead{12}{A finite formulation and verification}
 
 The Lean~4 file \texttt{FreimanLists.lean} proves that the integer
 points of a rational subspace of dimension at most $s$ have at most
-$k^s$ reductions modulo $k$. This is the last algebraic step in
-Lemma~\ref{count}. The proof works for every positive modulus.
+$k^s$ reductions modulo $k$. The proof works for every positive modulus. The related reduction
+modulo $2R$ in Lemma~\ref{count} is justified in the paper.
 
 \textbf{A count using bounded defects.}
 There is also a finite version of the counting argument which
@@ -757,13 +848,28 @@ All entries lie below $\ell/2$, so pair sums lift without wraparound.
 The strict inequality in~\eqref{criterion} absorbs the rounding error.
 
 \newpage
+\textbf{Sharpened finite bound.}
+The independent file \texttt{Bound.lean} verifies the finite
+statement of Theorem~\ref{thirteen}. It scales $H_i$ by $500$
+and uses the same centre $13k/5$ as in the proof. Instead of
+random thinning it takes equal cells of width
+$\lfloor13k\ell/(5Nq)\rfloor$, with a sufficiently large auxiliary
+prime $\ell$. The actual mean is at most $13k/5$ and differs from
+that centre by at most $1/5$. The resulting increase in the scaled
+second moment per list is at most $13$. The strict inequality
+$2q>5k$ for integers absorbs this error, since
+\[
+         13q+3380k^2<1352kq.
+\]
+The file checks the instance $k=31$, $p=79$, $N=12\,735$.
+
 \textbf{Numerical checks.}
 The program \texttt{exact.py} checks the second and fourth moments
 of the uncoloured projection on a finite circle of order $8k$ for
 $k=3,4,6$. It compares direct enumeration with a Fourier expansion
 using exact integer arithmetic in a cyclotomic ring. In this test,
 orthogonality gives congruences modulo $8k$. Lemma~\ref{moment}
-uses continuous circles. The geometric and analytic estimates,
+uses continuous circles. The growth and Fourier estimates,
 the results for $h>2$ and the asymptotic deductions have paper proofs.
 
 \begingroup\small

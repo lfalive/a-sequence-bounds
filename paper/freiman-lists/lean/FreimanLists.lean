@@ -130,7 +130,7 @@ lemma encode (A : Finset (QVec t)) (zero : 0 ∈ A)
       (e.injective.extend_apply g (fun _ => ⟨0,zero⟩) ⟨x,hx⟩)⟩
   exact Submodule.span_mono h (hspan (Set.mem_range_self a))
 
-/-- Finite bounded-defect count in Section 11.
+/-- Finite bounded-defect count in Section 12.
     The defect equations are needed only for translation by one. -/
 theorem exceptional_bound (A : Finset (QVec t)) (zero : 0 ∈ A)
     (U : Finset (CVec t k))

@@ -19,7 +19,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 ## Results and scope
 
 - **Fourth moments on sifted sets.** Under a logarithmic sieve-dimension bound, the sum of cubed forbidden densities characterizes uniform fourth-moment estimates over all placements. For fixed forbidden sets the criterion uses local additive energies. Lean verifies finite parts of the sieve and spectral estimates.
-- **Freiman homomorphisms with prescribed lists.** A single partial map takes all $k$ labels on each of $k$ lists of size $k\exp(O(\sqrt{\log k\log\log k}))$. Free labels give Sidon representatives from lists of size $(16+o(1))k^2$ and a sharp exponent for higher sums. Lean verifies the finite counting and Sidon criteria.
+- **Freiman homomorphisms with prescribed lists.** One partial map takes all $k$ labels on each of $k$ lists of size $k\exp(O(\sqrt{\log k}))$, even after prescribed offsets. Free labels give Sidon representatives with asymptotic constant below 12.983. Lean verifies a finite bound with limiting constant 13.
 - **Sidon erasures.** A common family of Sidon sets must hit every prime pair for several targets. Outside a single exceptional set we obtain a joint lower bound, a stronger estimate for congruent targets, and a version for partial erasures. The finite weighted inequality is formalized.
 - **Cyclic images** · A subset mapping bijectively onto the cyclic group of order $k$ while preserving two-term equalities exists in any set of $24k(\log_5 k)^{\log_2 3}$ or more integers for $k\ge5$. The paper proves a lower bound of order $k\log k$. Lean verifies the finite upper bound, including 747 candidates for $k=31$.
 - **Sidon subsets** · Random affine maps give every set of $n$ integers a Sidon subset of size at least $(2/(3\sqrt{3})+o(1))\sqrt{n}$. Lean verifies the finite inequality for every auxiliary prime. The paper gives the asymptotic and bounded-representation extensions.
@@ -40,6 +40,7 @@ lake build
 lake env lean paper/sifted-fourth/checks/Check.lean
 python paper/sifted-fourth/checks/exact.py
 lake env lean paper/freiman-lists/checks/Check.lean
+lake env lean paper/freiman-lists/checks/Bound.lean
 python paper/freiman-lists/checks/exact.py
 lake env lean paper/sidon-erasures/checks/Check.lean
 python paper/sidon-erasures/checks/exact.py
@@ -63,7 +64,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 ## 中文索引
 
 - [筛集上傅里叶四次矩的立方和判据](paper/sifted-fourth/README.zh.md) · 在对数加权筛维数有界时，任意放置禁类的统一四次矩估计等价于禁类比例的立方和有界。固定放置时，判据改用局部加法能量。
-- [带指定候选集的 Freiman 同态](paper/freiman-lists/README.zh.md) · 每张表有 $k\exp(O(\sqrt{\log k\log\log k}))$ 个整数时，同一个局部 Freiman 映射能在每张表上取遍全部余数。若标号可自由选择，每表 $(16+o(1))k^2$ 个元素就能选出 Sidon 代表元。
+- [带指定候选集的 Freiman 同态](paper/freiman-lists/README.zh.md) · 每表有 $k\exp(O(\sqrt{\log k}))$ 个整数，同一映射就能在每表取遍全部标号，还能为各元素指定偏移。自由分配标号时，Sidon 代表元的渐近上界常数小于 12.983。模数选取对应常数 13 的有限界已用 Lean 证明。
 - [多个素数配对图的 Sidon 集删除问题](paper/sidon-erasures/README.zh.md) · 给多个偶数同时删除素数分拆，按允许的余数集合重叠程度估计删除所需的 Sidon 集数。允许少量例外偶数。
 - [把整数集的一个子集映满循环群](paper/cyclic-representatives/README.zh.md) · 对每个循环标号都选出一个代表，并保持二项和等式。模 31 时，747 个互异整数就够。
 - [用随机仿射映射从任意集合选出 Sidon 子集](paper/sidon-subsets/README.zh.md) · 任意整数集的渐近下界常数达到 $2/(3\sqrt 3)$。有限不等式已用 Lean 验证。
