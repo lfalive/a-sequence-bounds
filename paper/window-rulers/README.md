@@ -1,8 +1,8 @@
 # Simultaneous Sidon selections on overlapping intervals
 
-lfalive · 19 December 2026 · Research preprint · v2
+lfalive · Research preprint · First posted 19 December 2026 · Revised 20 December 2026 (v3)
 
-[Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff) · [First version](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf)
+[Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff) · [First version](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf) · [Second version](https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf)
 
 Choose $x_i$ from a prescribed integer list at each positive integer $i$. On every interval of $k$ consecutive rows, we want **all $2k$ entries** $x_i,2i-x_i$ to form one Sidon sequence. Every sum must identify its unordered pair of positions, even if the two terms come from different columns or a position is used twice. The same choices must work on all overlaps.
 
@@ -27,6 +27,20 @@ Adjacent blocks share affine projections. At a transition, one prime-square comp
 
 Section 8 gives a second-moment proof at the scale $k^{5/2+1/h}$ for fixed $h\ge2$ and **separate columns**. Section 9 proves the joint conclusion for logarithmic windows of prime pairs on a tail at positions with enough representations. Auxiliary pairs protect the sums of rows to be filled later. The required pointwise lower bound on prime representations remains open.
 
+## Extending prescribed entries
+
+[Theorem 6, Sections 10–15](paper.pdf#page=12) treats **separate columns**. Let the test sets be arbitrary subsets of intervals of $k$ consecutive rows. Suppose that every such interval has at most $b$ prescribed rows, $1\le b\le k$. Keep the same local hypotheses on the centres. For a fixed nonempty finite set of integers $T$, the prescribed entries must be Sidon in each column on the prescribed part of each test set. Each free row contributes $x_i+t u_i$ in column $t\in T$, using the same $x_i$ in all columns.
+
+For all sufficiently large $k$, the following number of candidates per free row suffices, with $C$ depending on $M,T$.
+
+$$
+\left\lceil k^2 b\max\{1,(b^2/k)^{1/3}\}\exp(C\sqrt{\log k})\right\rceil
+$$
+
+For $u_i=i$ and $T=\{-1,1\}$, negating one column gives the pair $i+x_i,i-x_i$. The cost is linear in $b$ for $b\le\sqrt k$ up to rounding, and subcubic for $b\le k^{4/5-\varepsilon}$ with any fixed $\varepsilon>0$. No claim of sharpness in $b$ is made. Fixed entries can already create a collision between mixed sums.
+
+The projection includes a random coefficient of the row label. We count pairs of conflicts incident to a common label. When the two discrepancies are dependent, a second random unit and a sum of greatest common divisors control their joint probability. The resulting graph admits successive deletions of vertices of small degree. Restoring the vertices in reverse order gives the choices.
+
 ## Verification
 
 | Item | Scope |
@@ -35,16 +49,20 @@ Section 8 gives a second-moment proof at the scale $k^{5/2+1/h}$ for fixed $h\ge
 | [WindowRulers](lean/WindowRulers.lean) and [reader's check](checks/Check.lean) | Ordinary pair recovery, finite repair for separate columns, distinct absolute distances |
 | [Signed checks](checks/joint.py) | 1,913,571 rounding comparisons, 31,944 transitions, 108,192 short-window and 5,148 compressed-label pair recoveries, 8,844 insertion tests with a pending target |
 | [First-version checks](checks/exact.py) | Finite scalar, rounding, transition and repair tests for the columnwise construction |
-| Paper proofs | Fourier estimates, probability bounds, infinite selection, compressed label construction and prime application |
+| [WindowPatchLift](lean/WindowPatchLift.lean), [WindowPatchSum](lean/WindowPatchSum.lean) and [17 axiom checks](checks/CheckPatches.lean) | Greatest common divisor sum at a fixed coprime ratio, degree and list bounds for two columns with distinct labels on each edge under the specified graph hypotheses |
+| [Prescribed entries](checks/patches.py) | 26,565 forbidden entries, 13,824 transition identities, 190,080 exact interval intersections across 52 coprime ratios and 248,832 graph and multiplicity profiles |
+| Paper proofs | Fourier and probability estimates, infinite selection, compressed label construction, prime application, summation over ratios and the general extension to several columns |
 
 From the repository root with the pinned Mathlib cache available, run
 
 ```sh
-lake build WindowRulers JointWindows
+lake build WindowRulers JointWindows WindowPatchLift WindowPatchSum
 lake env lean paper/window-rulers/checks/Check.lean
 lake env lean paper/window-rulers/checks/CheckJoint.lean
+lake env lean paper/window-rulers/checks/CheckPatches.lean
 python paper/window-rulers/checks/exact.py
 python paper/window-rulers/checks/joint.py
+python paper/window-rulers/checks/patches.py
 tectonic paper/window-rulers/paper.tex
 ```
 

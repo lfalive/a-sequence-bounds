@@ -32,7 +32,7 @@
 \begin{document}
 {\LARGE\bfseries\color{ink}Simultaneous Sidon selections\\[3pt]on overlapping intervals\par}
 \medskip
-{\large lfalive}\hfill{\small First posted and revised 19 December 2026 (v2)}
+{\large lfalive}\hfill{\small First posted 19 December 2026 \enspace / \enspace Revised 20 December 2026 (v3)}
 \medskip
 
 \textbf{Abstract.}
@@ -46,6 +46,9 @@ projection to exclude unbalanced signed sums, then use parity
 and a quadratic label to recover a pair with its signs.
 For a single interval one may replace the diameter condition
 on the centres $U$ by $|U+U-U-U|=O(k)$.
+We also give an extension theorem for separate columns with
+at most $b$ prescribed rows per window. The sufficient list size
+is linear in $b$ up to $b=\sqrt k$.
 
 \phead{1}{The selection problem}
 
@@ -98,9 +101,9 @@ nonempty $T\subset\mathbb Z$. Choose $c\in\mathbb Z$ with
 $0\notin B=c+T$ and apply Theorem~\ref{main} to the lists of
 $y_i=x_i-cu_i$. For $a=c+t$ the positive entries are $x_i+t u_i$.
 Thus each of these columns is Sidon on every interval.
-For two separate columns with a prescribed row sum, extending
-already fixed choices can cost a cubic number of exclusions
-\cite{paired}. Here all rows are chosen together.
+Section~10 treats separate columns with some entries prescribed
+in advance. In that problem a single row can cost a cubic number
+of exclusions \cite{paired}.
 
 \textbf{A quadratic lower bound.}
 Take $B=\{1\}$, $u_i=i$ and $N$ consecutive integers as close to
@@ -692,7 +695,495 @@ The almost-all estimate supplies separating runs but leaves
 \eqref{primebound} open pointwise. The lower bound for arbitrary lists
 need not hold for these particular sets of primes.
 
-\phead{10}{Verification and scope}
+\newpage
+\phead{10}{Extending prescribed entries in separate columns}
+
+A few rows may have to be chosen before the others. In this
+setting we allow collisions between columns. The two fixed rows
+in Section~1 already show why a conclusion about all mixed sums
+would require additional hypotheses.
+
+\begin{thm}\label{patch}
+Keep the centres and the interval hypotheses of
+Theorem~\ref{main}. Fix a nonempty finite $T\subset\mathbb Z$.
+Let $\mathcal W$ be any family of sets of rows, each contained
+in an interval of $k$ consecutive rows. Choose an integer $1\le b\le k$.
+Suppose every interval of $k$ consecutive rows contains at most
+$b$ prescribed rows.
+In column $t\in T$ let the entries be
+\[
+ v_{i,t}=
+ \begin{cases}
+   w_{i,t} &\text{on prescribed rows},\\
+   x_i+t u_i &\text{on free rows}.
+ \end{cases}
+\]
+The integers $w_{i,t}$ are arbitrary, subject only to being Sidon
+on the prescribed part of each $W\in\mathcal W$ in each column.
+There is a constant $C=C_{M,T}$ such that for all sufficiently
+large $k$, lists of at least
+\begin{equation}\label{patchN}
+ N=\left\lceil k^2 b\max\{1,(b^2/k)^{1/3}\}
+                     \exp(C\sqrt{\log k})\right\rceil
+\end{equation}
+distinct integers in each free row suffice to choose $x_i$ so
+that each column is Sidon on every $W\in\mathcal W$.
+\end{thm}
+
+For instance, take $u_i=i$, $T=\{-1,1\}$ and negate the first
+column. This extends any prescribed pairs $i+x_i,i-x_i$ whose
+two columns are separately Sidon on the prescribed parts.
+Repetitions of a summand are allowed in each column.
+One may leave gaps between constrained rows by using no tests
+on the other rows.
+
+For $b\le\sqrt k$ the bound grows linearly in $b$ up to rounding.
+For $b\le k^{4/5-\eps}$ with fixed $\eps>0$ it is $o(k^3)$.
+A direct greedy bound $O_T(k^3)$ is available throughout, by
+counting triples of entries within distance less than $k$ of the
+row being filled.
+
+\textbf{Two lower bounds.}
+Even with no prescribed rows the worst case needs
+$k^2-O(k^{3/2})$ candidates. Translate the lists so that in a
+single column all free lists are the same interval and apply
+Section~2 with $s=k$.
+There is also an obstruction of order $b^3$. For $b\ge3$, on one window
+prescribe $d=\min(b,k-1)$ rows, using entries $4^i$ in each
+column on these rows. They are Sidon. In one column offer a
+free row exactly the entries
+\[
+             4^i+4^j-4^l,\qquad i<j,\quad l\notin\{i,j\},
+\]
+where all three rows are prescribed. This specifies its list
+by translation. All $3\binom d3$ entries are forbidden and are
+distinct, since a nonzero combination of powers of four with
+coefficients of absolute value at most two cannot vanish.
+For sharper one-step bounds with prescribed row sums see
+\cite{paired}.
+
+For one column even a list forming an interval can be obstructed
+at the cubic scale. By the preprint of Howe, Huffman, Kohlmeyer
+and Kruer \cite[Theorem~1.1]{maximal}, an interval of $n$ integers
+contains an inclusion-maximal Sidon set of size $O(n^{1/3})$.
+Take $n=\lfloor c d^3\rfloor$ with $c$ sufficiently small and
+$d$ large. Prescribe such a set using at most $d$ rows and offer
+the full interval in a free row. Repeated entries are forbidden,
+and maximality excludes every remaining option.
+
+\phead{11}{Equations near two adjacent blocks}
+
+Use the blocks and edges of Section~3. We first work on a finite
+prefix of blocks. A prescribed row outside the prefix is ignored
+along with any test using it. All statements apply to the tests
+wholly within the prefix.
+
+Take an integer $\ell$ with $3Mk<\ell\le 3Mk+1$ and a prime
+$2\ell<p<4\ell$. Put
+\[
+  r_i=1+(u_i\bmod\ell),\qquad z(r)=r^2\bmod 2p
+\]
+with least nonnegative residues. On the two blocks of any edge
+the centres have diameter at most $3Mk$. Indeed, one can travel
+between two positions in at most three steps of length at most
+$k-1$. Hence $u_i-r_i$ takes at most two values there. The
+labels $r_i$ are distinct within any test and occur at most twice
+on an edge, once in each block.
+
+\textbf{Cancel common positions.}
+Consider a nontrivial equality of two pair sums in one column
+on a test set $W$. Cancel any position appearing on both sides.
+If no free position remains it contradicts the hypothesis on
+the prescribed entries. If just one distinct free position
+remains, its coefficient is nonzero. Given this position and the
+column, at most $O((b+1)^3)$ possible equations arise, since
+at most $2b$ prescribed rows lie within distance less than $k$.
+Delete the excluded candidates in advance. The cost is $o(N)$
+uniformly in $b$, since $b^3\le k^2 b$. Start with exactly
+$N$ candidates before the deletion.
+
+For each remaining equality let $\epsilon_\nu=1$ on the left
+and $-1$ on the right. Sum over the free occurrences, with
+multiplicity, to obtain
+\[
+    \sum_\nu\epsilon_\nu x_{i_\nu}=d,\qquad
+    U=\sum_\nu\epsilon_\nu r_{i_\nu},\qquad
+    h=\sum_\nu\epsilon_\nu .
+\]
+The vector $(d,U,h)$ includes the effects of the prescribed
+entries in $d$. There are three cases.
+\begin{enumerate}
+\item With no prescribed occurrence there are $O(k)$ vectors per
+edge. Indeed $d=-t\sum_\nu\epsilon_\nu u_{i_\nu}$ and for each
+$U$ the two possible lifts $u_i-r_i$ give only constantly many
+choices. An equality of single entries may be padded by the
+same free entry on each side.
+\item One prescribed and three free occurrences give $O(kb)$
+vectors and $h$ is odd. Use the same count after fixing the
+prescribed occurrence and its sign.
+\item With two prescribed occurrences we have two distinct free
+rows. In either ordering of these rows, normalize the first
+coefficient to one. Then
+\begin{equation}\label{binary}
+ x_i+s x_j=d=c-tU,\qquad U=r_i+s r_j,\qquad
+ h=1+s,\qquad s\in\{-1,1\}.
+\end{equation}
+Here $U\ne0$. For fixed $t,s$ there are $O(b^2)$ possibilities
+for $c$. They are signed sums of two prescribed entries with
+the correction $-t((u_i-r_i)+s(u_j-r_j))$.
+In particular the case $c=0$ uses only $O(k)$ vectors.
+\end{enumerate}
+
+We will test \eqref{binary} on \emph{every} edge containing the
+two free rows. Include prescribed entries from one additional
+block on either side. This enlarged region contains all prescribed
+rows in any test involving the pair, and has at most $4b$ prescribed
+rows. The bounds above are unchanged. All constants in the proof
+may depend on $M,T$.
+
+\phead{12}{A row coordinate and a random unit}
+
+Write $X=\sqrt{\log k}$. In the proof of Theorem~\ref{patch} we
+use $K$ for positive factors bounded by $\exp(O(X))$.
+Their values can change from one estimate to the next.
+The implied constants are independent of $b,C_0,C$.
+We first choose $C_0$, then $C$, and finally the lower threshold
+on $k$.
+
+Choose $Q$ as in Section~3. Use additional distinct primes from
+the same interval, disjoint from those of $Q$, until their
+product $R$ first reaches or exceeds $b$. Take $R=1$ if $b=1$. Thus
+\[
+  b\le R\le b\exp(2X),\quad D=QR,\quad m=Q^2R,\quad
+  2\log k\le\log m\le4\log k .
+\]
+The number of prime factors of $D$ is $O(X)$. The components of
+$m$ are $q^2$ for primes $q\mid Q$ and $q$ for primes $q\mid R$.
+Use the additive injection
+$\lambda:\mathbb Z/Q\mathbb Z\to\mathbb Z/m\mathbb Z$ given by
+\[
+ \lambda(v)\equiv qv\pmod{q^2}\quad(q\mid Q),\qquad
+ \lambda(v)\equiv0\pmod q\quad(q\mid R).
+\]
+Its image consists of the zero class modulo $D$.
+
+Each edge has a uniform unit $A$ modulo $Q$ independent of its
+projection. Prescribe
+\begin{equation}\label{patchtarget}
+             F(x_i,r_i)=\lambda(Az(r_i))\pmod m
+\end{equation}
+for every free row on the edge. In each main coordinate replace
+the affine map of Section~4 by
+\[
+                  Y(x,r)=\alpha x+\delta r+\beta
+\]
+with three independent uniform circle variables. The unit of the
+coordinate is independent of them. The colour coordinates are
+unchanged and use $x$ only. Set
+$s_0=2\lfloor\sqrt{\log m}/40\rfloor$, using $6s_0+1$ main and
+$1201$ colour coordinates as in Section~4, including the extra
+coordinate of each kind.
+
+\textbf{Transitions.}
+Use the same cycle, with a step for each component of $m$ in
+each main coordinate. When switching a $q^2$ component in the
+\emph{first} main coordinate, redraw $A\bmod q$ independently,
+leaving the other components of $A$ unchanged. This keeps the
+unit uniform on each edge and renews all its components once
+per cycle.
+
+Fix a free row. Condition on the two target units and the units
+of the old and new versions in a main transition. Require the
+old contribution at the changing component to be zero and
+the new one to be the new target minus the old target there.
+At all other components the prescriptions agree. Use the other
+filter conditions of Section~7 unchanged, including the colour
+transition when no part of $A$ changes.
+
+\textbf{Many survivors.}
+On this row $\delta r_i+\beta$ is a uniform intercept independent
+of the slope. Consequently the two-input independence of the
+filters in Section~7 still holds. The changed residue in the new
+filter has the same probability as zero. The inverse retention
+probability is at most $K$, since every component is at most
+$\exp(3X)$ and the colour modulus is $\exp(O(X))$. Except with
+probability at most $K/N$, the number $n$ remaining is at least $N/K$.
+
+Reveal the versions and extra coordinates used in the filters.
+The $6s_0$ other main and $1200$ other colour coordinates are
+independent of this information. After subtracting the revealed
+contributions, the two prescriptions agree for each retained
+input. The proof of Lemma~\ref{hit} applies with the new $m$,
+since $s_0/\sqrt{\log m}\to1/20$ in the range of
+\cite[Proposition~6]{lists}. For $n\ge m\exp(C_1X)$ it gives
+weight at least $n/(4m)$ except with probability at most
+$K/m$, and each successful input has weight at most $K$.
+Thus the retained list satisfying both maps has size at least
+$N/(Km)$ except with probability at most $K/N+K/m$.
+Write
+\[
+          \rho=\left\lceil\max\{1,(b^2/k)^{1/3}\}\right\rceil .
+\]
+Once $C_0$ is fixed, choose $C$ large enough that the condition
+on $n$ holds and that $N/(Km)>32|T|^2\rho$. This is possible
+by \eqref{prod} and $R\le b\exp(2X)$.
+The failure probability for a whole block is at most $K/k$.
+
+\phead{13}{Projection tests and pairs of conflicts}
+
+All probability estimates below are unconditional on list
+retention. We use necessary conditions for the equations of
+Section~11, with no union bound over entries in a list.
+
+\textbf{Testing one vector.}
+Fix the edge and the signs of the free occurrences. Leave the
+three circle parameters of one complete main coordinate unrevealed,
+but reveal its unit $c_*$ and the other projection data.
+As in Section~5, the contribution from the other coordinates
+to the signed sum of projected values lies in a set of at most
+$K$ residues, determined by the revealed data and $(d,U,h)$.
+Indeed the signed rounded sum for each other main version has
+at most two possibilities, and we can allow all combinations
+of at most four colours per colour coordinate.
+The rounded sum in the remaining coordinate is within distance
+strictly less than one of
+\[
+               m(\alpha d+\delta U+\beta h)\pmod m .
+\]
+If $(d,U,h)\ne0$ the circle value is uniform. Since $c_*$ is a
+unit, the probability of meeting a prescribed residue of the full
+signed sum is at most $K/D$ modulo $D$, or $K/m$ modulo $m$.
+We may reveal $A$ if needed to specify the residue.
+
+Modulo $D$ the necessary residue is always zero. Use this test
+for cases 1 and 2 in Section~11 and for \eqref{binary} with
+$c=0$. For all nonzero vectors together the failure probability
+per edge is at most
+\begin{equation}\label{singlecost}
+                            Kkb/D .
+\end{equation}
+A zero vector can occur only in case 1. Here the signed sum
+of projected values vanishes modulo $m$ by exact rounding
+in each main version and cancellation of colour shifts as in
+Section~5. By \eqref{patchtarget} the signed sum of square labels
+vanishes modulo $Q$, hence in the integers since its absolute
+value is below $4p<Q$. The two pairs have equal sums of $r$-values
+by $U=0$ and equal sums of squares modulo $p$. The labels of the
+two pairs therefore coincide up to order, and so do the rows
+in the test set.
+
+\textbf{The remaining equations.}
+For each edge and column form a simple graph on the distinct
+labels of its free rows. Join two distinct labels if two retained
+entries in rows with those labels satisfy \eqref{binary} with
+$c\ne0$ for a test containing the two rows. It is enough that the
+two entries and the prescribed entries give that equality.
+Only the maps of this edge will be used to bound such events.
+We count ordered pairs of edges of this graph with a common
+central vertex and distinct other vertices. Different entries,
+even different rows with the same label, may witness the two
+equations at the central vertex. Orient both equations with this
+label first.
+
+If the vectors of the two equations are linearly independent
+over $\mathbb Q$, their two unrevealed circle values are independent
+and uniform. Indeed a rank-two integer matrix gives a surjection
+from the three-dimensional torus onto the two-dimensional torus
+by first solving over the reals. Haar probability pushes forward
+to Haar probability. Reveal $A$ and use \eqref{patchtarget}
+modulo $m$ for each equation. For fixed labels, signs and constants
+the probability is at most $K/m^2$. There are $O(k^3)$ label
+triples and $O(b^4)$ pairs of constants. Thus the expected count
+in this case is at most
+\begin{equation}\label{indcost}
+                      K k^3 b^4/m^2 .
+\end{equation}
+
+Also exclude the occurrence of two distinct constants $c$ for
+the same ordered label pair, column and sign $s$. The vectors
+are independent since $U\ne0$ and only $d$ changes. This costs
+at most $K k^2 b^4/m^2$ in probability on an edge.
+
+\phead{14}{Dependent discrepancies}
+
+Suppose two equations counted at the same central label have
+dependent vectors. Denote the three distinct labels by $r,r',r''$
+with $r$ central. Both signs in \eqref{binary} must be negative.
+Indeed, if both were positive then $h=2$ in both equations would
+force the same $U$, hence $r'=r''$. If just one were positive
+the two last coordinates $U,h$ would already give independence.
+
+Write
+\[
+ r-r'=ag,\qquad r-r''=fg,\qquad g>0,\quad \gcd(|a|,|f|)=1 .
+\]
+Interchange the two neighbours when needed so that $J=|a|\ge|f|$.
+This costs a factor of at most two. We have $af(f-a)\ne0$
+modulo $p$ because $a,f$ are distinct and nonzero,
+$J\le\ell$ and $p>2\ell$. The corresponding nonzero constants
+in \eqref{binary} satisfy $fc_1=ac_2$. Thus the two vectors
+are $a$ and $f$ times the same nonzero integer vector. Put
+\[
+ X_1=z(r)-z(r'),\quad X_2=z(r)-z(r''),\quad
+ H=fX_1-aX_2 .
+\]
+
+\textbf{A probability bound for one pair.}
+With the same unrevealed main coordinate as in Section~13, now
+also leave $A$ unrevealed. For the other projected contributions
+take a pair of residues $w_1,w_2$ from the sets in that section.
+These sets use no knowledge of $A$ or of which inputs survive.
+The two signed rounded sums $v_1,v_2$ in the remaining coordinate
+must satisfy
+\[
+   c_* v_j+w_j=\lambda(A X_j)\pmod m\qquad(j=1,2).
+\]
+They are within distance strictly less than one of $ma\theta$
+and $mf\theta$, respectively, modulo $m$, for the same
+uniform circle variable $\theta$ independent of $A$.
+
+The class $fv_1-av_2$ has a representative of absolute value
+strictly less than $2J$. Its residue modulo $D$ is already fixed
+by $c_*,w_1,w_2$. Since $D>4J$, there is at most one such
+representative. This specifies $\lambda(AH)$. Injectivity of
+$\lambda$ bounds the probability of compatibility in $A$ by
+$\gcd(|H|,Q)/\varphi(Q)$, where $\varphi$ denotes Euler's
+totient function.
+
+Fix a compatible $A$. Both $v_j$ are now determined modulo $m$.
+With fixed integer lifts, write
+\[
+ ma\theta=v_1+mn_1+e_1,\qquad mf\theta=v_2+mn_2+e_2,
+ \qquad |e_1|,|e_2|<1 .
+\]
+Then $fn_1-an_2$ has only one possible value, since $m>4J$.
+By coprimality, two solutions for $(n_1,n_2)$ differ by an
+integer multiple of $(a,f)$. Changing the lift of $\theta$ by
+an integer therefore reduces to one fixed pair of integers.
+The first constraint alone then has length $2/(mJ)$.
+Including the choices of $w_1,w_2$, the probability is at most
+\begin{equation}\label{dep}
+                \frac{K\gcd(|H|,Q)}{mJ\varphi(Q)} .
+\end{equation}
+
+\textbf{Sum over label triples at a fixed ratio.}
+We claim that
+\begin{equation}\label{gcd}
+   \sum_{g,r}\gcd(|H|,Q)\le 80p^2\tau(Q),
+\end{equation}
+where $\tau$ counts positive divisors. Sum over all the possible
+label triples for this $(a,f)$, uniquely indexed by $g,r$.
+Indeed,
+\[
+       H\equiv af(f-a)g^2\not\equiv0\pmod p .
+\]
+For each integer $H$ there are at most two values of $g$ since
+$1\le g\le\ell<p$. The relation $fX_1-aX_2=H$ specifies $X_1$
+modulo $J$, so $|X_1|<2p$ leaves at most $4p/J+1$ choices.
+For each such choice the congruence
+\[
+                 X_1\equiv ag(2r-ag)\pmod p
+\]
+determines $r$. Thus each fixed $|H|$ occurs at most
+$4(4p/J+1)$ times. Group the terms by $d=\gcd(|H|,Q)$.
+Since $0<|H|\le4pJ$, for each $d\mid Q$ the total contribution
+is at most
+\[
+              4(4p/J+1)(4pJ/d)d\le80p^2 .
+\]
+This proves \eqref{gcd}.
+
+\textbf{Sum over ratios.}
+Let $N_{a,f}$ count pairs of permitted nonzero constants with
+$fc_1=ac_2$, using the full set of constants for this edge and
+column. Each first constant determines the second, so
+$N_{a,f}=O(b^2)$. A pair of nonzero constants determines at most
+two coprime signed ratios, so $\sum_{a,f}N_{a,f}=O(b^4)$.
+At a given $J$ there are $O(J)$ ratios. Splitting at $J=b$ gives
+\[
+ \sum_{a,f}\frac{N_{a,f}}{J}
+       \ll \sum_{J\le b} b^2 + b^{-1}\sum_{a,f}N_{a,f}
+       \ll b^3 .
+\]
+Because $Q$ is a product of $O(X)$ distinct primes, both
+$\tau(Q)$ and $Q/\varphi(Q)$ are at most $K$. Combining
+\eqref{dep} and \eqref{gcd}, the expected count of dependent
+pairs in one graph is at most
+\begin{equation}\label{depcost}
+                      \frac{K k^2 b^3}{mQ}.
+\end{equation}
+
+\phead{15}{Completing the selection}
+
+For a graph on labels as in Section~13 let $d_v$ denote the degree
+of label $v$. From \eqref{indcost} and \eqref{depcost},
+\[
+ \mathbb E\sum_v d_v(d_v-1)
+ \le K\left(\frac{k^3 b^4}{m^2}+\frac{k^2b^3}{mQ}\right)
+ \le K e^{-3C_0X} b^2/k .
+\]
+Here $R\ge b$ and $Q\ge k e^{C_0X}$. Since $\rho^3\ge b^2/k$,
+Markov's inequality bounds the probability of exceeding $\rho^3$
+by $K e^{-3C_0X}$. To apply this estimate locally, one can use
+the upper count of pairs passing the necessary projection tests
+on that edge alone. These tests use the parameters
+of the edge and deterministic data only.
+
+At each block exclude a failure of list retention, a failure
+in \eqref{singlecost}, two constants for one ordered label
+pair with the same column and sign, or a count above $\rho^3$
+in any column, checking both incident edges. The total probability
+per block is at most
+\[
+ K\left(k^{-1} + kb/D + k^2 b^4/m^2 + e^{-3C_0X}\right)
+ \le e^{-X}
+\]
+for sufficiently large $C_0$, then sufficiently large $C$.
+We used $b\le k$. All projection variables and all components
+of $A$ are refreshed once in a cycle of length $O(\log k)$.
+The dependency degree is $O(\log k)$ as in Section~7. The local
+lemma therefore permits avoidance of all these events at once.
+
+\textbf{Returning from labels to rows.}
+Join free rows if some pair of retained entries would give
+a remaining conflict in some column. On each edge the graph
+induced on its two blocks is covered by the graphs on labels
+after replacing each label by its rows. Indeed, the two free
+rows belong to a common test and have distinct labels there.
+Every prescribed entry needed for the conflict lies in the
+enlarged region of Section~11. Each row met the projection
+target of this edge.
+
+In any induced subgraph on $v$ labels in one column the sum
+of degrees is at most $2\rho v$. For $v\le\rho$ this follows
+from simplicity. Otherwise use
+$\rho d\le\rho^2+d(d-1)$ for integers $d\ge0$ and sum,
+noting that the sum of $d(d-1)$ in the subgraph is at most
+$\rho^3\le v\rho^2$.
+
+Each label occurs at most twice. Thus for any subset of rows
+on an edge each ordered pair of adjacent labels gives at most
+four ordered pairs of rows. The degree sum on this subset is
+at most $8|T|\rho$ times its size. Each row belongs to two
+edges and every conflict belongs to at least one edge. Hence
+every nonempty induced subgraph of the row graph has a vertex
+of degree at most $16|T|\rho$.
+
+Delete such vertices successively and restore them in reverse
+order. Each chosen neighbour excludes at most $2|T|$ entries,
+since for each sign and column in \eqref{binary} at most one
+constant is possible on a common edge. The list size after
+retention exceeds $32|T|^2\rho$. This gives a choice at every
+step and proves Theorem~\ref{patch} for finite prefixes.
+For infinitely many rows take a stabilizing subsequence as in
+Section~7.
+
+When $u_i=i$, all labels on an edge are distinct. For the two
+columns with $T=\{-1,1\}$ the same proof gives degree at most
+$8\rho$ at deletion and requires only more than $32\rho$ entries
+after retention.
+
+\phead{16}{Verification and scope}
 
 Starting from $\Delta u=h=Sz=0$, \texttt{JointWindows.window}
 in Lean~4 proves parity and signed recovery for the labels of Section~3.
@@ -701,19 +1192,29 @@ handles row sums of either parity by doubling as in Section~2.
 The module \texttt{WindowRulers} verifies Lemma~\ref{repair},
 ordinary recovery for consecutive indices and distinct distances.
 
-The Fourier estimates, exclusion probabilities, infinite selection,
-choice of labels by random rounding on a single interval and prime
-application have paper proofs. The two exact check scripts test small
-instances, including signed pair recovery, changes of coordinates and
-the reservation of pending targets. They do not certify asymptotic
-thresholds.
+\texttt{WindowPatches.Scheme.gcd\_sum} verifies \eqref{gcd} under
+the fixed-ratio hypotheses of Section~14, including the two modular
+square identities, ranges and uniqueness from $g,r$.
+In the case of two columns with distinct labels on each edge,
+\texttt{WindowPatches.combined} and \texttt{finish} verify the
+degree bound and list selection of Section~15, given the covering
+graphs, their counts of ordered pairs of incident edges and the
+bounds on the forbidden sets. Finite lists can be encoded by
+natural numbers.
+
+The Fourier estimates, projection arguments, probability bounds,
+infinite selection, choice of compressed labels, prime application
+and general lifting from labels to rows have paper proofs. Exact
+scripts test small examples of the constructions, including
+prescribed entries and dependent discrepancies. They do not
+certify asymptotic thresholds.
 
 \textbf{Acknowledgment.}
 OpenAI Codex assisted with the mathematics, writing, formalization
 and checks. This research preprint has not undergone peer review.
 
 
-\phead{11}{Further questions}
+\newpage\phead{17}{Further questions}
 
 Can the subpolynomial factor in Theorem~\ref{main} be removed?
 The present proof pays for prescribing a particular label,
@@ -723,10 +1224,16 @@ and for eliminating nonzero discrepancies before choosing entries.
 Can one treat arbitrary lists at the same scale for varying window
 lengths without the separating runs of Section~9?
 
-\textbf{Version.} This revision strengthens the columnwise theorem and
-the prime application to joint Sidon conclusions. The
+What is the true cost of $b$ prescribed rows? For separate columns,
+the lower bounds in Section~10 allow a bound of order
+$k^2+b^3$ up to subpolynomial factors.
+
+\textbf{Versions.} Sections 10--15 on prescribed rows are new in
+this revision. The
 \href{https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf}{first version}
-remains available.
+and the
+\href{https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf}{second version}
+remain available.
 
 \begin{thebibliography}{9}\raggedright\setlength{\itemsep}{4pt}
 \bibitem{pairs} lfalive,
@@ -734,14 +1241,14 @@ remains available.
 {\emph{Sidon selections of pairs with prescribed sums}},
 research preprint, 19 December 2026.
 \bibitem{paired} lfalive,
-\href{https://github.com/lfalive/math-papers/blob/main/paper/paired-rulers/paper.pdf}
+\href{https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/paired-rulers/paper.pdf}
 {\emph{Extending two Golomb rulers with prescribed row sums}},
 research preprint, 18 December 2026.
 \bibitem{et} P. Erd\H{o}s and P. Tur\'an,
 \emph{On a problem of Sidon in additive number theory, and on some
 related problems}, J. London Math. Soc. \textbf{16} (1941), 212--215.
 \bibitem{lists} lfalive,
-\href{https://github.com/lfalive/math-papers/blob/main/paper/freiman-lists/paper.pdf}
+\href{https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/freiman-lists/paper.pdf}
 {\emph{Freiman homomorphisms with prescribed lists}},
 research preprint, 19 December 2026.
 \bibitem{mt} R. A. Moser and G. Tardos,
@@ -749,8 +1256,12 @@ research preprint, 19 December 2026.
 {\emph{A constructive proof of the general Lov\'asz local lemma}},
 J. ACM \textbf{57} (2010), Article 11.
 \bibitem{ak} M. Akeno,
-\href{https://arxiv.org/abs/2606.29559}
+\href{https://arxiv.org/abs/2606.29559v2}
 {\emph{On the level of distribution of Goldbach primes and its
-applications}}, arXiv:2606.29559 (2026).
+applications}}, arXiv:2606.29559v2 (2026).
+\bibitem{maximal} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer,
+\href{https://hexagonmath.org/pdf/2611.00767v1}
+{\emph{Small maximal integer Sidon sets by finite phase colorings}},
+preprint, Hexagon 2611.00767v1 (2026).
 \end{thebibliography}
 \end{document}

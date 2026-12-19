@@ -1,8 +1,8 @@
 # 重叠窗口中的联合 Sidon 选点
 
-lfalive · 2026 年 12 月 19 日 · 研究预印本 · 第二版
+lfalive · 研究预印本 · 2026 年 12 月 19 日首发 · 2026 年 12 月 20 日修订（第三版）
 
-[阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff) · [初版](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf)
+[阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff) · [初版](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf) · [第二版](https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf)
 
 第 $i$ 行从一张给定的整数表中选定 $x_i$，另一端就取 $2i-x_i$。任意连续 $k$ 行里，**全部 $2k$ 个端点合在一起**都须满足 Sidon 条件。任意两项之和都能唯一确定所用的无序位置对，允许两项跨列，也允许重复使用同一位置。重叠窗口必须共用同一个选择。
 
@@ -27,11 +27,27 @@ $$
 
 第 8 节另给只用二阶矩的证明，固定 $h\ge2$ 时充分规模为 $k^{5/2+1/h}$，结论限于各列分别满足 Sidon 条件。第 9 节把联合结论应用于窗长按二进制对数增长的素数分拆，在充分大的下标上允许略过分拆不足的行。先用临时选点保留后续待填行的指定和，再换成真实素数分拆。所需的逐点素数分拆下界仍未证明。
 
+## 固定部分行后的分列延拓
+
+[第 10 至 15 节的定理 6](paper.pdf#page=12)要求**每列分别满足 Sidon 条件**。每个受检集合可以是连续 $k$ 行中的任意子集。每段连续 $k$ 行至多有 $b$ 行已固定，$1\le b\le k$。中心满足与主定理相同的局部条件。固定有限非空整数集 $T$，每个自由行只选一次 $x_i$，在列 $t\in T$ 中使用 $x_i+t u_i$。在每个受检集合内，已固定的那部分行须在每一列分别满足 Sidon 条件。
+
+当 $k$ 充分大时，每个自由行有以下数量的候选即可完成选择，常数 $C$ 只依赖 $M,T$。
+
+$$
+\left\lceil k^2 b\max\{1,(b^2/k)^{1/3}\}\exp(C\sqrt{\log k})\right\rceil
+$$
+
+取 $u_i=i$、$T=\{-1,1\}$，把第一列取负即可得到 $i+x_i,i-x_i$。在 $b\le\sqrt k$ 时，充分表长随 $b$ 线性增长。固定任意 $\varepsilon>0$，只要 $b\le k^{4/5-\varepsilon}$，该门槛就低于三次量级。关于 $b$ 的最优依赖尚未确定。已固定行间可能已有跨列的和相等。
+
+投影中加入行标号的随机系数，按共同标号统计两条冲突同时出现的可能性。当两个向量共线时，额外的随机单位和最大公因数求和控制联合概率。在剩下的冲突图中逐次删去度数小的点，再逆序补回。
+
 ## 核验范围
 
 - [JointWindows](lean/JointWindows.lean) 和[独立检查](checks/CheckJoint.lean)从投影给出的三个等式出发，证明奇偶性、带符号数对恢复及任意奇偶行和的归约。
 - [WindowRulers](lean/WindowRulers.lean) 和[独立检查](checks/Check.lean)验证普通数对恢复、各列分别补点和绝对距离唯一性。
 - [带符号的整数检验](checks/joint.py)覆盖 1,913,571 次取整比较、31,944 次切换、108,192 次短窗口和 5,148 次压缩标号下的数对恢复，以及 8,844 次带预留目标的补点检验。[初版脚本](checks/exact.py)保留分列构造的有限检验。
-- 傅里叶估计、概率界、无限选点、压缩标号构造与素数应用采用纸笔证明。
+- [WindowPatchLift](lean/WindowPatchLift.lean)、[WindowPatchSum](lean/WindowPatchSum.lean) 和[17 项公理检查](checks/CheckPatches.lean)核验固定互素比的最大公因数求和，以及给定图条件后，两个块内标号互异时的两列度数界和列表补点。
+- [固定行的整数检验](checks/patches.py)覆盖 26,565 个禁用值、13,824 个切换等式、52 个互素比下的 190,080 组圆弧交长和 248,832 种图及标号重数配置。
+- 傅里叶估计、概率界、无限选点、压缩标号构造、素数应用、跨互素比的求和及一般多列延拓采用纸笔证明。
 
 复核命令见[英文说明](README.md)。本预印本未经同行评审。OpenAI Codex 参与数学推导、形式化、检查和写作。
