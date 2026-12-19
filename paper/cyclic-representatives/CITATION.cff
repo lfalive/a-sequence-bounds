@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the preprint and include the proof commit for reproducibility."
+type: software
+title: "Freiman maps from subsets of integers onto cyclic groups in Lean 4"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "additive combinatorics"
+  - "Lean 4"
+  - "Freiman homomorphisms"
+  - "cyclic groups"
+preferred-citation:
+  type: unpublished
+  title: "Freiman maps from subsets of integers onto cyclic groups"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/cyclic-representatives/paper.pdf"

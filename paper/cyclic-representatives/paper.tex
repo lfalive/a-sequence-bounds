@@ -1,0 +1,339 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Freiman maps from subsets of integers onto cyclic groups},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace CYCLIC IMAGES}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\newcommand{\C}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\Fmin}{F}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+{\LARGE\bfseries\color{ink}Freiman maps from subsets of integers\\[3pt]onto cyclic groups\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+How many distinct integers guarantee a subset with a bijective Freiman
+$2$-homomorphism onto the cyclic group of order $k$? We give a lower
+bound of $(2/3-o(1))k\log k$ and an upper bound of order
+$k(\log k)^{\log_2 3}$. For the upper bound we project the integers
+at random and translate rows of residues. Rows indexed by binary
+vectors admit enough translations to cover the group while preserving
+all equalities of pair sums. The lower bound uses a small subset whose
+labels determine an extension to the ambient interval.
+The finite upper bound has a Lean~4 proof.
+
+\phead{1}{Requiring the entire image}
+
+Write $C_k=\C{k}$. Let $F(k)$ be the least $n$ such that every set
+$A$ of $n$ integers contains distinct elements $x_i$, one for each
+$i\in C_k$, satisfying
+\begin{equation}\label{hom}
+ x_i+x_j=x_u+x_v\quad\Longrightarrow\quad i+j\equiv u+v\quad(\bmod\ k).
+\end{equation}
+Indices may repeat. Thus $x_i\mapsto i$ is a bijective Freiman
+$2$-homomorphism. Its inverse need not preserve sums.
+
+\begin{thm}\label{main}
+Put $\lambda=\log_2 3$. As $k\to\infty$,
+\[
+ \boxed{\displaystyle
+     (2/3-o(1))k\log k\ \le\ F(k)\ \le\ 24k(\log_5 k)^\lambda .}
+\]
+Here $\log$ without a subscript denotes the natural logarithm.
+\end{thm}
+
+A Sidon set of size $k$ satisfies~\eqref{hom} under any bijective
+labelling. This yields $F(k)=O(k^2)$ by the theorem of Koml\'os,
+Sulyok and Szemer\'edi~\cite{kss}. Bailleul and Riblet~\cite[Lemma~2.3]{br}
+give an injective Freiman $2$-homomorphism into a cyclic group from
+a large subset of an arbitrary integer set. The affine version
+in~\cite[Lemma~2]{affine} permits a prescribed set of target labels
+and gives a partial choice of representatives.
+
+We require every label to occur. Our method uses several rows, each
+containing most of the desired labels after a random projection.
+We choose their translations jointly so that the labels missing from
+one row occur in another. Section~5 gives examples with exact finite
+parameters.
+
+\newpage
+\phead{2}{Translating rows}
+
+Let $J$ be a nonempty subset of $\{0,\ldots,m-1\}$. Given missing
+sets $E_a\subseteq C_k$ for $a\in J$, a translation $d_a$ covers
+label $i$ in row $a$ when $i+d_a\notin E_a$.
+Call the family $(d_a)_{a\in J}$ \emph{compatible} if for $a,b,c,e\in J$,
+\[
+ a+b\equiv c+e\pmod m
+ \quad\Longrightarrow\quad
+ a+b=c+e\text{ in }\Z,\quad d_a+d_b=d_c+d_e\text{ in }C_k.
+\]
+We use pairs $(J,m)$ for which compatible translations covering all
+labels exist whenever
+\begin{equation}\label{prod}
+                k\prod_{a\in J}|E_a| < k^{|J|}.
+\end{equation}
+This property is required for every $k$ and every choice of missing
+sets. It also covers the case that a row is already full.
+
+Any Sidon set in $C_m$, written in least nonnegative representatives,
+has this property. Every translation is compatible because equal pair
+sums force identical unordered pairs. Under independent uniform
+translations the expected number of uncovered labels is
+$k\prod_a(|E_a|/k)<1$.
+
+\begin{lem}\label{double}
+If $(J,m)$ has this property, then so does
+$(J',3m)$, where $J'=\{3a+b\mid a\in J,\ b\in\{0,1\}\}$.
+\end{lem}
+\begin{proof}
+For a single common shift $z\in C_k$, put
+$D_a(z)=E_{3a}\cap(E_{3a+1}-z)$. Then
+$\sum_z |D_a(z)|=|E_{3a}|\,|E_{3a+1}|$. Arithmetic and geometric
+means give
+\[
+ \left(\prod_{z\in C_k}\prod_{a\in J}|D_a(z)|\right)^{1/k}
+ \le \prod_{a\in J}\frac{|E_{3a}|\,|E_{3a+1}|}{k}.
+\]
+Some $z$ has $\prod_a|D_a(z)|$ at most the right side.
+By~\eqref{prod} for $J'$, the sets $D_a(z)$ now satisfy~\eqref{prod}
+for $J$. Choose compatible shifts $d_a$ covering all labels for
+these sets. Use $d_a+bz$ in row $3a+b$. Each label covered in the
+merged row is covered by at least one of its two original rows.
+
+For an equality of pair sums modulo $3m$, first reduce modulo $3$.
+The two sums of low digits agree as integers since both are in
+$\{0,1,2\}$. Cancelling those digits and dividing by three gives
+an equality modulo $m$. Compatibility for $J$ now gives both desired
+equalities for $J'$.
+\end{proof}
+
+Starting with $\{0\}$ modulo $1$ and iterating gives $t=2^d$ rows
+modulo $m=3^d$. Their ternary digits all belong to $\{0,1\}$.
+
+\newpage
+\phead{3}{A finite upper bound}
+
+\begin{thm}\label{upper}
+Let $(J,m)$ have the property of Section~2 and put $t=|J|$.
+Take integers $k,n\ge1$ and $1\le T\le tk$. If
+\begin{equation}\label{threshold}
+ k(T-1)^t<(tk)^t,\qquad (tk-T)(2mk-1)<Tn ,
+\end{equation}
+then $F(k)\le n$.
+\end{thm}
+\begin{proof}
+For an $n$-element set $A\subset\Z$, take independent uniform
+$\alpha,\beta\in\mathbb R/\Z$. The variables $Y_x=\alpha x+\beta$
+are pairwise independent and uniform for $x\in A$. Indeed, for
+$x\ne y$ the difference $(x-y)\alpha$ is uniform and independent of
+$Y_y$, whose conditional law given $\alpha$ is uniform.
+
+For $a\in J$ and $0\le b<k$ use the interval
+\[
+ D_{a,b}=\left[\frac{a+mb}{mk},\,\frac{a+mb+1/2}{mk}\right).
+\]
+Let $E_a$ consist of the $b$ whose interval contains no $Y_x$.
+For one interval the number $X$ of hits has mean $n/(2mk)$ and
+variance $n(2mk-1)/(2mk)^2$. By Cauchy--Schwarz,
+$(\E X)^2\le\pp(X>0)\E X^2$, so
+\[
+                \pp(X=0)\le\frac{2mk-1}{n+2mk-1}.
+\]
+The expected total of the $|E_a|$ is less than $T$
+by~\eqref{threshold}. Fix a projection with total at most $T-1$.
+Then $k\prod_a|E_a|\le k((T-1)/t)^t<k^t$.
+
+Choose compatible translations covering all labels. For each $i$,
+select a row $a$ covering it and an $x_i\in A$ whose image is in
+$D_{a,b}$ with $b=i+d_a$ in $C_k$. Distinct labels use disjoint
+intervals. An equality of two pair sums of the $x_i$ gives an
+equality of the corresponding pair sums of $a+mb$ modulo $mk$.
+Indeed, after scaling by $mk$ the two sums of errors are in $[0,1)$,
+and their difference is an integer. Reducing modulo $m$ now shows
+that the row sums agree as integers and the shifts agree in sum
+modulo $k$. Cancelling the rows, dividing by $m$ and cancelling
+the shifts gives~\eqref{hom}.
+\end{proof}
+
+For the upper bound in Theorem~\ref{main}, take $d$ least with
+$2^d>\log_5 k$, $t=2^d$, $m=3^d$, and $T=\lfloor tk/5\rfloor+1$.
+Then $k<5^t$ and $tk-T<4T$, so $n=8mk$ works.
+For $k\ge5$ we have $m\le3(\log_5 k)^\lambda$.
+
+\newpage
+\phead{4}{Small sets determining the labels}
+
+Write $[N]=\{1,\ldots,N\}$. We first show that any sufficiently
+dense subset of $[N]$ has a small subset whose three-term expressions
+reach all of it.
+
+\begin{lem}\label{seed}
+Suppose $W\subseteq[N]$, $|W|=k\ge N^{2/3}$, and $N\ge2$.
+Some $S\subseteq W$ of size $O(N^{1/3}\log N)$ satisfies
+$W\subseteq S+S-S$.
+\end{lem}
+\begin{proof}
+Set $r=\lceil64N^{1/3}\rceil$. At each step let $U$ consist of the
+points still to cover, with $s=|U|$. If $s<r$, include all of $U$ in
+$S$ and stop. Otherwise, for $x\in U$ count
+\[
+ L(x)=|\{(b,w,v)\in U\times W\times W\mid x+v=b+w\}|.
+\]
+At least half the $x$ have $L(x)\ge sk^2/(4N)$.
+Indeed, let $B$ be the set failing this bound. Restricting $b$ to
+$B$ and using Cauchy--Schwarz on at most $2N$ possible sums gives
+\[
+ \sum_{x\in B}L(x)
+ \ \ge\ \sum_j |\{(x,v)\in B\times W\mid x+v=j\}|^2
+ \ \ge\ \frac{|B|^2k^2}{2N}.
+\]
+If $B$ is nonempty, comparison gives $|B|<s/2$.
+
+Draw three independent lists of $r$ samples each, uniformly with
+replacement from $U,W,W$ respectively. Fix a good $x$. Each triple
+of indices gives $x=b+w-v$ with probability
+$\theta=L(x)/(sk^2)\ge1/(4N)$. For the count $Z$ of successful
+index triples,
+\[
+ \E Z=r^3\theta,\qquad
+ \Var Z\le r^3\theta+3r^5\theta/k+3r^4\theta/s .
+\]
+Indeed, terms sharing no sampling position are independent.
+For one shared position, after exposing the first triple the other
+two fresh samples include a uniform sample from $W$. Success has
+conditional probability at most $1/k$. For two shared positions
+the fresh sample has at least $s$ possibilities. The counts of ordered
+pairs in these cases are at most $3r^5$ and $3r^4$. Coincidences of
+values across lists do not identify sampling positions.
+
+Thus $\pp(Z=0)\le\Var Z/(\E Z)^2\le16/64^3+12/64<1/2$.
+Some three lists cover at least $s/4$ points. Add their entries to
+$S$ and repeat. After $O(\log N)$ steps this proves the claim, since
+each selected point also represents itself as $x+x-x$.
+\end{proof}
+
+\newpage
+\phead{5}{The lower bound and finite examples}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+Fix $0<a<b<2/3$ and then a small constant $0<\rho<1$ with
+$c=-b\log(1-\rho)/\rho<2/3$. Take
+$N=\lfloor bk\log k/\rho\rfloor$. For large $k$, $k\ge N^{2/3}$.
+If $W\subseteq[N]$ has size $k$ and admits the required map $f$,
+take $S$ as in Lemma~\ref{seed}. The set $S$ and its labels specify
+one extension $h:[N]\to C_k$ of $f$. For $x$ with a representation
+$x=u+v-w$ in $S+S-S$, use the first triple in lexicographic order
+and put $h(x)=f(u)+f(v)-f(w)$. Put $h(x)=0$ elsewhere. On $W$
+every available triple gives the correct label by~\eqref{hom}.
+
+There are at most $\exp(O(N^{1/3}\log^2 N))$ such functions, by
+listing $O(N^{1/3}\log N)$ point-label pairs. Keep each integer of
+$[N]$ independently with probability $\rho$, obtaining $A$.
+For one fixed $h$, its fibres have sizes $n_i$ summing to $N$.
+Independence, $1-u\le e^{-u}$ and convexity give
+\[
+ \pp(h(A)=C_k)=\prod_i(1-(1-\rho)^{n_i})
+ \le\exp(-k(1-\rho)^{N/k})\le \exp(-k^{1-c}).
+\]
+Since $1-c>1/3$, the union bound tends to zero. Meanwhile
+$\E |A|\sim bk\log k$ and $\Var |A|\le\E |A|$, so
+$|A|\ge\lfloor ak\log k\rfloor$ with probability tending to one.
+Delete excess points to get that exact size. No required subset can
+appear upon deletion. Letting $a$ approach $2/3$ finishes the proof.
+\end{proof}
+
+For $t=2^d$, $m=3^d$, choose the smallest $T$ with $kT^t\ge(tk)^t$,
+then the smallest $n$ meeting~\eqref{threshold}. The table takes the
+best $0\le d\le6$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $t$ & $m$ & $T$ & Sufficient $n$\\
+\midrule
+31 & 4 & 9 & 53 & 747\\
+100 & 4 & 9 & 127 & 3,868\\
+1,000 & 8 & 27 & 3,374 & 74,037\\
+10,000 & 8 & 27 & 25,299 & 1,167,576\\
+1,000,000 & 16 & 81 & 6,747,145 & 222,162,486\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\phead{6}{Scope and formal verification}
+
+The same upper bound applies to finite subsets of every torsion-free
+abelian group. The subgroup generated by the finite set is a copy of
+$\Z^r$ for some $r$. Choose an integer $z$ so that the homomorphism
+$x\mapsto\sum_{j=1}^r x_j z^{j-1}$ is injective on the set. Only
+finitely many $z$ are forbidden by nonzero differences. Apply the
+integer result to the image, then pull back the chosen representatives.
+
+The gap between the single logarithm and exponent $\log_2 3$
+remains. Our construction spends a factor of three in the modulus
+for each doubling of the number of rows. This ensures that no low
+digit carries into the next position when two row indices are added.
+
+\textbf{Dilates.}
+Konyagin, Ruzsa and Schlag~\cite{krs} studied gaps between consecutive
+points of a dilate on the circle. A largest gap below $1/(2k)$ would
+suffice here. Each interval $[i/k,(i+1/2)/k)$ would then contain a
+point. Our construction allows different rows to supply these labels
+and gives no such gap estimate.
+
+\textbf{Lean.} The file \texttt{CyclicRepresentatives.lean} proves
+Theorem~\ref{upper} for finite sets of natural numbers. A common
+translation makes any finite integer set nonnegative without changing
+its additive relations. The proof uses the finite-field calculations
+from~\cite{affine} with an auxiliary prime $q$ and slots
+\[
+           a+mb+mkj,\qquad 0\le j<\lfloor q/(2mk)\rfloor.
+\]
+These residues lie below $q/2$, so congruent pair sums agree as
+integers. A sufficiently large $q$ absorbs the rounding error in the
+strict size inequality. The Lean proof also verifies Lemma~\ref{double},
+the binary-row criterion, and the numerical case $k=31$.
+The lower bound and asymptotic deductions have paper proofs.
+
+\textbf{Independent checks.} The companion \texttt{Check.lean} states
+the conclusion with a bijection onto the cyclic group.
+The short program \texttt{exact.py} computes the table with integer
+arithmetic and verifies the two inequalities defining $T$.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{br} A. Bailleul and R. Riblet, \emph{On the largest Sidon subset in a finite subset of $\mathbb R^N$},
+\href{https://arxiv.org/abs/2605.03181v1}{arXiv:2605.03181v1}.
+\bibitem{kss} J. Koml\'os, M. Sulyok and E. Szemer\'edi, \emph{Linear problems in combinatorial number theory},
+Acta Math. Acad. Sci. Hungar. \textbf{26} (1975), 113--121.
+\bibitem{krs} S. V. Konyagin, I. Z. Ruzsa and W. Schlag,
+\href{https://doi.org/10.1006/jnth.1999.2420}{\emph{On uniformly distributed dilates of finite integer sequences}},
+J. Number Theory \textbf{82} (2000), 165--187.
+\bibitem{affine} lfalive, \href{https://github.com/lfalive/math-papers/blob/main/paper/sidon-subsets/paper.pdf}{\emph{Sidon subsets of arbitrary sets by random affine maps}},
+research preprint, 19 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

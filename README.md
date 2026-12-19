@@ -4,6 +4,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 | Paper | Read | Verify |
 | --- | --- | --- |
+| [Freiman maps from subsets of integers onto cyclic groups](paper/cyclic-representatives/) | [PDF](paper/cyclic-representatives/paper.pdf) · [中文](paper/cyclic-representatives/README.zh.md) | [Lean](paper/cyclic-representatives/lean/) · [Checks](paper/cyclic-representatives/checks/) |
 | [Sidon subsets of arbitrary sets by random affine maps](paper/sidon-subsets/) | [PDF](paper/sidon-subsets/paper.pdf) · [中文](paper/sidon-subsets/README.zh.md) | [Lean](paper/sidon-subsets/lean/) · [Checks](paper/sidon-subsets/checks/) |
 | [Avoiding a matching under limited independence](paper/matching-avoidance/) | [PDF](paper/matching-avoidance/paper.pdf) · [中文](paper/matching-avoidance/README.zh.md) | [Lean](paper/matching-avoidance/lean/) · [Checks](paper/matching-avoidance/checks/) |
 | [An A-sequence with reciprocal sum exceeding 2.0661062616](paper/a-sequence/) | [PDF](paper/a-sequence/paper.pdf) · [中文](paper/a-sequence/README.zh.md) | [Lean](paper/a-sequence/lean/) · [Checks](paper/a-sequence/checks/) |
@@ -14,6 +15,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 ## Results and scope
 
+- **Cyclic images** · A subset mapping bijectively onto the cyclic group of order $k$ while preserving two-term equalities exists in any set of $24k(\log_5 k)^{\log_2 3}$ or more integers for $k\ge5$. The paper proves a lower bound of order $k\log k$. Lean verifies the finite upper bound, including 747 candidates for $k=31$.
 - **Sidon subsets** · Random affine maps give every set of $n$ integers a Sidon subset of size at least $(2/(3\sqrt{3})+o(1))\sqrt{n}$. Lean verifies the finite inequality for every auxiliary prime. The paper gives the asymptotic and bounded-representation extensions.
 - **Matching avoidance** · For fair eight-wise independent vertex samples on $r$ disjoint edges, the maximum probability of missing every edge is asymptotic to $2/r^2$. Lean verifies the finite bound $4/r^2$ for $r\ge512$. The paper also treats biased sampling and general fixed orders.
 - **A-sequence** · A construction with an infinite tail gives the stated lower bound. A 326-term witness exceeds S. C. Yang’s threshold of 2.0660. The [literature notes](paper/a-sequence/checks/literature.md) and exact calculations document the comparison.
@@ -29,6 +31,8 @@ The papers share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revisi
 ```sh
 lake exe cache get
 lake build
+lake env lean paper/cyclic-representatives/checks/Check.lean
+python paper/cyclic-representatives/checks/exact.py
 lake env lean paper/sidon-subsets/checks/Check.lean
 python paper/sidon-subsets/checks/exact.py
 lake env lean paper/matching-avoidance/checks/Check.lean
@@ -46,6 +50,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 
 ## 中文索引
 
+- [把整数集的一个子集映满循环群](paper/cyclic-representatives/README.zh.md) · 对每个循环标号都选出一个代表，并保持二项和等式。模 31 时，747 个互异整数就够。
 - [用随机仿射映射从任意集合选出 Sidon 子集](paper/sidon-subsets/README.zh.md) · 任意整数集的渐近下界常数达到 $2/(3\sqrt 3)$。有限不等式已用 Lean 验证。
 - [有限独立性下，漏掉一个匹配中全部边的最大概率](paper/matching-avoidance/README.zh.md) · 给出固定独立阶数和固定偏置下的渐近主项。八重独立的有限概率界已用 Lean 验证。
 - [A 序列的倒数和超过 2.0661062616](paper/a-sequence/README.zh.md) · 含高倒数和构造、超过 2.0660 的 326 项短见证和独立复算。
