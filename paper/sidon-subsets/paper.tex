@@ -1,0 +1,253 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Sidon subsets of arbitrary sets by random affine maps},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace SIDON SUBSETS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Sidon subsets of arbitrary sets\\[3pt]by random affine maps\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+Every set of $n$ integers contains a Sidon subset of size at least
+$(2/(3\sqrt3)+o(1))\sqrt n$. This doubles the constant in the general
+bound of Bailleul and Riblet. For the first $n$ primes it gives
+unconditionally the constant they obtain under the Elliott--Halberstam
+conjecture. Adding an independent random translation to a random
+dilation gives an exact pair collision probability. The resulting
+estimate also applies to prescribed lists and to $B_2[g]$ subsets of
+torsion-free abelian groups. The finite integer bound has a Lean~4 proof.
+
+\phead{1}{The lower bound}
+
+In an abelian group a set is \emph{Sidon} if all sums of unordered pairs
+of its elements are distinct, including doubles. Write $s(A)$ for the
+largest size of a Sidon subset of $A$ and put
+\[
+ H(n)=\min_{\substack{A\subset\Z\\ |A|=n}}s(A).
+\]
+Erd\H{o}s conjectured that $H(n)\sim\sqrt n$. Koml\'os, Sulyok and
+Szemer\'edi~\cite{kss} proved the correct order of growth.
+Abbott~\cite{abbott} improved the lower bound. Bailleul and
+Riblet~\cite[Theorem~2.2]{br} obtained
+$H(n)\ge(1/(3\sqrt3)+o(1))\sqrt n$ by compression into a cyclic group.
+
+\begin{thm}\label{main}
+For every prime $p$, put $m=p(p-1)$. Then
+\[
+ H(n)\ \ge\ (p-1)\left(\frac{n}{2m}-\frac{n(n-1)}{8m^2}\right).
+\]
+In particular,
+\[
+ \boxed{\displaystyle\liminf_{n\to\infty}\frac{H(n)}{\sqrt n}
+           \ \ge\ \frac{2}{3\sqrt3}=0.384900\ldots}
+\]
+\end{thm}
+
+For the first $n$ primes, Bailleul and Riblet~\cite[Theorem~2.1 and
+the paragraph following it]{primes} give the lower constant
+$\sqrt2/(3\sqrt3)$, improved to $2/(3\sqrt3)$ under Elliott--Halberstam.
+Theorem~\ref{main} applies to every choice of $n$ primes.
+
+Rounding the finite estimate up gives the following guarantees.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Size $n$ of the input & Auxiliary prime $p$ & Guaranteed size\\
+\midrule
+$100$ & $11$ & $4$\\
+$10{,}000$ & $89$ & $39$\\
+$1{,}000{,}000$ & $877$ & $385$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\phead{2}{Partial choices from lists}
+
+Let $\T=\mathbb R/\Z$ with its uniform probability measure. The following
+argument uses the compression idea of~\cite[Lemma~2.3]{br}. We choose
+both the slope and the intercept at random.
+
+\begin{lem}\label{lists}
+Let $m\ge1$, let $J\subseteq\Z/m\Z$, and give each $j\in J$ a list
+$A_j$ of $n$ distinct integers. The lists may overlap. There are
+$I\subseteq J$ and distinct representatives $x_j\in A_j$ for $j\in I$
+such that
+\begin{equation}\label{choice}
+ |I|\ge |J|\left(\frac{n}{2m}-\frac{n(n-1)}{8m^2}\right)
+\end{equation}
+and, for all $i,j,u,v\in I$,
+\begin{equation}\label{freiman}
+ x_i+x_j=x_u+x_v\quad\Longrightarrow\quad i+j\equiv u+v
+             \quad(\bmod\ m) .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Take independent uniform $\alpha,\beta\in\T$ and write
+$Y_x=x\alpha+\beta$. For $x\ne y$, the difference
+$Y_x-Y_y=(x-y)\alpha$ is uniform. Conditional on $\alpha$, the variable
+$Y_y$ is uniform, so it is independent of this difference.
+Thus $Y_x$ and $Y_y$ are independent and uniform.
+
+Use representatives $0\le j<m$. Let $X_j$ count the elements
+$x\in A_j$ with
+\[
+             Y_x\in D_j=\left[\frac jm,\frac jm+\frac1{2m}\right).
+\]
+The first two terms of inclusion-exclusion give
+\[
+ \Pr(X_j>0)\ \ge\ \E X_j-\E\binom{X_j}{2}
+   \ =\ \frac{n}{2m}-\frac{n(n-1)}{8m^2}.
+\]
+By linearity of expectation some choice has at least the stated number
+of indices with $X_j>0$. Take these as $I$ and choose one such $x_j$
+for each. The intervals are disjoint, so the representatives are distinct.
+
+Write $Y_{x_j}=(j+\delta_j)/m$ with $0\le\delta_j<1/2$.
+If $x_i+x_j=x_u+x_v$, the corresponding sums of the $Y$'s agree
+in $\T$. Hence
+\[
+ i+j-u-v+\delta_i+\delta_j-\delta_u-\delta_v\in m\Z.
+\]
+The four error terms together give an integer strictly between $-1$
+and $1$. They therefore cancel, proving~\eqref{freiman}.
+\end{proof}
+
+For a common list and all $m$ labels, this gives a subset of size at
+least $n/2-n(n-1)/(8m)$ with an injective Freiman $2$-homomorphism
+into $\Z/m\Z$. The bound in~\cite[Lemma~2.3]{br} is $n/2-n^2/(2m)$.
+For each distinct pair, the probability of lying together in some $D_j$
+is exactly $m/(2m)^2=1/(4m)$ after the random translation.
+
+\newpage
+\phead{3}{Cyclic Sidon sets}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We use Ruzsa's construction~\cite{ruzsa}.
+Let $a$ be a generator of $\F_p^\times$ and identify
+$\Z/m\Z$ with $\Z/(p-1)\Z\times\F_p$ by the Chinese remainder
+theorem. The $p-1$ elements
+\[
+             J=\{(i,a^i)\mid i\in\Z/(p-1)\Z\}
+\]
+form a Sidon set. Indeed, an equality of pair sums implies
+\[
+             a^i+a^j=a^u+a^v,\qquad a^i a^j=a^u a^v .
+\]
+The two unordered pairs of field elements have the same sum and
+product. They are the roots, with multiplicities, of the same monic
+quadratic. Since the powers are distinct, the index pairs agree.
+
+Give each $j\in J$ the same list $A$ of $n$ integers.
+By~\eqref{freiman}, every equality of sums among the chosen elements
+gives one in $J$, so the chosen elements are Sidon. Inequality
+\eqref{choice} proves the finite claim.
+
+Choose primes with $m/n\to c>0$, possible by the prime number theorem.
+Dividing the finite bound by $\sqrt n$ gives a lower limit of at least
+\[
+                 \frac{1}{2\sqrt c}-\frac{1}{8c^{3/2}} .
+\]
+The maximum occurs at $c=3/4$, giving $2/(3\sqrt3)$.
+\end{proof}
+
+\phead{4}{Bounded representation counts}
+
+Call a set $B_2[g]$ if each sum has at most $g$ representations by
+unordered pairs, allowing doubles. A Sidon set is $B_2[1]$.
+
+\begin{cor}\label{general}
+For each fixed positive integer $g$, every $n$-element subset of a
+torsion-free abelian group has a $B_2[g]$ subset of size at least
+\[
+                   \left(\frac{2}{3\sqrt3}+o_g(1)\right)\sqrt{gn}.
+\]
+The error is uniform in the group and the ambient subset.
+\end{cor}
+
+For finite subsets of $\mathbb R^d$, the constant in
+\cite[Theorem~3.3]{br} is $1/(3\sqrt3)$. We use the quotient construction
+of Lam and Ling~\cite[Theorem~3]{ll} and count unordered pairs directly.
+
+\newpage
+\begin{proof}[Proof of Corollary~\ref{general}]
+First work in $\Z$. Take a prime $p\equiv1\pmod g$ and put
+$M=p(p-1)/g$. Project Ruzsa's set $J$ to $\Z/M\Z$.
+Reduction modulo $p$ is still available, so the $p-1$ points remain
+distinct. Each sum in $\Z/M\Z$ has exactly $g$ lifts in $\Z/(gM)\Z$.
+Each lift supports at most one unordered pair in $J$. Thus the
+projected set is $B_2[g]$.
+
+Apply Lemma~\ref{lists} with these labels and the common list $A$.
+By~\eqref{freiman} all pairs representing a fixed integer sum give
+pairs representing a single modular sum. Distinct unordered pairs
+stay distinct. We obtain a $B_2[g]$ set of size at least
+\[
+             (p-1)\left(\frac{n}{2M}-\frac{n(n-1)}{8M^2}\right).
+\]
+The prime number theorem in arithmetic progressions for fixed $g$
+allows $p\sim\sqrt{3gn/4}$. Then $M\sim3n/4$, giving the claim.
+
+In a torsion-free abelian group the subgroup generated by $A$ is
+isomorphic to $\Z^d$ for some finite $d$. There is a homomorphism
+$\Z^d\to\Z$ injective on $A$. Indeed, evaluation of
+$\sum_{\ell=1}^d x_\ell t^{\ell-1}$ at an integer $t$ suffices after
+excluding the finitely many roots coming from nonzero differences
+in $A-A$. Pull back the integer subset. Equal sums map to equal sums,
+and distinct unordered pairs in $A$ give distinct pairs of images.
+\end{proof}
+
+\phead{5}{Formal verification}
+
+The Lean~4 file \texttt{SidonSubsets.lean} proves the finite part of
+Theorem~\ref{main} for integer sets, including Ruzsa's construction.
+For Lemma~\ref{lists} it uses natural-number lists and a sufficiently
+large auxiliary prime $q$. Translate the lists together to make them
+nonnegative. Apply a uniform affine map into $\F_q$ and use the slots
+$j+mt$ for $0\le t<\lfloor q/(2m)\rfloor$. Their elements lie below
+$q/2$, so two-term sums lift without wraparound. Integer rounding
+recovers~\eqref{choice}. The asymptotic step and Corollary~\ref{general}
+are proved here on paper.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{abbott} H. L. Abbott, \emph{Sidon sets}, Canad. Math. Bull.
+\textbf{33} (1990), 335--341.
+\bibitem{br} A. Bailleul and R. Riblet, \emph{On the largest Sidon subset in a finite subset of $\mathbb R^N$},
+\href{https://arxiv.org/abs/2605.03181v1}{arXiv:2605.03181v1}.
+\bibitem{primes} A. Bailleul and R. Riblet, \emph{Sidon sets in primes},
+\href{https://arxiv.org/abs/2612.29225v1}{arXiv:2612.29225v1}.
+\bibitem{kss} J. Koml\'os, M. Sulyok and E. Szemer\'edi, \emph{Linear problems in combinatorial number theory},
+Acta Math. Acad. Sci. Hungar. \textbf{26} (1975), 113--121.
+\bibitem{ll} C. C. Y. Lam and A. C. H. Ling,
+\href{https://combinatorialpress.com/article/ars/Volume\%20114/volume-114-paper-6.pdf}{\emph{A construction of modular generalized Sidon sets}},
+Ars Combin. \textbf{114} (2014), 65--71.
+\bibitem{ruzsa} I. Z. Ruzsa,
+\href{https://doi.org/10.4064/aa-65-3-259-282}{\emph{Solving a linear equation in a set of integers I}},
+Acta Arith. \textbf{65} (1993), 259--282.
+\end{thebibliography}
+\endgroup
+\end{document}

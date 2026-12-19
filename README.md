@@ -4,6 +4,8 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 | Paper | Read | Verify |
 | --- | --- | --- |
+| [Sidon subsets of arbitrary sets by random affine maps](paper/sidon-subsets/) | [PDF](paper/sidon-subsets/paper.pdf) · [中文](paper/sidon-subsets/README.zh.md) | [Lean](paper/sidon-subsets/lean/) · [Checks](paper/sidon-subsets/checks/) |
+| [Avoiding a matching under limited independence](paper/matching-avoidance/) | [PDF](paper/matching-avoidance/paper.pdf) · [中文](paper/matching-avoidance/README.zh.md) | [Lean](paper/matching-avoidance/lean/) · [Checks](paper/matching-avoidance/checks/) |
 | [An A-sequence with reciprocal sum exceeding 2.0661062616](paper/a-sequence/) | [PDF](paper/a-sequence/paper.pdf) · [中文](paper/a-sequence/README.zh.md) | [Lean](paper/a-sequence/lean/) · [Checks](paper/a-sequence/checks/) |
 | [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/) | [PDF](paper/thin-primes/paper.pdf) · [中文](paper/thin-primes/README.zh.md) | [Lean](paper/thin-primes/lean/) · [Checks](paper/thin-primes/checks/) |
 | [A fixed Sidon set of small prime summands](paper/sidon-banks/) | [PDF](paper/sidon-banks/paper.pdf) · [中文](paper/sidon-banks/README.zh.md) | [Lean](paper/sidon-banks/lean/) · [Checks](paper/sidon-banks/checks/) |
@@ -12,6 +14,8 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 ## Results and scope
 
+- **Sidon subsets** · Random affine maps give every set of $n$ integers a Sidon subset of size at least $(2/(3\sqrt{3})+o(1))\sqrt{n}$. Lean verifies the finite inequality for every auxiliary prime. The paper gives the asymptotic and bounded-representation extensions.
+- **Matching avoidance** · For fair eight-wise independent vertex samples on $r$ disjoint edges, the maximum probability of missing every edge is asymptotic to $2/r^2$. Lean verifies the finite bound $4/r^2$ for $r\ge512$. The paper also treats biased sampling and general fixed orders.
 - **A-sequence** · A construction with an infinite tail gives the stated lower bound. A 326-term witness exceeds S. C. Yang’s threshold of 2.0660. The [literature notes](paper/a-sequence/checks/literature.md) and exact calculations document the comparison.
 - **Thin partitions** · One labelling of the primes works across overlapping intervals. Lean proves the transfer and counting theorems. The paper supplies the analytic argument for the almost-all application.
 - **Small summands** · A single Sidon set controls both the height and number of representations. Lean proves the transfer from an explicit estimate. The paper derives that estimate under Dirichlet GRH.
@@ -20,11 +24,15 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 ## Reproduce the proofs
 
-All five papers share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revision](lake-manifest.json). From the repository root run
+The papers share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revision](lake-manifest.json). From the repository root run
 
 ```sh
 lake exe cache get
 lake build
+lake env lean paper/sidon-subsets/checks/Check.lean
+python paper/sidon-subsets/checks/exact.py
+lake env lean paper/matching-avoidance/checks/Check.lean
+python paper/matching-avoidance/checks/exact.py
 lake env lean paper/a-sequence/checks/Check.lean
 lake env lean paper/thin-primes/checks/Check.lean
 lake env lean paper/sidon-banks/checks/Check.lean
@@ -38,6 +46,8 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 
 ## 中文索引
 
+- [用随机仿射映射从任意集合选出 Sidon 子集](paper/sidon-subsets/README.zh.md) · 任意整数集的渐近下界常数达到 $2/(3\sqrt 3)$。有限不等式已用 Lean 验证。
+- [有限独立性下，漏掉一个匹配中全部边的最大概率](paper/matching-avoidance/README.zh.md) · 给出固定独立阶数和固定偏置下的渐近主项。八重独立的有限概率界已用 Lean 验证。
 - [A 序列的倒数和超过 2.0661062616](paper/a-sequence/README.zh.md) · 含高倒数和构造、超过 2.0660 的 326 项短见证和独立复算。
 - [固定素数分组与同时哥德巴赫表示](paper/thin-primes/README.zh.md) · 分组、计数已经形式化，解析估计见正文。
 - [用固定的 Sidon 素数集寻找小素加数](paper/sidon-banks/README.zh.md) · 选取与例外界已形式化，论文的解析输入以 Dirichlet 广义黎曼猜想为前提。

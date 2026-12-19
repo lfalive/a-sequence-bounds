@@ -1,0 +1,708 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Avoiding a matching under limited independence},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} PROBABILITY \enspace / \enspace MATCHING AVOIDANCE}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Avoiding a matching\\[3pt]under limited independence\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+Sample the vertices of a matching of $r$ edges using fair bits with
+$4t$-wise independence. For fixed $t$ we determine the first two terms of
+the largest probability that no edge has both endpoints sampled. The
+relative correction is of order $r^{-1/3}$. It comes from a displacement
+of order $r^{2/3}$ along the boundary of a two-dimensional moment
+problem. We give the leading term for every fixed order of independence
+and every fixed marginal in $(0,1)$. At order four we determine the
+transition profile around marginal $1/2$. For eight-wise independent
+fair bits, we prove a bound of $4/r^2$ for every $r\ge512$.
+This finite bound has a Lean~4 proof.
+
+\phead{1}{The extremal probability}
+
+Give the endpoints of edge $i$ signs $u_i,v_i\in\{-1,1\}$, with $+1$
+meaning sampled. Under a fair $k$-wise independent law, any set of at
+most $k$ distinct signs is uniform on its cube. Let
+\[
+  M_k(r)=\max\Pr\bigl((u_i,v_i)\ne(1,1)\ \text{for all }1\le i\le r\bigr)
+\]
+over these laws. The maximum exists by compactness. If $k\ge 2r$,
+the joint law is uniform and $M_k(r)=(3/4)^r$, including $M_k(0)=1$.
+We take $r\ge1$ below.
+
+\begin{thm}\label{asym}
+For each fixed integer $t\ge1$, as $r\to\infty$,
+\[
+ \boxed{\displaystyle
+ M_{4t}(r)=\frac{t!}{r^t}
+ \left(1+\frac{3t}{\sqrt[3]{2}}\,r^{-1/3}
+              +O_t(r^{-1/2})\right).}
+\]
+\end{thm}
+
+Compress each pair to the indicator of missing that edge. The indicators
+are $2t$-wise independent with mean $3/4$. Applying the standard bound
+on the probability of an all-ones string~\cite[Theorem~23]{bgp} gives
+\[
+ M_{4t}(r)\le \left(\sum_{j=0}^t\binom rj 3^{-j}\right)^{-1}
+               \sim 3^t t!\,r^{-t}.
+\]
+For instance, at $t=2$ this yields $18/(r^2+5r+18)$, while
+$r^2 M_8(r)\to2$. Keeping both endpoint signs improves the leading
+constant of the displayed bound by a factor of $3^t$.
+
+Benjamini, Gurel-Gurevich and Peled~\cite{bgp} study the related
+Tribes function with growing block size. Here each block has two
+vertices and the avoidance event becomes rare. For the extremal
+probability of a single all-ones string see also~\cite{pyy,bekk}.
+Our argument uses polynomial duality and an analysis of the
+whole avoidance boundary.
+
+\newpage
+\phead{2}{Two coordinates and a polynomial majorant}
+
+Write $p$ for the number of $++$ edges, $m$ for the number of $--$
+edges and $h=r-p-m$ for the number of mixed edges. Define
+\[
+ X=\sum_i(u_i+v_i)=2(p-m),\qquad
+ A=-\sum_i u_iv_i=r-2(p+m).
+\]
+The coordinates $x=X/\sqrt{2r}$ and $y=A/\sqrt r$ range over a
+triangular grid $G_r$, indexed by $p,m\ge0$ with $p+m\le r$.
+Since $r+X-A=4p$, the avoidance boundary $B_r$ is the part of
+this grid on the line
+\begin{equation}\label{line}
+                      y=\sqrt r+\sqrt2\,x .
+\end{equation}
+
+Let $\E_r$ denote expectation under independent fair signs. Assign
+weight one to $x$ and weight two to $y$, so $x^i y^j$ has weight
+$i+2j$. For fixed $t$, put $D_r=r^tM_{4t}(r)$. Then
+\begin{equation}\label{dual}
+ D_r=\min_P\,\E_r P(x,y),\qquad
+ P\ge0\ \text{on }G_r,\quad P\ge r^t\ \text{on } B_r,
+\end{equation}
+where $P$ ranges over real polynomials of weighted degree at most $4t$.
+
+\textbf{Proof of \eqref{dual}.}
+The sign products indexed by nonempty sets of at most $4t$ endpoints
+must have mean zero. These conditions suffice by expanding the
+indicators of prescribed sign patterns. Linear programming duality
+for probabilities on the finite cube now gives the minimum expectation
+of a degree-$4t$ or lower majorant of $r^t{\bf1}_{\{p=0\}}$,
+as in~\cite[Proposition~4]{bgp}. The primal is feasible and bounded.
+Every polynomial of the stated weighted degree gives an admissible
+ordinary degree after substitution and multilinear reduction.
+
+Conversely, average a dual optimum over permutations of edges and
+independent swaps within edges. This preserves its cost and feasibility.
+The sums of monomials in an orbit are, up to sign, coefficients of
+\[
+ F(z,w)=\prod_i(1+z(u_i+v_i)-wu_iv_i)
+       =(1+2z-w)^p(1-2z-w)^m(1+w)^h .
+\]
+The coefficient of $z^j w^\ell$ uses $j$ singly touched edges and
+$\ell$ whole edges. To bound its weighted degree use formal series,
+with $z,w$ of weights one and two. In
+\[
+ \log F=\frac{r-A}{4}\log((1-w)^2-4z^2)
+ +\frac X4\log\frac{1+2z-w}{1-2z-w}
+ +\frac{r+A}{2}\log(1+w)
+\]
+the three series start at weights $2,1,2$, respectively. Exponentiation
+thus gives coefficients of weighted degree at most $j+2\ell$ in $x,y$.
+This proves the converse and \eqref{dual}. \hfill$\square$
+
+The number of monomials $x^i y^j$ of weight at most $4t$ is $(2t+1)^2$.
+For $r\ge4t$ the orbit sums above form a basis of that size, since they
+have disjoint supports in the basis of sign products. For smaller $r$,
+terms using more than $r$ edges disappear. Formula~\eqref{dual} requires
+no linear independence of the restricted monomials.
+
+
+\newpage
+\phead{3}{A shifted Hermite polynomial}
+
+Throughout, $t$ is fixed, and constants may depend on it. Put
+$\eps=r^{-1/6}$, so $\eps^2=r^{-1/3}$ and $\eps^3=r^{-1/2}$.
+Write $\E_\gamma$ for integration in two independent standard
+normal variables. For polynomials $Q$ of bounded degree with
+uniformly bounded coefficients,
+\begin{equation}\label{normal}
+             \E_r Q=\E_\gamma Q+O(\eps^3).
+\end{equation}
+Indeed, $(x,y)$ is a normalized sum of independent copies of
+$((u+v)/\sqrt2,-uv)$, a bounded centered vector with identity
+covariance. In a moment of total order $d$, a singleton index gives
+zero. Pairings give the Gaussian moment up to $O(1/r)$, from choosing
+distinct indices for the pairs. Each remaining pattern uses at most
+$(d-1)/2$ indices, giving $O(r^{-1/2})$ after normalization.
+
+Let $H_j$ denote the monic probabilists' Hermite polynomial. Under
+standard normal measure its squared norm is $j!$, and $H'_j=jH_{j-1}$.
+Indeed, for $G_s(y)=\exp(ys-s^2/2)=\sum_{j\ge0}H_j(y)s^j/j!$,
+\[
+       \partial_y G_s=sG_s,\qquad \E_\gamma G_s(y)G_u(y)=e^{su}.
+\]
+Comparing coefficients gives the derivative and the orthogonality
+relations. For fixed $\lambda>0$ consider
+\[
+        Q(x,y)=H_t\bigl(y+\lambda\eps(x^2-1)\bigr)^2 .
+\]
+It is nonnegative, of weighted degree $4t$. On $B_r$ the argument
+of $H_t$ is at least
+\[
+  L=\min_{x\in\R}\{\sqrt r+\sqrt2\,x+\lambda\eps(x^2-1)\}
+    =\sqrt r-\frac1{2\lambda\eps}-\lambda\eps .
+\]
+For large $r$, $H_t$ is positive and increasing on $[L,\infty)$.
+Its leading term gives
+\[
+     r^{-t}H_t(L)^2=1-\frac{t}{\lambda}\eps^2+O(\eps^3).
+\]
+In fact $L/\sqrt r=1-\eps^2/(2\lambda)-\lambda\eps^4$.
+For the cost, expand in $\eps$. The term linear in $\eps$ integrates
+to zero. At second order the product $H_tH_t''$ integrates to zero by
+orthogonality, while $\E_\gamma(x^2-1)^2=2$. Thus
+\[
+     \E_r Q=t!+2\lambda^2\eps^2 t^2(t-1)!+O(\eps^3).
+\]
+Use $r^t Q/H_t(L)^2$ in \eqref{dual}. This gives
+\begin{equation}\label{upper}
+  D_r/t!\ \le\ 1+t(2\lambda^2+1/\lambda)\eps^2+O(\eps^3).
+\end{equation}
+The minimizing parameter $\lambda=2^{-2/3}$ gives the coefficient
+$3t/2^{1/3}$. The scale of the shift balances two losses. For $h\to0$ with $h\sqrt r\to\infty$, a shift
+of size $h$ leads to terms of orders $h^2$ in the Gaussian integral
+and $1/(h\sqrt r)$ at the boundary minimum. We next show that every feasible majorant
+incurs at least this loss to leading order.
+
+\newpage
+\phead{4}{What near optimality forces at Gaussian nodes}
+
+Take an optimum $P=P_r$ in \eqref{dual}. All polynomial error terms
+below refer to the maximum absolute coefficient, except when an
+evaluation point is specified.
+
+\textbf{Bounded coefficients.}
+In any fixed bounded rectangle every point is within $O(r^{-1/2})$
+of $G_r$ for large $r$. Indeed the inverse formulas
+$p=(r-A+X)/4$, $m=(r-A-X)/4$ give interior points there, and rounding
+both coordinates suffices. If the coefficient norm of $P$ tended to
+infinity along a subsequence, divide by that norm and pass to a
+coefficientwise limit of norm one. Grid density gives a nonnegative
+polynomial on $\R^2$. By \eqref{upper} and \eqref{normal}, its Gaussian
+integral is zero, a contradiction. Consequently $P$ and its derivatives
+are uniformly bounded on any fixed rectangle. Grid density gives there
+\begin{equation}\label{local}
+                       P(x,y)\ge -O(\eps^3).
+\end{equation}
+
+Let $a=[y^{2t}]P$, constant in $x$ by the degree constraint. At the
+all-mixed point $(0,\sqrt r)$, feasibility gives
+$a\ge1-O(\eps^3)$. Write $H=H_t$ and let $y_1,\dots,y_t$ be its simple
+roots. Use standard normal Gaussian quadrature with these nodes and
+positive weights $w_i$, exact through degree $2t-1$. In $x$ take the
+$4t+1$ roots $x_j$ of $H_{4t+1}$ with weights $v_j$, exact through degree
+$8t+1$~\cite{dlmf}.
+
+For clarity, the $n$-node rule follows by orthogonality. The $n$ roots
+of $H_n$ are simple and real, since otherwise multiplying by the product
+of the linear factors at its sign changes would give a nonzero polynomial
+of one sign with zero integral. Divide any polynomial of degree at most
+$2n-1$ by $H_n$. The multiple of $H_n$ integrates to zero and its
+remainder is determined by the $n$ evaluations. Each weight is positive
+by applying the rule to the square of its Lagrange basis polynomial.
+
+As $P-aH^2$ has $y$-degree at most $2t-1$,
+\begin{equation}\label{quad}
+    D_r=a\,t!+\sum_{j,i}v_j w_i P(x_j,y_i)+O(\eps^3).
+\end{equation}
+Each summand is bounded below by $-O(\eps^3)$ by \eqref{local}.
+Consequently \eqref{upper} gives
+\[
+        a=1+O(\eps^2),\qquad P(x_j,y_i)=O(\eps^2)
+\]
+at every node. Evaluating at $y_i\pm\eps$ and using the bounded
+second derivative in $y$ gives $\partial_yP(x_j,y_i)=O(\eps)$.
+Interpolation at the fixed $x_j$ turns these into coefficient bounds,
+\begin{equation}\label{node}
+    P(x,y_i)=O(\eps^2),\qquad
+    \partial_yP(x,y_i)=O(\eps).
+\end{equation}
+Here the degrees in $x$ are at most $4t$. This use of a fixed grid
+of Gaussian nodes avoids any estimate of a polynomial on expanding
+rectangles.
+
+\newpage
+\phead{5}{The price of a displacement}
+
+Interpolate a polynomial $V(x,y)$ of degree at most $t-1$ in $y$ by
+\[
+              V(x,y_i)=\frac{\partial_yP(x,y_i)}{2H'(y_i)}.
+\]
+Then $V=O(\eps)$ and
+\begin{equation}\label{perturb}
+             P=aH^2+2HV+R,\qquad R=O(\eps^2).
+\end{equation}
+Indeed $R$ has $y$-degree at most $2t-1$, takes values $P(x,y_i)$ at
+the roots and has zero $y$-derivative there. The fixed interpolation
+map is invertible since a polynomial in its kernel is divisible by $H^2$.
+
+At each node $(x_j,y_i)$ put $v=V(x_j,y_i)$ and move from $y_i$ to
+$y_i-v/H'(y_i)$. In \eqref{perturb} the three terms at the new point
+are $v^2+O(\eps^3)$, $-2v^2+O(\eps^3)$ and
+$P(x_j,y_i)+O(\eps^3)$, respectively. The last estimate uses the
+coefficient bound on $R$. By \eqref{local},
+\[
+                   P(x_j,y_i)\ge V(x_j,y_i)^2-O(\eps^3).
+\]
+Quadrature in \eqref{quad} integrates $V^2$ exactly, since its degrees
+in $x,y$ are at most $8t,2t-2$. Let $b=[x^2y^{2t-1}]P=O(\eps)$.
+The coefficient of $y^{2t-1}$ in $P$ has $x$-degree at most two.
+By \eqref{perturb}, the coefficient of $y^{t-1}$ in $V$ equals half
+this polynomial up to $O(\eps^2)$, since $H^2$ is even. Thus the
+orthogonal projection of $V$ on $H_2(x)H_{t-1}(y)$ has multiplier
+$b/2+O(\eps^2)$. Its squared norm gives
+\begin{equation}\label{energy}
+       D_r\ \ge\ a\,t!+\E_\gamma V^2-O(\eps^3)
+           \ \ge\ a\,t!+\frac{(t-1)!}{2}b^2-O(\eps^3).
+\end{equation}
+
+\textbf{A boundary point.}
+For fixed $c>0$ choose $p=0$ and $m$ nearest to $cr^{2/3}/2$.
+Then $x=-c/(\sqrt2\,\eps)+O(\eps^3)$ and
+$y=\sqrt r(1-c\eps^2+O(\eps^6))$. We claim
+\begin{equation}\label{boundary}
+       1\le r^{-t} P(x,y)
+        =a-2tc\eps^2+\tfrac12 b c^2\eps+O(\eps^3).
+\end{equation}
+For $y$-degree $2t-j$, the $x$-degree is at most $2j$. Thus after the
+normalization a monomial contributes at most $O(\eps^j)$ times its
+coefficient. The constant-in-$x$ terms of $aH^2$ below the leading
+one contribute $O(\eps^6)$, and all coefficients of $P-aH^2$ are
+$O(\eps)$. This leaves only the displayed terms through order two.
+
+
+Combining \eqref{energy} and \eqref{boundary}, with $B=b/\eps$, gives
+\begin{align*}
+ D_r/t!
+  &\ge 1+\left(2tc-\frac{Bc^2}{2}+\frac{B^2}{2t}\right)\eps^2
+       -O(\eps^3)\\
+  &\ge 1+t(2c-c^4/8)\eps^2-O(\eps^3).
+\end{align*}
+The second inequality completes the square in $B$. Taking $c=2^{2/3}$
+proves the matching lower bound in Theorem~\ref{asym}. \hfill$\square$
+
+
+
+\newpage
+\phead{6}{Biased sampling}
+
+Let $M_{k,q}(r)$ be the same maximum for $k$-wise independent
+Bernoulli$(q)$ endpoint bits. For $0<q<1$ put
+\[
+ \alpha=\frac{q}{1-q},\qquad \kappa=\frac{2q-1}{\sqrt{2q(1-q)}} .
+\]
+\begin{thm}\label{biased}
+For fixed $0<q<1$ and integer $t\ge1$, as $r\to\infty$,
+\[
+ M_{4t,q}(r)=
+ \begin{cases}
+ \dfrac{t!}{(\alpha^2 r)^t}
+ \left(1+\dfrac{3t}{\sqrt[3]{2}}r^{-1/3}+O_{t,q}(r^{-1/2})\right),
+    & q\le1/2,\\[8pt]
+ \dfrac{(2t)!}{(\kappa^2 r)^{2t}}\left(1+O_{t,q}(r^{-1/2})\right),
+    & q>1/2.
+ \end{cases}
+\]
+\end{thm}
+
+\textbf{Proof.}
+Use $u_i,v_i$ for the two standardized bits on each edge, each
+$(Z-q)/\sqrt{q(1-q)}$ for the corresponding bit $Z$. Keep
+$x=\sum_i(u_i+v_i)/\sqrt{2r}$ and $y=-\sum_i u_iv_i/\sqrt r$.
+The avoidance boundary and its right endpoint are now
+\begin{equation}\label{biasedline}
+ y=\alpha\sqrt r+\sqrt{2\alpha}\,x,\qquad
+ (x_*,y_*)=(-\kappa\sqrt r,\sqrt r).
+\end{equation}
+Indeed the number of fully sampled edges is
+$p=q^2r+q\sqrt{2q(1-q)r}\,x-q(1-q)\sqrt r\,y$. On avoidance the
+sample size is $r-m$, largest when every edge is mixed.
+
+The dual argument applies to these standardized variables. Products of
+distinct centered bits again have zero mean through degree $4t$.
+In $\log F$, the only term of weight one is $z\sum_i(u_i+v_i)$. Every
+higher coefficient is a sum of symmetric functions of the two bits
+of one edge, each in the span of $1,u_i+v_i,u_iv_i$. Thus the same
+weighted degree bound holds. The one-edge covariance is still the
+identity. The mean proportions of $++$, $--$ and mixed edges under
+the product law are $q^2,(1-q)^2,2q(1-q)$. The affine coordinate map
+is invertible, so the grid is again $O(r^{-1/2})$-dense on fixed
+rectangles. These arguments and \eqref{normal} are uniform for $q$
+in compact subintervals of $(0,1)$.
+
+\textbf{When $q\le1/2$.}
+Scale the dual objective and boundary value by $(\alpha^2r)^t$ in
+place of $r^t$. The argument of the shifted Hermite polynomial on
+the line \eqref{biasedline} has minimum
+\[
+       \alpha\sqrt r-\frac{\alpha}{2\lambda\eps}-\lambda\eps .
+\]
+Dividing by $\alpha\sqrt r$ gives $1-\eps^2/(2\lambda)+O(\eps^4)$.
+The cost calculation is unchanged to the accuracy of \eqref{upper}.
+This upper bound applies on either side of $1/2$.
+
+Take $m$ nearest to $(1-2q)r$ on the boundary. Then $x=O(\eps^3)$,
+$y=\alpha\sqrt r+O(\eps^3)$ and $a\ge1-O(\eps^3)$ as before. The
+argument through \eqref{energy} applies without change to the rescaled
+objective. To obtain \eqref{boundary}, take $m$ nearest to
+\[
+            (1-2q)r+cq r^{2/3}.
+\]
+This is feasible for large $r$ and gives
+$x=-c\sqrt{\alpha/2}/\eps+O(\eps^3)$ and
+$y=\alpha\sqrt r(1-c\eps^2+O(\eps^6))$. The factor $\alpha$ from
+$x^2$ cancels the missing factor of $\alpha$ in $y^{2t-1}$.
+Thus \eqref{boundary} holds with normalization $(\alpha^2 r)^{-t}$.
+The same square completion proves the first case.
+
+\newpage
+\textbf{When $q>1/2$.}
+Scale by $(\kappa\sqrt r)^{4t}$. Since $x\le x_*=-\kappa\sqrt r$
+on avoidance, the square $H_{2t}(x)^2$, multiplied by
+$(\kappa\sqrt r)^{4t}/H_{2t}(x_*)^2$, is feasible for large $r$.
+Its cost is $(2t)!+O(r^{-1/2})$. The bounded coefficient argument
+again applies to an optimum $P$. At $(x_*,y_*)$ only the monomial
+$x^{4t}$ can contribute at order $r^{2t}$. Therefore
+$d=[x^{4t}]P\ge1-O(r^{-1/2})$. Integrate $P-dH_{2t}(x)^2$
+by Gaussian quadrature using $2t$ nodes in $x$ and $2t+1$ in $y$.
+By \eqref{local} and \eqref{normal}, the cost is at least
+$d(2t)!-O(r^{-1/2})$. \hfill$\square$
+
+\phead{7}{The transition for four-wise independence}
+
+\begin{thm}\label{critical}
+If $r^{1/4}(q-1/2)\to\delta\in\R$, then
+\[
+       r M_{4,q}(r)\ \longrightarrow\
+             \frac{1}{1+32\max(\delta,0)^4}.
+\]
+\end{thm}
+
+\textbf{Proof.}
+Put $c=2\sqrt2\max(\delta,0)$ and use boundary value $r$.
+If $c=0$, the shifted upper bound just proved gives $\limsup rM_{4,q}(r)
+\le1$ since $\alpha\to1$. For $c>0$ we have
+$x_*=(-c+o(1))r^{1/4}$. On the line \eqref{biasedline},
+\[
+                  U=y+\tfrac12c^2(x^2-1)
+\]
+is decreasing in $x$ for $x\le x_*$ when $r$ is large. Its minimum on
+the boundary is $U_*=(1+c^4/2+o(1))\sqrt r$ at the right endpoint.
+Since the product-law mean of $U^2$ tends to $1+c^4/2$ by \eqref{normal},
+the majorant $rU^2/U_*^2$ gives the asserted upper limit.
+
+For the converse, pass to a subsequence realizing the lower limit.
+Bounded coefficients allow a further subsequence on which the optimal
+polynomials converge coefficientwise to
+\[
+                    P=a y^2+d(x)y+e(x)
+\]
+with $\deg d\le2$ and $\deg e\le4$. The limiting cost is $\E_\gamma P$.
+Grid density gives $P\ge0$ everywhere. In particular $a\ge0$,
+$e(x)\ge0$ and $d(x)^2\le4ae(x)$, including the case $a=0$.
+Let $b=[x^4]e$ and $h=[x^2]d$. It follows that $b\ge0$ and
+$h^2\le4ab$. The two-node quadrature rule in $x$ gives
+\[
+     \E_\gamma P=a+2b+\tfrac12(e(-1)+e(1))\ \ge\ a+2b .
+\]
+Choose a boundary point with $x$ nearest to zero. By \eqref{biasedline}
+and the grid spacing, $x/r^{1/4}\to-c$ and $y/\sqrt r\to1$.
+After division by $r$, the boundary inequality leaves only the terms
+of weight four. Therefore
+\[
+  1\le a+hc^2+bc^4\le (\sqrt a+c^2\sqrt b)^2
+      \le (a+2b)(1+c^4/2).
+\]
+This gives the required lower limit. \hfill$\square$
+
+\newpage
+\phead{8}{Leading terms at every fixed order}
+
+The leading term depends on two parity choices. Put
+$d=\lfloor k/2\rfloor$, $t=\lfloor d/2\rfloor$,
+$i=d-2t$ and $j=k-2d$.
+
+\begin{thm}\label{allk}
+For a fixed integer $k\ge1$ and $0<q<1$, as $r\to\infty$,
+\[
+ M_{k,q}(r)\ \sim\
+ \begin{cases}
+   (1-q)^i\,t!\,(\alpha^2 r)^{-t},&q\le1/2,\\
+   (2(1-q))^j\,d!\,(\kappa^2 r)^{-d},&q>1/2.
+ \end{cases}
+\]
+In particular for fair sampling the leading constant halves on
+passing from $4t+1$ to $4t+2$.
+\end{thm}
+
+At $k=1$ the formula is exact and equals $\min(1,2(1-q))$ for every $r\ge1$.
+To see this, avoidance requires at least $r$ unsampled endpoints, so
+Markov's inequality gives the upper bound. For $q\le1/2$ choose
+each edge mixed with probability $2q$ and otherwise empty. For $q>1/2$
+make all edges mixed with probability $2(1-q)$ and otherwise sample
+every vertex. Use uniform orientations on mixed edges.
+
+\textbf{Proof.}
+Use the weighted dual of Section 6 with degree bound $k$ and the scaling
+factor $(\alpha^2 r)^t$ or $(\kappa^2 r)^d$, respectively. We first
+give upper bounds on the scaled objective.
+
+\textbf{Upper bounds.}
+When $q\le1/2$, the normalized shifted square of Section 6 has weight
+$4t$ and cost tending to $t!$. For $t=0$ take the constant one.
+If $i=1$ we have room for two more degrees. Multiply this majorant
+by the nonnegative polynomial
+\[
+  G=\frac{h}{2q(1-q)r}+\frac{x^2}{\sqrt r}
+   =1+\frac{1}{\sqrt r}
+     \left(y+\frac{(1-2q)x}{\sqrt{2q(1-q)}}+x^2\right).
+\]
+Here $h$ still counts mixed edges. On avoidance,
+\[
+ G=1+\alpha+\frac{1}{\sqrt r}
+          \left(x^2+\frac{x}{\sqrt{2q(1-q)}}\right)
+      \ \ge\ 1+\alpha-\frac{1}{8q(1-q)\sqrt r}.
+\]
+Divide the product by this last positive bound for large $r$.
+Since $G$ tends coefficientwise to one, \eqref{normal} gives cost
+tending to $t!/(1+\alpha)=(1-q)t!$.
+
+For $q>1/2$ put $\beta=\sqrt{2(1-q)/q}$, so the largest $x$ on the
+grid is $\beta\sqrt r$. Use the square $H_d(x)^2$ normalized at $x_*$
+to the required boundary value. Its cost tends to $d!$. If $j=1$,
+multiply it by
+\[
+        \frac{1-x/(\beta\sqrt r)}{1+\kappa/\beta}.
+\]
+This factor is nonnegative and at least one for $x\le x_*$. Its
+limit is $2(1-q)$, giving the claimed cost also when $d=0$.
+
+\newpage
+\textbf{Lower bounds.}
+As in Section 7 take a subsequence realizing the lower limit and
+a coefficientwise limit $P$ of scaled optimal polynomials $P_r$.
+Then $P\ge0$ on $\R^2$ and its Gaussian integral is the limiting
+cost. Its weighted degree is at most $2d$ even when $k=2d+1$.
+Indeed, the part of weight $2d+1$ is the limit of
+$L^{-2d-1}P(Lx,L^2y)$ as $L\to\infty$. It is both nonnegative
+and odd in $x$, so vanishes.
+
+Suppose first $q\le1/2$. The $y$-degree of $P$ is at most $2t$,
+since $d\le2t+1$ and a nonnegative polynomial in $y$ cannot have
+odd degree. Set $a(x)=[y^{2t}]P$, of degree at most two. This
+polynomial is nonnegative, so $\E_\gamma a(x)\ge a(0)$.
+Quadrature in $y$ after subtracting $a(x)H_t(y)^2$ gives
+\[
+                 \E_\gamma P\ge t!\,\E_\gamma a(x)\ge t!\,a(0).
+\]
+For $t=0$ the first inequality is an equality since $P=a(x)$.
+
+Write $[y^{2t+1}]P_r=b_r+c_rx$, where both coefficients tend to zero
+and both vanish identically if $i=0$. At the boundary point with
+$m$ nearest to $(1-2q)r$ we have $x=O(r^{-1/2})$ and
+$y=\alpha\sqrt r+O(r^{-1/2})$. The inequality there gives
+\[
+                 1\le a(0)+\alpha\sqrt r\,b_r+o(1).
+\]
+The term with $c_r$ contributes $o(1)$ because $x\sqrt r$ is bounded.
+At the opposite side of the grid take $h=0$ and $p$ nearest to $qr$.
+Then $x=O(r^{-1/2})$ and $y=-\sqrt r+O(r^{-1/2})$, so division by
+$r^t$ gives $0\le a(0)-\sqrt r\,b_r+o(1)$. Thus $a(0)\ge1$ for
+$i=0$ and $a(0)\ge1/(1+\alpha)$ for $i=1$.
+
+Finally suppose $q>1/2$. Put $a=[x^{2d}]P$, a constant, and
+$b_r=[x^{2d+1}]P_r$. Quadrature in $x$ gives $\E_\gamma P\ge d!\,a$
+as above, with equality for $d=0$. At the all-mixed and all-sampled points respectively,
+divide by $|x|^{2d}$ to get
+\[
+             1\le a-\kappa\sqrt r\,b_r+o(1),\qquad
+             0\le a+\beta\sqrt r\,b_r+o(1).
+\]
+Indeed both coordinates are $O(\sqrt r)$. The only remaining possible
+term of ordinary degree at least $2d$ is $x^{2d-1}y$ when $d\ge1$.
+Its coefficient tends to zero by the odd-weight argument.
+When $j=0$, $b_r=0$ gives $a\ge1$. Otherwise elimination gives
+$a\ge2(1-q)$. \hfill$\square$
+
+\textbf{Comparison with a single atom.}
+For fair bits one can relate avoidance to the probability that every
+edge is mixed. When $k\ge2$, the signs $-u_iv_i$ are $d$-wise
+independent and fair. Conversely, given any such signs $W_i$, take
+fresh independent fair $u_i$, jointly independent of $W$, and put
+$v_i=-u_i W_i$. A sign product using one endpoint of a pair has
+zero mean. A product using only whole pairs reduces up to sign to
+a product of the $W_i$. This realizes the prescribed $W$ with
+$k$-wise independent endpoints.
+
+Thus the maximum probability that all edges are mixed equals the
+all-ones atom maximum at order $d$. For $k=4t$, the atom bound
+of~\cite[Theorem~23]{bgp} makes this at most
+\[
+      \left(\sum_{\ell=0}^t\binom r\ell\right)^{-1}
+                    =t!\,r^{-t}\bigl(1+O_t(r^{-1})\bigr).
+\]
+By Theorem~\ref{asym}, the positive $r^{-1/3}$ correction requires
+additional mass on outcomes containing empty edges.
+
+\newpage
+\phead{9}{An explicit bound for eight-wise sampling}
+
+Return to the fair signs of Section 2. We use a rescaled version
+of the shifted square with $t=2$. For $b>0$ put
+\[
+  L_b=r-2br-\frac1{4b}
+\]
+and define
+\begin{align*}
+ C_r(b)={}& 2r(r-1)-16r(r-1)b+(32r^3+128r^2-144r)b^2\\
+          &+(-960r^3+2016r^2-1088r)b^3\\
+          &+(960r^4-2496r^3+2096r^2-544r)b^4 .
+\end{align*}
+
+\begin{thm}\label{finite}
+For any positive integer $r$ and any $b>0$ with $L_b>\sqrt r$,
+\[
+   M_8(r)\le\frac{C_r(b)}{(L_b^2-r)^2}.
+\]
+In particular $M_8(r)\le4/r^2$ for every $r\ge512$.
+\end{thm}
+
+\textbf{Proof.}
+Consider $S=((A+b(X^2-2r))^2-r)^2$. Its ordinary degree in the
+signs is at most eight, so its mean under every admissible law equals
+$\E_r S$. On avoidance, $A=r+X$, so
+$A+b(X^2-2r)\ge L_b$ by completing the square. Hence
+$S\ge (L_b^2-r)^2$ there. Markov's inequality gives the stated bound
+once we show $\E_r S=C_r(b)$. Put
+\[
+ f(z,a)=((a+bz^2)^2-r)^2,\quad
+ Tf(z,a)=\frac{f(z-2,a-1)+f(z+2,a-1)+2f(z,a+1)}4 .
+\]
+Adding an independent edge acts by $T$. The operator $T-I$ lowers
+degree with weights $(1,2)$ by at least two, since the first derivative
+in $z$ cancels. Expanding gives
+\[
+ \E_r S=(T^r f)(0,-2br)
+       =\sum_{j=0}^4\binom rj ((T-I)^j f)(0,-2br)=C_r(b).
+\]
+The Lean proof checks the four successive differences and the expansion.
+
+For the uniform bound put $s=r^{1/3}\ge8$ and choose $b=1/(3s^2)$.
+Then $L_b=s^3-3s^2/4-2s/3$. Both $L_b$ and $L_b^2-s^3$ are
+positive. To check the remaining inequality, expand
+\[
+              4(L_b^2-s^3)^2-s^6 C_{s^3}(1/(3s^2))
+\]
+after substituting $s=8+u$. The expression is a polynomial of degree
+twelve with nonnegative coefficients. These polynomial signs also
+follow by the exact expansion in the Lean proof. \hfill$\square$
+
+\textbf{Range.}
+The maximum of $L_b$ over $b>0$ is $r-\sqrt{2r}$, attained at
+$b=1/\sqrt{8r}$. Thus an admissible parameter exists exactly when
+$r\ge6$. Any bound above one may be replaced by one.
+
+\textbf{Example.}
+For $r=1000$ one can take $b=1/320$. The bound is less than
+$3.35\cdot10^{-6}$. If a family of targets each comes with $r_i\ge512$
+disjoint pairs of witnesses, the chance that some target has no complete
+sampled pair is at most $\sum_i4/r_i^2$. Different targets may share
+witnesses. This follows directly by the union bound.
+
+\newpage
+\phead{10}{Finite checks and scope}
+
+Lean verifies Theorem~\ref{finite} in \texttt{MatchingAvoidance.lean}.
+The proof covers finite sample spaces with arbitrary probability weights,
+hence every distribution on the cube.
+The independent statement in \texttt{checks/Check.lean} assumes only that
+each set of $j\le8$ endpoints is sampled in full with probability $2^{-j}$.
+Theorems~\ref{asym}--\ref{allk} have paper proofs.
+
+The program \texttt{checks/exact.py} reconstructs exact optimal laws and
+dual majorants for twelve small problems. It uses the original signs
+$\pm1$ from page 2 for all $q$. Under independent sampling
+\[
+             \E F(z,w)=(1+2(2q-1)z-(2q-1)^2 w)^r .
+\]
+Each law distributes its orbit masses uniformly within the respective
+orbits. Matching the coefficients of the last display through weight
+$k$ then ensures all the required moments. The program checks every
+moment constraint and every orbit inequality by rational arithmetic,
+as well as equality of the primal and dual values. The table gives
+rounded values.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & $M_{4,1/4}(r)$ & $M_4(r)$ & $M_{4,3/4}(r)$ & $M_8(r)$\\
+\midrule
+8  & 0.60937500 & 0.23311291 & 0.02922454 & 0.11097031\\
+16 & 0.46875000 & 0.12119656 & 0.01190421 & 0.03095676\\
+32 & 0.31200593 & 0.05700936 & 0.00362173 & 0.00687401\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As boundary checks, the program recovers $M_{8,q}(r)=(1-q^2)^r$
+for $0\le r\le4$ and $q\in\{0,1/4,1/2,3/4,1\}$. When $r=0$
+the event is certain, even for $q=1$. It also enumerates the scores of
+all sign strings through eight edges and checks the polynomial
+coefficient signs used in Theorem~\ref{finite}.
+
+\textbf{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, formalization, tests and
+writing. This preprint has not undergone peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{bgp} I. Benjamini, O. Gurel-Gurevich and R. Peled,
+\emph{On $k$-wise independent distributions and Boolean functions},
+\href{https://arxiv.org/abs/1201.3261}{arXiv:1201.3261}.
+\bibitem{pyy} R. Peled, A. Yadin and A. Yehudayoff,
+\emph{The maximal probability that $k$-wise independent bits are all 1},
+Random Structures Algorithms \textbf{38} (2011), 502--525,
+\href{https://arxiv.org/abs/0801.0059}{arXiv:0801.0059}.
+\bibitem{bekk} D. Berend, P. A. Ernst, A. Kontorovich and R. Kumar,
+\emph{Exact expressions for the maximal probability that all $k$-wise
+independent bits are 1}, J. Theoret. Probab. \textbf{39} (2026),
+\href{https://doi.org/10.1007/s10959-026-01487-4}{article 58}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/3.5.v}{\S3.5(v), Gauss quadrature}.
+\end{thebibliography}
+\endgroup
+\end{document}

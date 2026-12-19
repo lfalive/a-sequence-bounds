@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,11 @@ srcDir = "paper/sidon-banks/lean"
 [[lean_lib]]
 name = "PairedRulers"
 srcDir = "paper/paired-rulers/lean"
+
+[[lean_lib]]
+name = "MatchingAvoidance"
+srcDir = "paper/matching-avoidance/lean"
+
+[[lean_lib]]
+name = "SidonSubsets"
+srcDir = "paper/sidon-subsets/lean"

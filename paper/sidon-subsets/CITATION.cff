@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the preprint and include the proof commit for reproducibility."
+type: software
+title: "Sidon subsets of arbitrary sets by random affine maps in Lean 4"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "additive combinatorics"
+  - "Lean 4"
+  - "Sidon sets"
+  - "Freiman homomorphisms"
+preferred-citation:
+  type: unpublished
+  title: "Sidon subsets of arbitrary sets by random affine maps"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/sidon-subsets/paper.pdf"
