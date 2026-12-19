@@ -32,19 +32,19 @@
 \begin{document}
 {\LARGE\bfseries\color{ink}Sliding Sidon sequences with\\[3pt]independent block translations\par}
 \medskip
-{\large lfalive}\hfill{\small First posted and revised 19 December 2026 (v2)}
+{\large lfalive}\hfill{\small First posted and revised 19 December 2026 (v3)}
 \medskip
 
 \textbf{Abstract.}
-For each $H\ge2$ we construct infinite sequences of odd residues modulo $256H^2$ that
-are Sidon on each window of length $H$, simultaneously after eight
-linear shifts. Each block of $H$ terms admits $32H^2+8H$ independent
-translations. When adjacent blocks coordinate their choices, an
-exact recurrence determines whether the numbers of available low
-residues alone guarantee a selection. Each row may lack $96H+3$
-odd classes. Both constants are sharp for the specified rule on
-adjacent translations. A single translation shared across the entire
-sequence allows a smaller modulus.
+We give two ways to choose Sidon sequences on every window of
+$H\ge2$ consecutive rows. For eight simultaneous slopes modulo
+$256H^2$, each block admits $32H^2+8H$ independent translations.
+A sharp recurrence permits $96H+3$ omissions per row under an
+adjacent-block rule. For centred lists occupying prescribed numbers
+of cells, we obtain pair sums separated by $2H+2$ modulo a
+number of order $H^3$.
+Stability under arbitrary integer perturbations of oscillation at most
+$H$ requires a modulus of at least $2H^3-3H^2+H+1$.
 
 \phead{1}{A first construction}
 A sequence is \emph{Sidon on a window} if equal sums of two entries
@@ -76,10 +76,12 @@ Erd\H{o}s and Tur\'an \cite{et}. See also the modular sonar
 literature \cite{sonar}. Theorem~\ref{main} gives the smaller family checked in Lean.
 The sharper bounds and the exact recurrence are in Sections 5--7.
 
-\textbf{Revision.} Sections 4--9 give a larger independent family,
-sharp bounds for the adjacent rule, and the smaller moduli.
+\textbf{Versions.}
 \href{https://github.com/lfalive/math-papers/blob/b0b2b343bca5029a29f25fe26369499f7c73dabc/paper/translated-rulers/paper.pdf}{The first version}
-contains the original construction.
+gives the construction above.
+\href{https://github.com/lfalive/math-papers/blob/3409da24530286f24dd12c4bfa288129221d85ec/paper/translated-rulers/paper.pdf}{Version 2}
+adds Sections 4--9. Version 3 adds the cell construction and
+perturbation bounds in Sections 10--15.
 
 \newpage
 \phead{2}{Separating adjacent blocks}
@@ -513,7 +515,335 @@ can be handled by choosing a new shift for that block alone,
 provided a shift is still available.
 
 \newpage
-\phead{10}{Verification}
+\newpage
+\phead{10}{Choosing from partially occupied cells}
+
+Two long lists may admit no common translation in Section 2.
+We now choose the marks themselves from lists, using one
+translation of a cyclic Sidon set per block. We obtain
+a lower bound for the spacing of pair sums in every window.
+
+For $z\in\mathbb Z$ write $\|z\|_M=\min_{s\in\mathbb Z}|z-sM|$.
+Call the pair sums \emph{$\Delta$-separated modulo $M$} if sums
+on different unordered pairs of indices have circular distance
+at least $\Delta$ in this norm. Pairs with repetition are included.
+
+Fix $H\ge2$ as before. Let $p>H$ be prime and $n=p(p-1)$.
+Take integers $w\ge1$,
+$L\ge2w-1$ and set
+\[
+ M=3Ln,\quad \Delta=L-2(w-1),\quad
+ e_i=\lfloor i/H\rfloor\bmod 2 .
+\]
+Give each row an integer list $A_i$ and an integer centre $c_i$.
+The occupied cells of row $i$ form the set $C_i$ of residues
+$\ell\in\mathbb Z/n\mathbb Z$ for which some $x\in A_i$ satisfies
+\[
+             x-c_i\equiv L(e_i+3\ell)+y\pmod M,
+             \qquad 0\le y<w .
+\]
+The offset $y$ is an integer. Each cell is counted once, regardless
+of the number of representatives.
+
+\begin{thm}\label{cells}
+Suppose that for an integer $H\le k\le p-1$ we have
+\[
+      Hpk(p-1-k)<(p-1)^2(k+1-H)(k+2-H).
+\]
+If $|C_i|\ge pk$ in each row, we can choose $x_i\in A_i$ so that
+the pair sums of $z_i=x_i-c_i$ are $\Delta$-separated modulo $M$
+on every $H$ consecutive rows. The occupied cells may vary
+arbitrarily from row to row.
+\end{thm}
+
+For $w=H$, $L=4H$ and $c_i=i$, the separation is $2H+2$.
+The same choice makes $z_i+u_i$ Sidon modulo $M$ for every integer
+sequence $u_i$ of oscillation at most $H$ on each window. Indeed,
+the difference of two pair sums changes by at most twice the
+oscillation. Here oscillation means maximum minus minimum on the
+window. Taking $u_i=i,0,-i$ gives the three columns
+$x_i$, $x_i-i$ and $x_i-2i$. The last column can also be negated.
+
+For example $H=32$, $p=41$, $k=39$ give $M=629760$.
+Each row needs just one representative in each of any $1599$
+of the $1640$ cells. Up to $41$ cells may be empty, in any positions.
+
+\newpage
+\phead{11}{The number of available marks}
+
+Identify $\mathbb Z/n\mathbb Z$ with
+$G=\mathbb Z/(p-1)\mathbb Z\times\mathbb F_p$ by reduction in
+both coordinates. For a primitive root $g$ modulo $p$ let
+\[
+       P=\{(a,g^a):a\in\mathbb Z/(p-1)\mathbb Z\}\subset G .
+\]
+This is Ruzsa's construction \cite[Theorem 4.4]{ruzsa}.
+A difference $(b,d)$ of distinct marks has $b,d\ne0$.
+Conversely $g^a(g^b-1)=d$ determines $a$ uniquely, so each such
+difference occurs exactly once. This proves the Sidon property.
+See also \cite[Example 2]{cill} and \cite[Theorems 9--10]{sonar}.
+
+For $C\subseteq G$, $m=|C|$, take $t$ uniform on $G$ and put
+$X=|(t+P)\cap C|$. Write $r_a$ and $s_b$ for the numbers of
+elements of $C$ above each first and second coordinate.
+\begin{lem}\label{cells-moment}
+The first two moments satisfy
+\[
+ \mu=\mathbb E X=m/p,\qquad
+ n\mathbb E X^2=m^2+pm-\sum_a r_a^2-\sum_b s_b^2 .
+\]
+If $m=pk$ then
+\[
+       \operatorname{Var}X\le \frac{pk(p-1-k)}{(p-1)^2}.
+\]
+\end{lem}
+\begin{proof}
+Each member of $C$ contributes to $p-1$ translates. In counting ordered
+pairs of distinct cells covered by a translate, each pair differing
+in both coordinates contributes once, and the others contribute
+zero. Inclusion and exclusion therefore gives
+\[
+        n\mathbb E[X(X-1)]
+          = m^2-\sum_a r_a^2-\sum_b s_b^2 +m .
+\]
+This is the difference-counting identity of \cite[(2.2)]{cill}
+with the two coordinate axes removed. Adding $n\mu$ proves the
+formula. Cauchy's inequality gives
+\[
+    \sum_a r_a^2\ge m^2/(p-1),\qquad \sum_b s_b^2\ge m^2/p.
+\]
+Substitute $m=pk$ and subtract $k^2$ from the second moment.
+\end{proof}
+
+When $\mu=k$, the integer-valued variable $(X-k)(X-k-1)$ is
+nonnegative and has expectation $\operatorname{Var}X$.
+On $X<H$ it is at least $(k+1-H)(k+2-H)$. Thus the strict
+inequality in Theorem~\ref{cells} gives $\Pr(X<H)<1/H$.
+
+\textbf{An integer refinement.}
+For $m=pk$, applying $(r_a-k)(r_a-k-1)\ge0$ to each first
+coordinate gives $\sum_a r_a^2\ge(p+1)k^2+k$. The same
+calculation now gives the slightly stronger inequality
+\[
+     \operatorname{Var}X\le \frac{(p+1)k(p-1-k)}{p(p-1)}.
+\]
+We use the simpler bound of Lemma~\ref{cells-moment} in the theorem.
+
+\newpage
+\phead{12}{Coordinating the marks across a boundary}
+\begin{proof}[Proof of Theorem~\ref{cells}]
+In each row retain any $pk$ occupied cells. In a block $B_j$,
+for each fixed row fewer than $n/H$ translations leave it with
+fewer than $H$ available marks. The union of the $H$ exceptional
+sets has size less than $n$. Choose a translation $t_j$ outside
+this union, independently for each block.
+
+Read the rows in increasing order. At row $i\in B_j$ choose a mark
+$a_i\in P$ with $t_j+a_i$ in the retained cells, avoiding the
+marks used on the preceding $H-1$ rows. This is possible because
+each menu has at least $H$ members. Every window now has distinct
+marks. Fix any representative $x_i\in A_i$ in the chosen cell
+and write its offset as $y_i$.
+
+Put $\ell_i=t_j+a_i$ in $\mathbb Z/n\mathbb Z$ and
+$b_i=L(e_i+3\ell_i)$ modulo $M$. We show that the pair sums of
+$b_i$ in a window are distinct. If
+$b_u+b_v=b_s+b_t$ modulo $M$, division by $L$ and reduction
+modulo $3$ give
+\[
+                  e_u+e_v=e_s+e_t ,
+\]
+since both sums lie between $0$ and $2$. A window meets at most
+two blocks. Their bits differ, so the two pairs have the same
+multiset of blocks. Cancelling the equal bit sums and dividing
+by $3$ gives $\ell_u+\ell_v=\ell_s+\ell_t$ modulo $n$.
+Both pairs use the same block translations with the same
+multiplicities. They cancel, leaving $a_u+a_v=a_s+a_t$.
+The Sidon property of $P$ and distinctness of the marks in this
+window identify the unordered index pairs.
+
+All $b_i$ are multiples of $L$ modulo $3Ln$, so distinct pair
+sums have circular distance at least $L$. Passing to
+$z_i\equiv b_i+y_i$ changes a difference of sums by at most
+$2(w-1)$. This proves the claimed separation.
+\end{proof}
+
+\textbf{Comparing the list tests.}
+Take $c_i=i$, $w=H$, $L=4H$. Give each row just the entries
+$i+L(e_i+3\ell)+y_i$ for any $pk$ cells, with $y_i=1$ for even
+$i$ and $0$ for odd $i$. All entries in rows $0,1$ are $1\bmod 4H$,
+whereas the template in Section 2 requires their difference
+to be $4\bmod 4H$. Conversely a single admissible translation
+in Section 2 gives singleton lists, far below the cell threshold.
+
+\textbf{Dependence between choices.}
+Each block may choose any translation passing its own test.
+The marks themselves are chosen in sequence, with up to $H-1$
+earlier choices to avoid. A change of translation in one block
+can therefore affect later selections. This construction only
+requires one left-to-right pass, even for infinitely many rows.
+
+\newpage
+\phead{13}{The number of cells per row}
+
+\textbf{Using the actual lists.}
+For $C_i$ let $\mu_i,v_i$ be the mean and variance from
+Lemma~\ref{cells-moment}. We can replace the common threshold
+in Theorem~\ref{cells} by a separate test in each block.
+Choose integers $s_i\ge H$ such that
+\[
+ \sum_{i\in B_j}\frac{v_i+(s_i-\mu_i)(s_i+1-\mu_i)}
+ {(s_i+1-H)(s_i+2-H)}<1
+ \quad\text{for each }j.
+\]
+The numerator is the expectation of $(X-s_i)(X-s_i-1)$ for row
+$i$. The same counting argument applies with no discarded cells.
+
+\textbf{Uniform choices.}
+For $2H<p\le4H$ the choice $k=2H$ always works. Indeed,
+$2(p-1-2H)\le p-2$ and $p(p-2)<(p-1)^2$.
+Bertrand's postulate thus gives a sufficient count of at most
+$8H^2$ cells. With $w=H$ and $L=4H$ the modulus is at most $192H^3$.
+
+One may also require only a small fixed fraction $\rho$ of the
+cells, $0<\rho\le1$. Take $a=\lceil3/\rho\rceil$ and
+$aH<p\le2aH$, and use $k=3H$. Then
+$Hpk(p-1-k)/(p-1)^2\le Hk<(k+1-H)(k+2-H)$.
+The required fraction is $k/(p-1)\le\rho$ and the count is
+at most $6aH^2$.
+
+\begin{prop}\label{cellorder}
+For any prescribed nonnegative integer $b=b(H)=o(H^2)$,
+one can allow at least $b$ missing cells per row with
+$pk=(1+o(1))H^2$. The leading constant for the number of
+occupied cells is best possible when locations are arbitrary.
+\end{prop}
+\begin{proof}
+Take $d=\max(1,\lceil b/H\rceil)$, let $p$ be the first prime
+above $H+d+\sqrt{2Hd}$ and put $k=p-1-d$.
+Then $k\ge H$, $pd\ge b$ and
+\[
+ Hpkd/(p-1)^2<2Hd<(k+1-H)^2 .
+\]
+As $d=o(H)$, the prime number theorem gives $p\sim H$ and $k\sim H$.
+
+For necessity, give each row in a single block exactly the list
+\[
+    A_i=\{c_i+L(e_i+3\ell): 0\le\ell<m\},\qquad 1\le m\le n.
+\]
+The block bit is constant, so an equality of sums of the chosen
+cell numbers gives an integer equality of centred pair sums.
+Hence the chosen cell numbers must form a Sidon set of size $H$
+in $[0,m-1]$. The Erd\H{o}s--Tur\'an bound \cite{et}
+gives $H\le\sqrt m+O(m^{1/4})$, as required.
+\end{proof}
+
+\newpage
+\phead{14}{Separation and integer perturbations}
+
+Nathanson \cite{delta} studies Sidon sets whose entire sumset is
+$\Delta$-separated in an integer interval. Kohayakawa, Lee, Moreira
+and R\"odl \cite{strong} use strong Sidon inequalities to preserve
+distinct sums under suitable perturbations. Our lists prescribe
+possible locations separately in each row. We next consider a
+single cyclic window, with no restrictions on the lists.
+
+Separation by $\Delta$ implies
+\[
+                  M\ge\Delta\bigl(H(H-1)+1\bigr).
+\]
+Indeed, the $H(H-1)$ directed differences and zero are pairwise
+$\Delta$-separated. Compare $z_i-z_j$ with $z_k-z_l$ by
+comparing the sums $z_i+z_l$ and $z_k+z_j$. For a comparison
+with zero, compare $z_i+z_i$ with $z_i+z_j$. The cyclic gaps
+sum to $M$.
+When $H-1$ is a prime power equality follows by multiplying a
+Singer difference set \cite{singer} by $\Delta$ and scaling its
+modulus by the same factor. Repeating the $H$ entries periodically
+works on every window.
+
+Fix a positive integer $T$. Call a window \emph{stable} if
+$z_i+u_i$ is Sidon modulo $M$ for every independent choice of
+integers $0\le u_i\le T$. Subtracting the minimum perturbation
+shows that this covers all integer perturbations of oscillation
+at most $T$. Separation by $2T+1$ suffices.
+The converse fails already for the two entries $0,3$ modulo $7$
+and $T=2$. Their perturbed difference lies in $[1,5]$ and doubling
+is invertible, but $0$ and $6$ are only one unit apart.
+
+\begin{thm}\label{stable}
+A stable window of $H$ entries requires
+\[
+          M\ge (2T+1)\bigl(H(H-1)+1\bigr)-2HT .
+\]
+For even $M$ the right side can be increased by $2T$.
+Without prescribed lists the least possible modulus is
+$(1+o(1))(2T+1)H^2$ as $H\to\infty$, uniformly in $T$.
+\end{thm}
+
+Taking $T=H$ gives $M\ge 2H^3-3H^2+H+1$. For separation by
+$2H+2$ the first bound on this page gives $M\ge2H^3+2$.
+The cell construction with $w=H$, $L=4H$ in
+Proposition~\ref{cellorder} achieves $M\sim12H^3$ even with
+the prescribed omissions. The optimal leading constant with row restrictions remains open.
+
+\newpage
+\phead{15}{Counting short gaps}
+
+\begin{proof}[Proof of Theorem~\ref{stable}]
+On the circle of circumference $M$ place zero and the directed
+differences $d_{ij}=z_i-z_j$ for $i\ne j$. These
+$H(H-1)+1$ points remain distinct under every allowed perturbation.
+We call a consecutive gap short if it is below $2T+1$, and
+its deficit is the difference from $2T+1$.
+
+Every $d_{ij}$ has distance at least $T+1$ from zero, since its
+change can be any integer from $-T$ to $T$. For two distinct
+directed differences the change in $d_{ij}-d_{kl}$ is
+\[
+                         u_i+u_l-u_j-u_k .
+\]
+If $i=k$ or $j=l$ this ranges over $[-T,T]\cap\mathbb Z$.
+For reverse pairs $(i,j)=(l,k)$ it ranges over the even
+integers of $[-2T,2T]$. In all other cases it covers that entire
+integer interval. With four indices this follows by addition.
+With a repeated index on one side, the intervals
+$[2a-2T,2a]$ for $0\le a\le T$ cover $[-2T,2T]$,
+and reversing the signs gives the same range.
+
+Consequently, among unordered pairs of entries there is at most
+one at circular distance at most $2T$. Otherwise orient two
+such pairs to have positive differences in $[T+1,2T]$.
+They are not reverse pairs and their differences can be made equal.
+Thus there are at most $2(H-2)$ short gaps between differences
+sharing their first or their second index. Their other indices
+must be this unique short pair, and there are $H-2$ choices of
+the common index in either case. These gaps and the two adjacent
+to zero each have deficit at most $T$.
+
+A short gap between reverse differences requires the smaller
+positive representative $d$ of the two to satisfy
+$M/2-T\le d\le M/2$, since $2d>2T$.
+There is at most one such unordered pair by the same argument.
+Its deficit is at most $2T$. If $M$ is even, $M-2d$ is even
+and can be cancelled, ruling out this short gap. Every unordered
+pair of points accounts for at most one gap since there are at
+least three points. The sum of the deficits is thus at most
+\[
+       \bigl(2(H-2)+2\bigr)T+2T=2HT ,
+\]
+with the last $2T$ omitted for even $M$. Subtracting these
+deficits from $(2T+1)(H(H-1)+1)$ gives the finite bounds.
+
+For the upper estimate take the least prime $p>H$ and any $H$
+marks of Ruzsa's set. Multiply them and their modulus by $2T+1$.
+The resulting separation suffices for stability, and
+$p(p-1)\sim H^2$ by the prime number theorem. Repeating these
+entries gives the same estimate for the sliding problem.
+\end{proof}
+
+\newpage
+\phead{16}{Verification}
 The Lean module \texttt{TranslatedRulers} proves Theorem~\ref{main}
 for eight slopes. It excludes equal sums where the least index on
 one side precedes both indices on the other. Any disjoint pairs can
@@ -549,11 +879,29 @@ both extremal claims by intersecting bit masks and exhibits obstructed
 chains. Separation under the wider rule, extremal examples, sharpness,
 other moduli and extensions are proved on paper.
 
+\textbf{Cells and perturbations.}
+The module \texttt{MarkWindows} imports the Ruzsa construction,
+the second moment bound, the integer tail estimate and the
+selection lemmas. Its \texttt{pair\_selection} specializes to
+$w=H$, $L=4H$, $c_i=i$. It gives one selection from finite lists
+of natural numbers on a finite set of rows, excluding equal sums
+in both integer columns $x_i$ and $2i-x_i$ by the least-index test
+above. The general cell theorem, circular spacing, integer
+perturbation bounds and asymptotics are proved on paper.
+
+The script \texttt{cells.py} checks the moment formula for every
+set of cells for $p=3,5$, checks circular gaps on 1,248 windows
+from sample lists, and exhausts 52,204 normalized sets below the
+stability bound for $H=2,3$, $1\le T\le4$, and $(H,T)=(4,1)$. These are finite
+tests. Occupancy for a particular arithmetic list is a separate
+question.
+
 \textbf{Acknowledgment.}
 OpenAI Codex assisted with the mathematics, verification and writing.
 This research preprint has not undergone peer review.
 
-\begingroup\small
+\newpage
+\begingroup
 \begin{thebibliography}{9}\raggedright\setlength{\itemsep}{2pt}
 \bibitem{et} P. Erd\H{o}s and P. Tur\'an,
 \href{https://doi.org/10.1112/jlms/s1-16.4.212}{On a problem of Sidon
@@ -569,6 +917,25 @@ the isoperimetric approach},
 \bibitem{window} lfalive,
 \href{https://github.com/lfalive/math-papers/blob/main/paper/window-rulers/paper.pdf}{Simultaneous Sidon selections on overlapping intervals},
 research preprint (2026).
+\bibitem{ruzsa} I. Z. Ruzsa,
+\href{https://doi.org/10.4064/aa-65-3-259-282}{Solving a linear
+equation in a set of integers I},
+\emph{Acta Arith.} \textbf{65} (1993), 259--282.
+\bibitem{cill} J. Cilleruelo,
+\href{https://doi.org/10.1007/s00493-012-2819-4}{Combinatorial
+problems in finite fields and Sidon sets},
+\emph{Combinatorica} \textbf{32} (2012), 497--511.
+\bibitem{delta} M. B. Nathanson,
+\href{https://arxiv.org/abs/2608.07416v4}{Sidon sets with
+$\Delta$-separated sumsets}, arXiv:2608.07416v4 (2026).
+\bibitem{strong} Y. Kohayakawa, S. J. Lee, C. G. Moreira and V. R\"odl,
+\href{https://doi.org/10.1016/j.jcta.2021.105490}{On strong Sidon sets
+of integers}, \emph{J. Combin. Theory Ser. A} \textbf{183}
+(2021), 105490.
+\bibitem{singer} J. Singer,
+\href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{A theorem
+in finite projective geometry and some applications to number theory},
+\emph{Trans. Amer. Math. Soc.} \textbf{43} (1938), 377--385.
 \end{thebibliography}
 \endgroup
 \end{document}
