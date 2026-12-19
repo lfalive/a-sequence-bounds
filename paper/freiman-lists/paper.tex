@@ -1,0 +1,532 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Freiman homomorphisms with prescribed lists},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace LISTS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\newcommand{\C}[1]{\mathbb Z/#1\mathbb Z}
+
+\newcommand{\pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\U}{U_k}
+\newcommand{\SN}{\mathcal S}
+\newcommand{\ran}{\operatorname{rank}}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+{\LARGE\bfseries\color{ink}Freiman homomorphisms\\[3pt]with prescribed lists\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+Given $k$ lists of integers, we seek one representative per list
+so that equal pair sums of representatives force equal sums of
+indices modulo $k$. We prove that lists of size
+$k\exp(O(\log k/\log\log k))$ suffice, with arbitrary overlaps.
+In fact, one partial Freiman homomorphism takes \emph{every} value
+on \emph{every} list. As a consequence, $k$ lists of size
+$k^{2+o(1)}$ have a Sidon system of representatives. The exponent
+is sharp. Our proof uses several random affine maps to the circle.
+A high moment of the weighted count for each label is controlled
+by the rank of an integer matrix. We count the exceptional
+frequencies by lifting short walks in the cyclic group.
+
+\phead{1}{A common map for many lists}
+
+Write $C_k=\C{k}$. A Freiman $2$-homomorphism on $X\subseteq\Z$
+is a map $f:X\to C_k$ satisfying
+\begin{equation}\label{hom}
+ x+y=u+v\quad\Longrightarrow\quad f(x)+f(y)=f(u)+f(v)
+ \qquad(x,y,u,v\in X).
+\end{equation}
+Repeated summands are allowed. All logarithms are natural.
+
+\begin{thm}\label{main}
+For each $\varepsilon>0$ and all sufficiently large $k$,
+let $A_1,\ldots,A_k$ be sets of at least $k^{1+\varepsilon}$ integers
+each. There exist $X\subseteq\bigcup_i A_i$ and a Freiman
+$2$-homomorphism $f:X\to C_k$ with
+\[
+                  f(X\cap A_i)=C_k\qquad(1\le i\le k).
+\]
+The same conclusion holds for sets of size at least
+\begin{equation}\label{size}
+        k\exp\!\left(B\,\frac{\log k}{\log\log k}\right)
+\end{equation}
+for an absolute constant $B$ and all sufficiently large $k$.
+\end{thm}
+
+Choose $x_i\in X\cap A_i$ with $f(x_i)=i\bmod k$. These integers
+are distinct and $x_i+x_j=x_u+x_v$ implies $i+j=u+v$ in $C_k$.
+One may instead prescribe any permutation of the labels after
+constructing the map.
+
+\newpage
+\phead{2}{Weighted counts on the circle}
+
+For identical lists, the sharper upper bound
+$O(k(\log k)^{\log_2 3})$ and the lower bound
+$(2/3-o(1))k\log k$ follow from~\cite{cyclic}.
+The latter applies here as well. A single random projection, as
+in~\cite{br,affine}, gives pairwise independence. We use it to
+bound the total mass of a list. To control the distribution of this
+mass among labels we use higher moments.
+
+For $j=1,\ldots,d$ choose $\alpha_j,\beta_j$ uniformly on the circle
+$\T=\R/\Z$ and $c_j$ uniformly in the group of units $\U=C_k^\times$.
+All choices are independent. For $x\in\Z$ put
+\[
+ Y_j(x)=\alpha_jx+\beta_j\in\T,\qquad
+ kY_j(x)=z_j(x)+r_j(x),\qquad -1/2\le r_j(x)<1/2,
+\]
+where we use a real lift of $Y_j(x)$ and $z_j(x)\in\Z$. The residue
+of $z_j(x)$ modulo $k$ is independent of the lift. Set
+\[
+ \psi(r)=4\max(1-4|r|,0),\quad
+ W(x)=\prod_{j=1}^d\psi(r_j(x)),\quad
+ f(x)=\sum_{j=1}^d c_j z_j(x)\in C_k .
+\]
+On $X=\{x:W(x)>0\}$ the map $f$ satisfies~\eqref{hom}. Indeed,
+if $x+y=u+v$, the difference of the corresponding pair sums of
+the four lifted $kY_j$ belongs to $k\Z$. The corresponding difference
+of residuals is therefore an integer. Each residual has absolute
+value less than $1/4$, so this integer vanishes.
+
+Fix a list $A$ of $N$ distinct integers and $b\in C_k$. Write
+\[
+ P_A=\sum_{x\in A}W(x),\qquad
+ Q_{A,b}=\sum_{x\in A} W(x)\big(k\ind_{\{f(x)=b\}}-1\big).
+\]
+Each $r_j(x)$ is uniform on $[-1/2,1/2)$ and $\int_{\R}\psi=1$.
+For distinct $x,y$, $Y_j(x)$ is uniform conditional on $\alpha_j$,
+while $Y_j(y)-Y_j(x)=(y-x)\alpha_j$ is uniform. Thus $W(x)$ and
+$W(y)$ are independent. Since $0\le W\le4^d$,
+\begin{equation}\label{P}
+ \E P_A=N,\qquad \Var P_A\le4^d N,\qquad
+ \pp(P_A<N/2)\le 4^{d+1}/N.
+\end{equation}
+If $P_A\ge N/2$ and $|Q_{A,b}|\le N/4$, at least $N/(4^{d+1}k)$
+points of $X\cap A$ have label $b$, since their total weight is
+$(P_A+Q_{A,b})/k$.
+
+\newpage
+\phead{3}{A moment bound by rank}
+
+Write $\e(y)=\exp(2\pi\mathrm i y)$. The Fourier transform of $\psi$ is
+\[
+ \Phi(\xi)=\int_{\R}\psi(r)\e(-\xi r)\,dr
+ =\left(\frac{\sin(\pi\xi/4)}{\pi\xi/4}\right)^2,\qquad\Phi(0)=1 .
+\]
+For an absolute $\gamma>0$ we have, writing $\norm{\cdot}$ for distance to $\Z$,
+\begin{equation}\label{phi}
+ 0\le\Phi(y)\le\exp(-\gamma\norm{y}^2),\quad
+ \sum_{n\in\Z}\Phi(n+y)\le C,\quad
+ \sum_{|n+y|>R}\Phi(n+y)\le C/R\quad(R\ge1).
+\end{equation}
+The first bound follows by Taylor expansion at zero and strict decay
+below $1$ away from zero. The other two use $\Phi(y)\ll(1+y^2)^{-1}$.
+We enlarge the absolute constant $C\ge4$ as necessary.
+
+For $a\in C_k$ define the continuous periodic function
+\[
+ H_a(y)=\sum_{z\in\Z}\psi(ky-z)\e(az/k)
+      =\sum_{v\equiv a\ (k)}\Phi(v/k)\e(vy).
+\]
+Integrating over a period gives the second expression by summing
+over $z$ modulo $k$. The series converges absolutely by~\eqref{phi}.
+Orthogonality on $C_k$ gives
+\[
+ W(x)(k\ind_{\{f(x)=b\}}-1)
+   =\sum_{u\in C_k\setminus\{0\}}\e(-ub/k)
+               \prod_{j=1}^d H_{c_ju}(Y_j(x)).
+\]
+Let $t\ge2$ be even and $d\ge t$. For $\mathbf u\in(C_k\setminus\{0\})^t$
+and $\mathbf v\in\Z^t$ put
+\[
+ \mu_{\mathbf u}(\mathbf v)=
+  \E_{c\in\U}\ind_{\{\mathbf v\equiv c\mathbf u\ (k)\}}
+       \prod_{\ell=1}^t\Phi(v_\ell/k).
+\]
+This nonnegative measure has mass at most $C^t$ and no mass at zero.
+For $1\le s\le t$, write $M_s(\mathbf u)$ for the supremum of
+$\mu_{\mathbf u}(V\cap\Z^t)$ over $s$-dimensional subspaces
+$V\le\Q^t$.
+
+\begin{lem}\label{moment}
+Uniformly in $A,b$,
+\begin{equation}\label{momentbound}
+  \frac{\E|Q_{A,b}|^t}{N^t}\le
+   \sum_{s=1}^t N^{-s}\binom ds C^{ts}
+                \sum_{\mathbf u}M_s(\mathbf u)^{d-s}.
+\end{equation}
+\end{lem}
+
+\newpage
+\begin{proof}
+Expand the $t$th power, equal to the absolute $t$th power since
+$Q_{A,b}$ is real. For $\mathbf x\in A^t$, the $j$th circle coordinate
+contributes a row $\mathbf v_j\in\Z^t$ of frequencies. Integration in
+$\alpha_j,\beta_j$ imposes
+\[
+     \mathbf v_j\cdot\mathbf x=0,\qquad
+     \mathbf v_j\cdot\mathbf 1=0.
+\]
+Drop the second condition after taking absolute values of the phases
+$\e(-b\sum_\ell u_\ell/k)$. Averaging the remaining coefficients
+over the independent $c_j$ gives $\prod_j\mu_{\mathbf u}(\mathbf v_j)$.
+
+A matrix of rational rank $s$ has at most $N^{t-s}$ solutions
+$\mathbf x\in A^t$ to the first set of conditions, by fixing the
+coordinates outside $s$ pivot columns. This includes tuples with
+repeated entries. Rank zero contributes nothing. For rank $s$ choose
+$s$ row positions forming a basis. Their unrestricted mass is at most
+$C^{ts}$. Each other row belongs to their span and contributes mass
+at most $M_s(\mathbf u)$. This yields~\eqref{momentbound}.
+\end{proof}
+
+\phead{4}{Mass in a rational subspace}
+
+\begin{lem}\label{mass}
+For $1\le s\le t$ and all $\mathbf u$ as above,
+\[
+ M_s(\mathbf u)\le L_s:= C^{s+1}(1+t-s)^{-1/8}.
+\]
+\end{lem}
+
+\begin{proof}
+Choose $s$ pivot coordinates of an $s$-dimensional subspace $V$,
+so projection onto them is injective on $V$. For fixed $c$ the
+weights on those coordinates sum to at most $C^s$ even without the
+subspace constraint. There is at most one completion in $V$.
+By~\eqref{phi} its remaining factors are bounded by
+$\prod_{\ell\in J}\exp(-\gamma\norm{cu_\ell/k}^2)$, where $J$ is the
+set of $m=t-s$ nonpivot coordinates. For $m=0$ this already suffices.
+Otherwise H\"older's inequality bounds the average of this product by
+\[
+       \max_{a\in C_k\setminus\{0\}}
+               \E_{c\in\U}\exp(-\gamma m\norm{ca/k}^2).
+\]
+The exclusion of zero in \emph{every} coordinate of $\mathbf u$
+is used here.
+
+\newpage
+For $a$ of additive order $r\ge2$ the fraction $ca/k$ modulo $1$
+is uniform among reduced fractions with denominator $r$. Indeed,
+reduction of units modulo a divisor is surjective by the Chinese
+remainder theorem. For $0<\rho<1/2$,
+\begin{equation}\label{unit}
+ \pp_{c\in\U}(\norm{ca/k}\le\rho)\ll \sqrt{\rho}.
+\end{equation}
+The probability is zero for $r<1/\rho$. Otherwise counting reduced
+residues in the two end intervals by inclusion-exclusion gives
+$2\rho+O(\tau(r)/\varphi(r))$, where $\tau$ and $\varphi$ are the
+divisor count and Euler totient. We have $r/\varphi(r)\le\tau(r)$
+and $\tau(r)\ll r^{1/4}$. The latter follows from
+$e+1\le p^{e/4}$ for $p\ge16$ and a constant factor at each smaller
+prime. Thus $\tau(r)/\varphi(r)\ll r^{-1/2}\le\sqrt\rho$.
+For $m>16$ use $\rho=m^{-1/4}$ in~\eqref{unit}. The average is
+$O(m^{-1/8})+\exp(-\gamma\sqrt m)$. Bounded $m$ costs an absolute
+factor.
+\end{proof}
+
+\phead{5}{Counting exceptional frequencies}
+
+\begin{lem}\label{count}
+For any $\eta>0$ and $1\le s\le t$,
+\begin{equation}\label{countbound}
+ \#\{\mathbf u:M_s(\mathbf u)\ge\eta\}
+       \le k^s\left(C^t(1+\log k)\eta^{-2}\right)^{t^2}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Let $C_0$ be a constant for the two sums in~\eqref{phi}.
+Suppose such a $\mathbf u$ exists. Then $\eta\le C_0^t$.
+Fix a subspace $V$ of dimension $s$ with mass at least $\eta/2$.
+With $R=(8C_0)^t/\eta$, the mass on vectors with any
+$|v_\ell|>Rk$ is at most $t C_0^t/R\le\eta/4$.
+The mass for a fixed unit, before averaging, is at most $C_0^t$.
+Consequently there is a set $D\subseteq\U$ with
+\[
+ \delta:=\frac{|D|}{k}\ge\frac{\eta\,\varphi(k)}{4C_0^t k}
+\]
+such that for each $c\in D$ there exists
+$\mathbf v_c\in V\cap\Z^t$ congruent to $c\mathbf u$ modulo $k$
+and of supremum norm at most $Rk$.
+
+\newpage
+On $C_k$ allow steps in $D\cup(-D)$. The resulting graph is
+connected since any one unit generates the additive group.
+Its diameter is at most $3/\delta$. Indeed, along a shortest path
+of length $h$ the vertices at positions $0,3,6,\ldots,3\lfloor h/3\rfloor$
+have disjoint neighborhoods, each of size at least $|D|$. Thus
+$(1+\lfloor h/3\rfloor)|D|\le k$.
+
+For each $a\in C_k$ choose a shortest path from $0$ to $a$ and
+replace each step $\pm c$ by $\pm\mathbf v_c$. The sum $\mathbf w_a$
+of these vectors satisfies
+\[
+ \mathbf w_a\in V\cap\Z^t,\qquad
+ \mathbf w_a\equiv a\mathbf u\pmod k,\qquad
+ \norm{\mathbf w_a}_\infty\le3Rk/\delta .
+\]
+Consider the rational span $V'$ of the integer vectors
+\[
+       \mathbf z_a=(\mathbf w_a+\mathbf w_1-\mathbf w_{a+1})/k
+                 \qquad(a\in C_k).
+\]
+We have $V'\le V$. Translation by one permutes the group, so
+\[
+             \sum_{a\in C_k}\mathbf z_a=\mathbf w_1.
+\]
+In particular $\mathbf u$ is a reduction modulo $k$ of an element
+of $V'\cap\Z^t$.
+
+We can specify $V'$ by at most $s$ of the $\mathbf z_a$,
+padding with zero vectors to length $s$. Each coordinate has
+absolute value at most
+\[
+ \frac{9R}{\delta}\le C_1^t\,\frac{k}{\varphi(k)}\,\eta^{-2}
+             \le C_2^t (1+\log k)\eta^{-2},
+\]
+where the last inequality uses
+\[
+ \frac{k}{\varphi(k)}\le
+  \prod_{p\mid k}(1+1/p)\prod_{p\mid k}(1-p^{-2})^{-1}
+  \le \zeta(2)\sum_{a\le k}a^{-1}.
+\]
+All products here run over prime divisors. For each specified $V'$,
+the subgroup $V'\cap\Z^t$ is free abelian of rank at most $s$.
+Its reduction modulo $k$ therefore has at most $k^s$ elements,
+including when $k$ is composite. Counting the $st\le t^2$ integer
+coordinates above and enlarging $C$ proves~\eqref{countbound}.
+\end{proof}
+
+\newpage
+\phead{6}{Putting the bounds together}
+
+For each rank $s$ let $T_s$ be the sum of
+$\prod_{j=1}^d\mu_{\mathbf u}(\mathbf v_j)$ over all $\mathbf u$
+and all $d$-row matrices of rank $s$. No equations involving
+$\mathbf x$ are imposed in $T_s$.
+
+\begin{cor}\label{rank}
+For $d-s\ge4t^2$ we have
+\[
+ T_s\le 2\binom ds C^{ts} k^s
+       \big(C^t(1+\log k)\big)^{t^2}
+       L_s^{d-s-2t^2},\qquad L_s=C^{s+1}(1+t-s)^{-1/8}.
+\]
+In particular,
+\begin{equation}\label{compact}
+ \frac{\E|Q_{A,b}|^t}{N^t}\le
+ \exp\!\big(O(t^3+t^2\log(1+\log k)+t\log d)\big)
+       \sum_{s=1}^t (k/N)^s L_s^d
+\end{equation}
+when $d-t\ge4t^2$.
+\end{cor}
+
+\begin{proof}
+For $p=d-s$ use Lemmas~\ref{mass} and~\ref{count} to write
+\begin{align*}
+ \sum_{\mathbf u}M_s(\mathbf u)^p
+ &=\int_0^{L_s}p\eta^{p-1}
+           \#\{\mathbf u:M_s(\mathbf u)\ge\eta\}\,d\eta\\
+ &\le k^s\big(C^t(1+\log k)\big)^{t^2}
+       \frac{p}{p-2t^2} L_s^{p-2t^2}.
+\end{align*}
+The fraction is at most $2$. The row basis argument in
+Lemma~\ref{moment} gives the stated bound on $T_s$. In
+$\sum_s N^{-s}T_s$, replacing $L_s^{d-s-2t^2}$ by $L_s^d$ costs
+at most $(1+t)^{(s+2t^2)/8}$, absorbed in~\eqref{compact}.
+\end{proof}
+
+\textbf{Fixed $\varepsilon$.}
+Fix $\varepsilon>0$ and $N\ge k^{1+\varepsilon}$. Choose
+$\lambda>0$ so small that $2\lambda\log C<\varepsilon/2$ and
+put $d=\lceil\lambda\log k\rceil$. For all $s\ge1$ and sufficiently
+large $k$,
+\[
+       (k/N)^s C^{(s+1)d}\le k^{-\varepsilon s/2}.
+\]
+
+Choose a fixed even $t$ so large that $\varepsilon t/4>4$ and
+$\lambda\log(1+t/2)/8>4$. For $s>t/2$ the displayed bound is
+at most $k^{-4}$. For $s\le t/2$ the additional factor
+$(1+t-s)^{-d/8}$ is at most $k^{-4}$. Thus~\eqref{compact} yields
+$\E|Q_{A,b}/N|^t\le k^{-4+o(1)}$.
+
+\newpage
+\phead{7}{Simultaneous coverage}
+
+By truncation we may take all lists to have size $N$. We first
+finish the fixed-$\varepsilon$ assertion. The probability that
+some list has $P_A<N/2$ is at most $k4^{d+1}/N=o(1)$
+by~\eqref{P}. Markov's inequality and the union bound over the $k^2$
+pairs $(A,b)$ give
+\[
+       \pp\big(\exists\, A,b:\ |Q_{A,b}|>N/4\big)
+                 \le k^2 4^t k^{-4+o(1)}=o(1).
+\]
+We may therefore realize both requirements, which proves the
+first assertion of Theorem~\ref{main} by Section~2.
+
+\textbf{Quantitative form.}
+Fix a constant $a>0$ and put $D=64(a+4)$. For large $k$, take
+\[
+ \ell=\log k,\quad H=\log\ell,\quad
+ d=\left\lceil D\ell/H\right\rceil,\quad
+ t=2\left\lfloor\ell^{1/4}/2\right\rfloor,\quad B=8D\log C .
+\]
+Suppose $N\ge k\exp(B\ell/H)$. Then $d-t\ge4t^2$ and the prefactor
+in~\eqref{compact} is $k^{o(1)}$.
+For all $s\ge1$,
+\[
+    (k/N)^s C^{(s+1)d}\le \exp\!\left(-Bs\ell/(2H)\right).
+\]
+For $s>t/2$ this decays faster than any fixed negative power of $k$.
+For $s\le t/2$, $\log(1+t-s)\ge(1/4-o(1))H$ and hence
+\[
+ (1+t-s)^{-d/8}\le k^{-D/32+o(1)}.
+\]
+Since $t4^t=k^{o(1)}$ we obtain, uniformly in $A,b$,
+\begin{equation}\label{tail}
+      \pp(|Q_{A,b}|>N/4)\le k^{-D/32+o(1)}.
+\end{equation}
+Again $k4^{d+1}/N=o(1)$, proving Theorem~\ref{main}, for example with
+$a=1$. More precisely, conditional on all $P_A\ge N/2$, the
+probability that some label occurs on fewer than $N/(4^{d+1}k)$
+points of some list is at most $k^{-a}$ for large $k$, by
+\eqref{tail} and the union bound. The conditioning event has
+probability $1-o(1)$. The polynomial rate here concerns
+the conditional probability.
+
+\newpage
+\phead{8}{Sidon representatives}
+
+Say that distinct integers $x_1,\ldots,x_k$ are Sidon if
+$x_i+x_j=x_u+x_v$ forces the two index pairs to agree as unordered
+pairs, including multiplicities. Write $\SN(k)$ for the least $n$
+such that any $k$ lists of $n$ distinct integers each admit Sidon
+representatives $x_i\in A_i$.
+
+\begin{cor}\label{sidon}
+As $k\to\infty$,
+\[
+   \boxed{\displaystyle
+   \binom k2+1\ \le\ \SN(k)\
+   \le\ k^2\exp\!\left(O\!\left(\frac{\log k}{\log\log k}\right)\right).}
+\]
+\end{cor}
+
+\begin{proof}
+The lower bound follows by taking every list equal to
+$\{1,\ldots,n\}$. The $\binom k2$ positive differences between
+Sidon representatives are distinct.
+
+For the upper bound let $p$ be a prime with $k<p<2k$ and take
+$m=4p^2$. Use the Erd\H os--Tur\'an construction~\cite{et}
+\[
+              b_i=2pi+[i^2]_p,\qquad 1\le i\le k,
+\]
+where brackets denote least nonnegative residues. These labels
+lie in $[0,2p^2)$, so equality of two pair sums in $C_m$ is equality
+of integer sums. Reading the quotient and remainder modulo $2p$
+gives equality of index sums and equality of sums of squares modulo
+$p$. The products of the indices are therefore equal modulo the odd
+prime $p$. Both pairs are the roots, with multiplicities, of the same
+monic quadratic over $\F_p$. As $k<p$ the pairs agree.
+
+Apply Theorem~\ref{main} with $m$ in place of $k$, repeating lists
+to reach $m$ lists. The threshold~\eqref{size} for $m$ has the
+claimed order since $m<16k^2$. Pick $x_i\in A_i\cap X$ with
+$f(x_i)=b_i$. By~\eqref{hom} these representatives are Sidon.
+\end{proof}
+
+\textbf{Other ambient groups.}
+The results extend to torsion-free abelian groups. The subgroup
+generated by the finite union of the lists is free abelian of finite
+rank. An integer linear form separates its finitely many listed
+elements, for example by evaluating their coordinate polynomials at
+an integer outside the finite set of roots of pairwise differences.
+Pull back the map on the integer image. All original equalities
+of pair sums persist under the linear form.
+
+\newpage
+\phead{9}{Further questions}
+
+The gain in Theorem~\ref{main} over a second-moment argument comes
+from the decay of the Fourier transform on nonzero frequencies in
+many coordinates. In~\eqref{compact}, increasing $t$ saves a factor
+roughly $t^{d/8}$ at low rank. The present cost of counting subspaces
+limits $t$ to a power of $\log k$. It would be interesting to obtain
+an upper bound $k(\log k)^{O(1)}$ for arbitrary lists, matching the
+scale known for identical lists up to powers of the logarithm.
+
+For Sidon representatives, identical lists require only $O(k^2)$
+elements by the theorem of Koml\'os, Sulyok and Szemer\'edi~\cite{kss}.
+Can the extra factor in Corollary~\ref{sidon} also be removed when
+the lists are different? The proof imposes a prescribed Sidon
+labelling in a larger cyclic group. A direct selection might exploit
+the freedom to choose the labels during the construction.
+
+\textbf{Verification.}
+The Lean~4 file \texttt{FreimanLists.lean} verifies the finite algebraic
+step in Lemma~\ref{count}. If all defects $\mathbf z_a$ lie in a fixed
+finite set $E$ containing zero and have rational span of dimension
+at most $s$ for each $\mathbf u$, then at most $|E|^s k^s$ frequencies
+are possible. The companion \texttt{Check.lean} specializes this
+bound to an integer box.
+
+The program \texttt{exact.py} checks the second and fourth moments
+on a finite circle of order $8k$ for $k=3,4,6$. It compares direct
+enumeration with a Fourier expansion using exact integer arithmetic
+in a cyclotomic ring. In this test, orthogonality gives congruences
+modulo $8k$. The integer equations of Lemma~\ref{moment} use continuous
+circles. The analytic estimates and asymptotic results have paper
+proofs.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{5pt}
+\bibitem{br} A. Bailleul and R. Riblet,
+\emph{On the largest Sidon subset in a finite subset of $\mathbb R^N$},
+\href{https://arxiv.org/abs/2605.03181v1}{arXiv:2605.03181v1}.
+\bibitem{et} P. Erd\H os and P. Tur\'an,
+\href{https://www.renyi.hu/~p_erdos/1941-01.pdf}{\emph{On a problem of
+Sidon in additive number theory, and on some related problems}},
+J. London Math. Soc. \textbf{16} (1941), 212--215.
+\bibitem{kss} J. Koml\'os, M. Sulyok and E. Szemer\'edi,
+\emph{Linear problems in combinatorial number theory},
+Acta Math. Acad. Sci. Hungar. \textbf{26} (1975), 113--121.
+\bibitem{affine} lfalive,
+\href{https://github.com/lfalive/math-papers/blob/main/paper/sidon-subsets/paper.pdf}{\emph{Sidon subsets of arbitrary sets by random affine maps}},
+research preprint, 19 December 2026.
+\bibitem{cyclic} lfalive,
+\href{https://github.com/lfalive/math-papers/blob/main/paper/cyclic-representatives/paper.pdf}{\emph{Freiman maps from subsets of integers onto cyclic groups}},
+research preprint, 19 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

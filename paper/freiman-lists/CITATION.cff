@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the preprint and include the proof commit for reproducibility."
+type: software
+title: "Freiman homomorphisms with prescribed lists in Lean 4"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "additive combinatorics"
+  - "Lean 4"
+  - "Freiman homomorphisms"
+  - "Sidon sets"
+  - "cyclic groups"
+preferred-citation:
+  type: unpublished
+  title: "Freiman homomorphisms with prescribed lists"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/freiman-lists/paper.pdf"
