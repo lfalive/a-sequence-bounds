@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets"]
 
 [[require]]
 name = "mathlib"
@@ -86,3 +86,19 @@ srcDir = "paper/sidon-pairs/lean"
 [[lean_lib]]
 name = "JointWindows"
 srcDir = "paper/window-rulers/lean"
+
+[[lean_lib]]
+name = "SidonAxes"
+srcDir = "paper/sidon-pairs/lean"
+
+[[lean_lib]]
+name = "SidonArc"
+srcDir = "paper/sidon-pairs/lean"
+
+[[lean_lib]]
+name = "SidonBudget"
+srcDir = "paper/sidon-pairs/lean"
+
+[[lean_lib]]
+name = "SidonOffsets"
+srcDir = "paper/sidon-pairs/lean"

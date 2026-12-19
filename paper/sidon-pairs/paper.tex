@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace PRESCRIBED SUMS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace v2 \enspace / \enspace 20 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -30,21 +30,23 @@
 \begin{document}
 {\fontsize{20}{24}\selectfont\bfseries\color{ink}Sidon selections of pairs with prescribed sums\par}
 \medskip
-{\large lfalive}\hfill{\small 19 December 2026}
+{\large lfalive}\hfill{\small \href{https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf}{First posted 19 December 2026}\enspace / \enspace Revised 20 December 2026 (v2)}
 \medskip
 
 \textbf{Abstract.}
-Given $k$ distinct integers $t_i$, we choose $x_i$ from a prescribed
-list and take both $x_i$ and $t_i-x_i$. For all sufficiently large $k$,
-lists of size $Ck^3/\log k$ suffice to make the $2k$ entries distinct
-and Sidon, including sums across columns. If each nonzero difference
-in a list has bounded multiplicity, $C'k^{3/2}/\sqrt{\log k}$ suffices.
-We control the number of completions of two fixed choices by forbidding
-a small collection of partial sums, then apply a matching theorem of
-Delcourt and Postle. The criterion uses additive energy and a second
-bound on differences. At the stated energy threshold the second bound
-is automatic for list sizes above $k^{2+\eta}$ for fixed $\eta>0$.
-A construction shows why it cannot simply be dropped at size $k^2/16$.
+Given distinct integers $t_1,\ldots,t_k$, choose $x_i$ from a prescribed
+list so that the $2k$ entries $x_i,t_i-x_i$ are jointly Sidon,
+including mixed sums and doubles. For arbitrary lists we prove that
+$Ck^{17/6}(\log k)^2$ choices per row suffice for large $k$.
+The same order suffices with up to $k^{2/3}$ compatible pairs already
+fixed. An affine projection assigns labels from two copies of a parabola.
+We use a second moment to bound the number of exceptional rows,
+then choose their entries by controlling a sum of exponentials.
+For simultaneous selection on the cliques of a graph we give a
+separate criterion using additive energy, difference counts and a
+matching theorem of Delcourt and Postle. For lists with bounded
+nonzero difference multiplicities this gives $O(k^{3/2}/\sqrt{\log k})$
+choices, with $k$ bounding the size of each closed neighbourhood.
 
 \phead{1}{Selecting both endpoints}
 
@@ -77,8 +79,8 @@ so Cauchy--Schwarz gives $s^2b^2\le(L+b)(sb+b(b-1))$.
 Take $b=\lceil s^{3/2}\rceil$. If every listed entry must be the
 smaller endpoint, use the same lists with $t_i=2m+i$. The same
 argument in $[1,2m+k]$ gives $m\ge2k^2-O(k^{3/2})$.
-In both models we leave a gap between a quadratic lower bound and
-the sufficient $Ck^3/\log k$.
+This leaves a gap to the $Ck^{17/6}(\log k)^2$ bound in
+Theorem~\ref{assigned} (Section~9).
 
 \newpage\phead{2}{A criterion for almost full use of every list}
 
@@ -115,8 +117,8 @@ each row, each satisfying the Sidon condition on every clique.
 \end{thm}
 
 Here and below $\log$ is natural. All size guarantees are asymptotic.
-The constants and the starting point depend on the matching theorem
-in Section~6. The argument gives no small numerical threshold.
+For Theorem~\ref{main} and Corollary~\ref{length} the constants and
+starting point depend on the matching theorem in Section~6.
 
 \textbf{Overlapping intervals.}
 For rows indexed by the positive integers, join distinct rows at
@@ -484,7 +486,661 @@ $U$ are too short to cross two distinct blocks in $A_0$. Hence
 This has order $n^4$, whereas $M^3/k^{2+\delta}$ has order
 $n^{4-\delta}$.
 
-\newpage\phead{9}{Relation to previous results}
+\newpage\phead{9}{Arbitrary lists for one finite set of targets}
+
+\begin{thm}\label{assigned}
+There are absolute constants $C,k_0$ with the following property.
+For an integer $k\ge k_0$ let at most $k$ rows have distinct integer
+targets and arbitrary integer lists of size at least
+\[
+                  m=\left\lceil C k^{17/6}(\log k)^2\right\rceil.
+\]
+One can choose $x_i\in A_i$ so that all the entries $x_i,t_i-x_i$
+together form a Sidon sequence. If the lists have at least $m'\ge m$
+entries each, there are at least $m'-m+1$ selections disjoint in each row.
+\end{thm}
+
+The last assertion follows by removing the chosen entry of each list
+and repeating. Thus lists of size at least $m/\eps$ give the fraction
+$1-\eps$ of the minimum list size. The targets can be arbitrarily far
+apart. The proof in Sections~10--14 is independent of Theorem~\ref{main}.
+We use a single set of at most $k$ rows throughout.
+
+\textbf{Idea of the proof.}
+We assign two labels to each of many rows. An entry qualifies if its
+two endpoints project to these labels. Every selection from the
+qualified lists will be Sidon. Some rows lose too many entries or have
+incompatible labels. We return to their full lists and choose for these
+exceptional rows first. A bound on the number of representations of a
+label sum or difference limits the effect of each exceptional choice
+on every other row.
+
+\textbf{Parameters.}
+Truncate each list arbitrarily to $m$ entries and delete the midpoint
+$2x=t_i$ if present. Denote the resulting list by $D_i$, of size
+$m_i\in\{m-1,m\}$. Put
+\[
+ L=\log k,\qquad h=k^{1/6}/L,\qquad q=\lceil h\rceil,
+ \qquad kh<p<2kh
+\]
+with $p$ an odd prime, available by Bertrand's postulate. We use a
+group of order $\asymp k^2h^4$ and will have $O(k/h)$ exceptional rows.
+The cost of handling them is governed by
+\[
+                     \frac{k}{h}\frac{k^2}{m}\le\frac{1}{CL}.
+\]
+All implicit constants in Sections~9--14 are absolute for $C\ge1$,
+with $k$ sufficiently large depending on $C$. In particular we may take
+$\log m\le4L$. We fix $C$ in Section~13.
+
+\newpage\phead{10}{Assigning the two labels}
+
+\textbf{A constant cyclic factor.}
+Write $C_b=\Z/b\Z$. We need a fixed finite $C_D$ with a set $A$
+such that
+\[
+             A-A=C_D,\qquad 0\notin 4A=A+A+A+A.
+\]
+This is a special case of the Haight--Ruzsa construction
+\cite{haight,more,nathhr}. We give a short proof adapting the
+induction on support size in the proof of \cite[Lemma~4.1]{more}.
+
+For $j=0,\dots,4$, construct a finite cyclic group and a function $f$
+from it to itself such that no four terms $f(x)+\epsilon x$,
+$\epsilon\in\{0,1\}$, sum to zero if they involve at most $j$
+different inputs $x$. Start with the trivial group for $j=0$.
+Given the group for $j$, list each configuration of $j+1$ distinct
+old inputs $a$, with multiplicities $m_a\ge1$, $\sum_a m_a=4$, and
+counts $0\le l_a\le m_a$ of terms using $\epsilon=1$.
+For each configuration adjoin a separate cyclic factor of prime order,
+all primes distinct, greater than four and coprime to the old order.
+The product is cyclic.
+
+The new function has old component $f$ of the old projection.
+In the factor for a configuration, on inputs with old projection $a$
+in that configuration and new coordinate $z$, use
+$1-l_a z/m_a$. Use zero for other projections. A zero sum with at
+most $j+1$ full inputs would need at least $j+1$ different old inputs.
+Thus each old input corresponds to a single full input in this sum.
+In the matching coordinate the sum is
+\[
+           \sum_a\{m_a(1-l_a z_a/m_a)+l_a z_a\}=4\ne0.
+\]
+This proves the induction. At $j=4$ take $A$ to consist of $f(x)$
+and $f(x)+x$ for all inputs. Every $x$ is a difference in $A$.
+
+\textbf{Projecting integers.}
+Use the group
+\[
+ G=\mathbb F_p^2\times C_q^2\times C_D,\qquad
+ M=|G|=p^2q^2D\asymp k^{8/3}/L^4 .
+\]
+For each coordinate of modulus $b$ independently choose $\alpha,\beta$
+independent and uniform on $\mathbb R/\Z$. Map $z\in\Z$ to the nearest
+integer to $b(2\alpha z+\beta)$ modulo $b$, using arbitrary real lifts.
+Require the rounding error in every coordinate to have magnitude
+less than $1/4$ for an endpoint to be used with a label.
+
+\newpage
+\textbf{Additive relations.}
+For endpoints meeting these tests, equality of two integer sums of
+two endpoints implies equality of the label sums. In each coordinate
+the four rounding errors total less than one in absolute value and
+the two intercepts on either side cancel. The same applies to equal
+differences. In particular, the labels of two such endpoints with sum
+$t_i$ must add to $H_i$, obtained by rounding
+$b(2\alpha t_i+2\beta)$ modulo $b$ in each coordinate. We may ignore
+ties, a null set. Each $H_i$ is uniform in $G$. For distinct rows
+$H_i,H_j$ are independent, since the integer matrix taking
+$(\alpha,\beta)$ to $(2\alpha t_i+2\beta,2\alpha t_j+2\beta)$ has
+determinant $4(t_i-t_j)\ne0$. The induced map of tori is surjective
+and sends uniform measure to uniform measure.
+
+\textbf{Decoding.}
+Write $H_i=(d,e,u,v,w)$ and set aside rows for which any of
+$d,u,v$ is zero. In $\mathbb F_p$ solve
+\[
+     a-b'=d,\qquad a+b'=e/d,\qquad P(z)=(z,z^2).
+\]
+Fix $c(w),c'(w)\in A$ with $c(w)-c'(w)=w$. Assign, in order, the labels
+\[
+       (P(a),u,0,c(w)),\qquad (-P(b'),0,v,-c'(w)).
+\]
+Their sum is $H_i$. If any field parameter $a$ or $b'$ occurs on
+two rows, set both rows aside. Given a nonzero $d$, the uniform
+coordinate $e$ makes each parameter uniform. By pairwise independence
+the expected number set aside is
+\[
+               O(k/q+k/p+k^2/p)=O(k/h).
+\]
+
+On the remaining rows the labels are distinct and Sidon. Indeed, a
+mixed sum has both $C_q$ coordinates nonzero and a pure sum has at
+least one zero. The two types of pure sum are separated by
+$0\notin4A$. The sum of two points on the parabola determines the
+sum and product of their parameters, hence the unordered pair.
+A mixed sum gives a nonzero difference of distinct parameters and
+their difference of squares, so it gives the parameters in order.
+Consequently every nonzero label difference also determines its
+ordered pair, by transposing an equality of differences.
+
+Call an entry \emph{qualified} if both endpoints meet the rounding
+tests and have their assigned labels. Choices in different rows
+need no further coordination for these rows to be Sidon.
+
+\newpage\phead{11}{How many entries qualify?}
+
+Fix a row before setting aside any rows. For the purpose of counting
+only, give a row with an invalid $H_i$ any fixed pair of labels with
+that total, depending just on $H_i$. Write $Y_i$ for the number of
+qualified entries. The labels and endpoints depend on the same
+projection. To treat this dependence, condition only on this row's
+vector of centres, with coordinates
+\[
+                C_i=\alpha t_i+\beta\pmod1.
+\]
+Given these centres, the slopes are still independent and uniform,
+since each intercept is independently uniform.
+
+In a coordinate of modulus $b$ let $\rho$ be $2bC_i$ minus its
+nearest integer and put $\lambda=1/2-|\rho|$. The two endpoint
+arguments before scaling are $C_i\pm\alpha(2x-t_i)$. When the rounding
+error of the first is $e$ at the specified label, the second needs
+error $\rho-e$ at its label. Indeed representatives of the two labels
+can be chosen to add to the nearest integer to $2bC_i$.
+The two strict inequalities
+\[
+                      |e|<1/4,\qquad |\rho-e|<1/4
+\]
+leave an interval of length $\lambda$. Thus $\alpha(2x-t_i)$ must
+lie in a single arc of length $\ell=\lambda/b$ modulo one. Unconditionally
+the five $\lambda$'s are independent and uniform on $(0,1/2)$.
+Writing $W=\prod\lambda$ and $s=W/M$, each $x\in D_i$ qualifies
+with conditional probability $s$, since $2x-t_i\ne0$.
+
+\textbf{Two entries.}
+For $x,y\in D_i$ reduce the signed ratio
+$(2x-t_i):(2y-t_i)$ to coprime integers $a:c$, and put
+$T=T(x,y)=\max(|a|,|c|)$. In particular $T(x,x)=1$.
+The joint probability in one coordinate is at most
+\[
+                                \ell^2+\ell/T.
+\]
+After absorbing the common factor into a uniform circle variable,
+condition on its multiple by the coefficient of larger magnitude.
+The other multiple is uniformly distributed among $T$ equally spaced
+points, by coprimality. An arc contains at most $T\ell+1$ of them.
+This proof includes opposite signs and the diagonal.
+
+For fixed $x$ there are at most $8t$ entries of height $t\ge1$,
+by counting the integer pairs on the boundary of $[-t,t]^2$.
+Each reduced ratio determines $y$. Summing up to $\lceil\sqrt m\rceil$
+and bounding larger heights trivially gives
+\[
+                  \sum_y T^{-1}\ll\sqrt m,\qquad
+                  \sum_y T^{-2}\ll\log m .
+\]
+
+\newpage
+\textbf{The second moment.}
+Put $U_j=b_j/\lambda_j\ge1$ for the five coordinates.
+Conditional independence across coordinates gives the upper bound
+\[
+ s^2\prod_j(1+U_j/T)
+ \le s^2\left(1+\frac{\sum_j U_j}{T}
+               +\frac{3^5\prod_j U_j}{T^2}\right)
+\]
+for the joint probability. Every term of degree at least two is
+bounded by $\prod_j U_j/T^2$. Summing over ordered pairs, including
+the diagonal, and subtracting the square of the mean gives
+\begin{equation}\label{arcvar}
+ \frac{\operatorname{Var}(Y_i\mid C_i)}{(m_i s)^2}
+ \ll \frac{1}{\sqrt m}\sum_j\frac{b_j}{\lambda_j}
+             +\frac{\log m}{m}\frac{M}{W}.
+\end{equation}
+Here $C_i$ denotes the entire vector of centres.
+
+\textbf{Averaging over the centres.}
+Set aside rows with $W<w_0=1/(hL^4)$.
+The variables $-\log(2\lambda_j)$ are independent mean-one exponentials.
+Their sum has density $e^{-t}t^4/4!$ on $t>0$, by convolution.
+Thus this exclusion has probability $O(w_0 L^4)=O(1/h)$.
+On $W\ge w_0$ every $\lambda_j\ge w_0$. Integrating $2\,dx/x$
+from $w_0$ to $1/2$ and using independence gives
+\[
+ \mathbb E\left[\frac{\mathbf1_{W\ge w_0}}{\lambda_j}\right]\ll L,
+ \qquad
+ \mathbb E\left[\frac{\mathbf1_{W\ge w_0}}{W}\right]\ll L^5 .
+\]
+Set aside also rows with $Y_i<m_i s/2$. By conditional Chebyshev
+and \eqref{arcvar}, the cost on $W\ge w_0$ is at most
+\[
+ O\left(\frac{pL}{\sqrt m}+\frac{M L^6}{m}\right)=O(k^{-1/6}).
+\]
+Here $p$ dominates the fixed $D$ for sufficiently large $k$.
+
+Adding the expected numbers in all exclusions, fix a projection for
+which $O(k/h)$ rows have been set aside. No estimate for a row was
+conditioned on passing a test involving other rows. Each remaining
+row has at least
+\[
+                  B=\frac{(m-1)w_0}{2M}\gg C L^3
+\]
+qualified entries. In particular every such row has a representation
+of its target using its own labels.
+
+\newpage\phead{12}{Protecting the targets}
+
+A position specifies a row and a side. Its possible values are all
+the integers obtained there from qualified entries of the row.
+For the rows left after Section~11, an integer belongs to at most
+one position. A fixed integer sum determines at most one unordered
+pair of positions, and a fixed integer difference at most one ordered
+pair of distinct positions. Indeed, the equalities pass to labels even when
+the endpoint values come from different selections. Distinct positions give distinct labels,
+so their label difference is nonzero.
+
+For every target of a row already set aside, find all pairs of
+remaining positions capable of giving it, allowing repeated positions.
+Move all their rows to the exceptional set too. Each target costs
+at most two rows. No iteration is needed. Each newly moved row has
+its target represented by its own pair, which rules out every other
+pair of positions for that target.
+
+Write $E$ for the resulting set of exceptional rows and $R$ for the
+remaining rows. We have $r=|E|=O(k/h)$. On $R$ use independent
+uniform choices from the qualified lists. On $E$ we may choose from
+the full lists $D_i$ of size at least $m-1$. We first fix all these
+exceptional choices, using probabilities over $R$ to guide us.
+
+\textbf{Equations to avoid.}
+It suffices to exclude equality of entries at distinct positions
+and equal sums of two disjoint pairs of positions, allowing repetitions
+within either pair. A position common to both sides cancels.
+After substitution, an equation is affine in the $x_i$. Call a row
+\emph{active} if its coefficient is nonzero. An occurring row can
+be inactive only when its two complementary endpoints form one side,
+giving the constant $t_i$. Indeed each position occurs on just one
+side and the two sides have at most two terms each.
+
+An equation with no active rows would compare two distinct targets.
+If all active rows lie in $R$, either Sidonicity on $R$ or the
+protection of exceptional targets makes the equation impossible.
+If all active rows lie in $E$, avoid the equation when choosing
+its last active row in any fixed ordering of $E$. At each step at most
+\[
+                         O((r+1)^3+k(r+1))=o(m)
+\]
+entries are forbidden this way. With the current row specified there
+are at most three more exceptional positions, or one constant target
+from any row and at most one other exceptional position. Each equation
+rules out at most one entry because the current coefficient is nonzero.
+
+\newpage\phead{13}{Choosing the exceptional entries}
+
+The remaining equations have active rows in both $E$ and $R$.
+Handle each at its last active exceptional row $j$. Given the previous
+choices and a proposed $x_j\in D_j$, its probability under the product
+distribution on $R$ is now fixed. For each $i\in R$ let $X_i(x_j)$ be
+the sum of the probabilities of the equations handled at this step
+in which $i$ is active.
+
+For a uniform proposed choice from $D_j$, regardless of the history,
+\begin{equation}\label{charge}
+                          \mathbb E_j X_i\ll k^2/m .
+\end{equation}
+Given $i,j$, at most two other positions remain to specify. Fixing
+all the choices in $R$ leaves at most one solution for $x_j$ in
+each equation. We next ensure small charges \emph{simultaneously}
+for all $i$ at every step.
+
+\textbf{One exceptional occurrence and three retained occurrences.}
+We count positions with multiplicity before collapsing any constant
+target. For a fixed proposal, isolate the one exceptional endpoint
+$z$. Its value must be a signed sum of three retained endpoints, with
+signs adding to one. Hence the corresponding signed sum of labels
+in a coordinate of modulus $b$ lies at distance less than $3/4$
+from $b(2\alpha z+\beta)$ modulo $b$. The intercept is correct
+because the signs add to one. This comparison uses only the three
+retained rounding errors and puts no rounding restriction on $z$.
+
+There are at most two possible residues per coordinate, hence at
+most $2^5$ possible signed label sums. Specify one occurrence from
+row $i$ and its sign. The other two labels have a prescribed sum,
+up to sign, or a prescribed difference. In the latter case their
+positions are on opposite sides of the original equation and thus
+distinct, so the label difference is nonzero. Section~10 now gives
+only $O(1)$ possibilities for the pair of positions. This also
+handles a target on a retained row that becomes a constant.
+
+Each equation has probability at most $1/B$ by conditioning on
+all retained choices except the active row $i$. Thus this entire
+class contributes $O(1/B)$ to $X_i(x_j)$ for every proposal and
+every $i$.
+
+\textbf{Other equations.}
+Write $X'_i$ for the remaining contribution. An equation now has
+another exceptional occurrence, possibly on an inactive row, or is
+an equality of just two endpoints. There are $O((r+1)k)$ such
+equations for fixed $i,j$.
+
+\newpage
+By the same averaging over $D_j$ as in \eqref{charge},
+\[
+        \mathbb E_j\sum_{i\in R}X'_i
+        \ll (r+1)k^2/m\ll 1/(CL).
+\]
+Set $b_0=1/(200L)$. Remove proposals with $X'_i>b_0/2$ for any $i$.
+By Markov's inequality their proportion is $O(1/C)$. Choose $C$
+large enough that this is less than $1/4$. Together with the direct
+exclusions of Section~12 we remove less than half of $D_j$ for
+sufficiently large $k$.
+
+On the surviving proposals, the $O(1/B)$ term is at most $b_0/2$.
+The average in \eqref{charge} increases by at most a factor of two.
+Thus for the uniform distribution on these proposals and some
+absolute $C_1$,
+\begin{equation}\label{step}
+                 0\le X_i\le b_0,\qquad
+                 \mathbb E_j X_i\le C_1 k^2/m.
+\end{equation}
+Both conclusions hold for every admissible prefix of choices.
+
+\textbf{One proposal for all rows.}
+Let $Z_i$ be the sum of charges so far on $i\in R$. Consider the
+potential
+\[
+                    \Phi=\sum_{i\in R}\exp(Z_i/(2b_0)).
+\]
+For $0\le u\le1/2$ we have $e^u\le1+2u$. By \eqref{step}, the
+average value after one more choice is at most
+\[
+       (1+C_1 k^2/(m b_0))\Phi
+       \le \exp(C_1 k^2/(m b_0))\Phi .
+\]
+Make a choice attaining at most this average. Starting from
+$\Phi=|R|\le k$ and doing this at all $r$ steps gives, for each
+$i\in R$,
+\begin{equation}\label{endcost}
+             Z_i\le 2 b_0\log k+2 C_1 r k^2/m<1/32
+\end{equation}
+for all large $k$. The first term is $1/100$ and the second is
+$O(1/(CL))$. This argument also permits an empty $R$.
+
+Every mixed equation was counted once for each of its active
+retained rows. Later exceptional choices cannot alter its probability,
+as later rows have coefficient zero. Thus \eqref{endcost} bounds the
+sum of the final probabilities incident with any retained row.
+
+\newpage\phead{14}{Completing the choice}
+
+\textbf{Avoiding the mixed equations.}
+Each remaining bad event $a$ has probability $p_a$ and depends only
+on its active retained rows, of which there are at most three. Join
+events sharing such a row and let $N(a)$ denote the neighbours of $a$.
+By \eqref{endcost}, even allowing a total cost up to $1/16$
+per row,
+\[
+                      p_a\le1/16,\qquad
+               \sum_{c\in N(a)} p_c\le 3/16 .
+\]
+For completeness we prove the needed local lemma. Write $g(S)$ for
+the probability of avoiding all events in $S$. Given $a\in S$, put
+$S'=S\setminus\{a\}$. Event $a$ is independent of the joint avoidance
+of $S'\setminus N(a)$ by disjointness of the underlying variables.
+Consequently
+\[
+             g(S)\ge g(S')-p_a g(S'\setminus N(a)).
+\]
+
+We show by induction on $|S|$ that for all $T\subseteq S$,
+\[
+        g(S)\ge\left(1-2\sum_{c\in S\setminus T}p_c\right)g(T).
+\]
+For $T=S$ this is equality. Otherwise choose $a\in S\setminus T$.
+Applying the induction hypothesis to $S'$ and $S'\setminus N(a)$
+gives $g(S')\ge g(S'\setminus N(a))/2$ since the neighbour sum is
+at most $1/4$. Thus $g(S)\ge(1-2p_a)g(S')$. Apply the induction
+hypothesis to $S',T$ and expand to obtain the claim. The single
+deletion bound, iterated down to $g(\varnothing)=1$, proves that
+the probability of avoiding all events is positive. This finishes
+the proof of Theorem~\ref{assigned}. \hfill$\square$
+
+\textbf{When four coordinates suffice.}
+If some real number strictly separates every possible first endpoint
+below it from every possible second endpoint above it, pure integer
+sums of opposite types can never agree. Omit $C_D$ throughout.
+The two axes still separate mixed sums, and every label sum now has
+at most two representations. A nonzero label difference has at most
+four. For two first endpoints or two second endpoints use the
+ordered difference on the parabola. For opposite types the field
+coordinates give a parabola sum up to sign, with the order recovered
+from the disjoint parameter sets. These bounded multiplicities suffice
+in Sections~12--13, as targets of moved rows use mixed pairs.
+The four-coordinate estimates in Section~11 follow with the same
+upper bounds, using the density $e^{-t}t^3/3!$ instead.
+
+\newpage\phead{15}{Extending a prescribed partial selection}
+
+\begin{thm}\label{fixed}
+Suppose there are at most $k$ rows with distinct integer targets,
+and pairs on $b$ of the rows are fixed. Their $2b$ endpoints must
+be Sidon, and no sum of two of these endpoints, including a double,
+may equal any remaining target. For an absolute constant $C$ and
+all sufficiently large $k$, the fixed choices extend to a Sidon
+selection if each remaining list has at least
+\[
+        m=\left\lceil C\big(k^{17/6}+k^{5/2}\sqrt b\big)
+                   (\log k)^2\right\rceil
+\]
+entries. In particular the order in Theorem~\ref{assigned} still
+suffices when $b\le k^{2/3}$.
+\end{thm}
+
+The compatibility conditions are necessary, since an unchosen row
+will eventually represent its own target. We continue to use the
+equations of Section~12. Substitute all fixed entries at the outset.
+An \emph{active} row below is a free row with nonzero coefficient.
+By compatibility and distinct targets there is no conflict without
+an active row.
+
+\textbf{Preliminary exclusions.}
+Keep $L=\log k$ and put
+\[
+ h=L^{-1}\min\left\{k^{1/6},\sqrt{k/\max(1,b)}\right\}.
+ \quad\text{Then}\quad
+ m\asymp Ck^3L/h,\qquad b\le k/(hL)^2.
+\]
+If $h<2$, we may proceed greedily. At each step avoid conflicts
+among the chosen endpoints and avoid representing any still unchosen
+target by two of them. Among at most $2k$ endpoints, there are
+$O(k^3)$ equations involving the current row and $O(k^2)$ additional
+equations protecting future targets. A zero coefficient causes no
+conflict by the invariant, and each nonzero coefficient costs at
+most one choice. Here $m\gg k^3L$, so this completes the selection.
+
+Now let $h\ge2$. Truncate the free lists to $m$ entries. Exclude
+every equation with just one active row, including midpoint choices.
+Each list loses at most
+\[
+                          O((b+1)^3+k(b+1))=o(m)
+\]
+entries. Besides the active row we have at most three fixed
+occurrences, or a constant target from any row and at most one fixed
+occurrence. Denote these reduced lists by $D_i$, so $m_i\ge m/2$.
+All later choices for free rows use only these lists.
+
+\newpage
+\textbf{Two translations.}
+Apply Sections~10--11 to the free rows with the new $h$, taking
+$q=\lceil h\rceil$, $kh<p<2kh$ and $M=p^2q^2D\asymp k^2h^4$.
+Choose independent uniform $S,T\in\mathbb F_p^2$, independent of the
+projection. Write $V=S+T$ and let $H_i^*$ be the field component of
+$H_i$. Solve for the parameters using $H_i^*-V$ in place of $H_i^*$.
+The field components of the assigned labels are now
+\[
+       L_i^*=P(a_i)+S,\qquad R_i^*=-P(b_i)+T,\qquad
+       L_i^*+R_i^*=H_i^* .
+\]
+All other coordinates are unchanged. Within any one type of sum
+the translations cancel in comparisons. The other coordinates
+separate the three types as before.
+
+Conditional on $S,T$, the target labels still have the same joint
+distribution on any two distinct rows, and the arc calculation on
+a single row is unchanged. Call a free row \emph{retained initially}
+if it passes all tests of Sections~10--11. The expected number
+failing is $O(k/h)$, since
+\[
+             \frac{pL}{\sqrt m}+\frac{M L^6}{m}=O(1/h).
+\]
+Indeed $h^6L^6\le k$. Each initially retained row has a qualified
+list of length $B_i$ satisfying
+\begin{equation}\label{fqual}
+   B_i\ge \frac{m W_i}{4M},\qquad
+   W_i\ge\frac{1}{hL^4},\qquad
+   B_i\gg \frac{Ck}{h^6 L^3}\gg C L^3.
+\end{equation}
+Here $W_i$ is the
+product of the five residual lengths $\lambda$ for row $i$.
+
+\textbf{Conflicts involving fixed endpoints.}
+We first estimate the effect of equations having a fixed occurrence
+and at least two active rows. There are either one or two fixed
+occurrences among four terms. For each equation choose two distinct
+active rows $i,j$ in advance. If any active row fails initial retention,
+charge zero. Otherwise the probability of the equation for independent
+uniform choices from the qualified lists is at most
+\[
+ \frac1{\max(B_i,B_j)}\le \frac{4M}{m\sqrt{W_i W_j}} .
+\]
+Indeed one may condition on every row except the one with larger
+list. We charge this first upper bound to \emph{each} active row
+only if the necessary projection tests below pass, and zero otherwise.
+
+\newpage
+\textbf{Two fixed occurrences.}
+Condition on all projection data, leaving $V,S$ independent and
+uniform, with $T=V-S$. The two retained endpoints must have a
+specified integer sum or difference. After projection, their field
+labels have sum or difference in a set of bounded size independent
+of $S,T$. For a sum one uses the projected sum with two intercepts,
+for a difference none. The two rounding errors total less than
+$1/2$ in magnitude in each coordinate.
+
+For each candidate field value the probability that both rows
+remain eligible and attain this value is $O(p^{-2})$.
+To see this, consider the following cases.
+\begin{itemize}
+\item For a sum of two endpoints of the same type, or a difference
+of opposite types, fix $V$. The coefficient of $S$ is $\pm2$, so
+at most one $S$ works.
+\item For a difference of left endpoints, fixing the difference
+specifies $P(a_i)-P(a_j)$. By $H_i^*-H_j^*$ it also specifies
+$P(b_i)-P(b_j)$. Both must be nonzero for eligible rows. The ordered
+pairs on the parabola are determined, hence so is $V$. The case
+of two right endpoints is identical after interchanging the roles.
+\item If $L_i^*+R_j^*=z$, then
+\[
+ H_i^*-z=P(b_j)-P(b_i),\qquad
+ H_j^*-z=P(a_j)-P(a_i).
+\]
+Again both differences are nonzero, giving at most one $V$.
+\end{itemize}
+These arguments bound the joint event of eligibility and the test.
+We have not conditioned the translations on eligibility.
+
+The products $W_i,W_j$ are fixed in this calculation. Before
+conditioning, the two vectors of centres are independent, since
+$t_i\ne t_j$. Each factor satisfies
+$\mathbb E\lambda^{-1/2}=2\int_0^{1/2}x^{-1/2}\,dx<\infty$.
+Thus by \eqref{fqual} the expected charge to each active row for
+this equation is
+\[
+ O\left(\frac{M}{mp^2}\,\mathbb E[(W_iW_j)^{-1/2}]\right)
+                    =O(h^2/m).
+\]
+Choosing the larger list in the conditional probability bound lets
+us use these integrable half powers.
+
+\newpage
+\textbf{One fixed occurrence.}
+Isolate the fixed endpoint $z$ to obtain three signed free terms
+with signs adding to one. As in Section~13, the signed label sum
+in each coordinate must be within $3/4$ of the projection of $z$.
+With the projection and $V$ fixed, the coefficient of $S$ in the
+field component is the sum of three numbers in $\{-1,1\}$, so is
+nonzero modulo $p>3$. This gives a factor $O(p^{-2})$.
+
+For each axis of modulus $q$, fix its slope $\alpha$ and the
+fractional part $u$ of $2q\beta$. The intercept is left uniform on
+\[
+       \beta=(u+j')/(2q),\qquad 0\le j'<2q,\quad j'\in\Z .
+\]
+All $\lambda$'s in this axis are fixed. Each row's target residue
+increases by $j'$ relative to $j'=0$. If the terms using this axis
+have sign sum $\kappa$, the necessary condition is
+\[
+          \operatorname{dist}((\kappa-1/2)j'+c,q\Z)<3/4
+\]
+for $c$ independent of $j'$. Indeed the fixed endpoint uses just
+one intercept. Multiplying by two, the coefficient $2\kappa-1$
+is a nonzero integer of magnitude at most seven. At most four
+residues modulo $2q$ lie in the required interval, each with at
+most $\gcd(2\kappa-1,2q)$ preimages. This costs a factor $O(1/q)$
+even for composite $q$.
+
+Test the two axes independently, then test $S$ for each allowed
+pair of intercepts. Neither $W_i$ nor $W_j$ changes in any of these
+tests. The expected charge per active row for this equation is
+therefore $O(M/(mp^2q^2))=O(1/m)$.
+
+\textbf{Total charge.}
+The expected sum over these equations and their active rows is
+\[
+        O\left(\frac{b^2 k^2 h^2+b k^3}{m}\right)=O(k/h)
+\]
+by the bounds on $b,m$. Move every initially retained row of charge
+greater than $1/32$ to the exceptional set. We can fix a projection
+and translations with $O(k/h)$ exceptional rows in total. Apply
+Section~12 to protect all exceptional targets, moving at most two
+more rows per such target. A newly moved row's own former pair protects
+its target, so one pass suffices.
+
+\newpage
+\textbf{Completing the extension.}
+Write $R$ for the final retained rows and $E$ for the exceptional
+free rows, with $r=|E|=O(k/h)$. All equations involving fixed
+endpoints whose active rows now lie entirely in $R$ still have total
+probability at most $1/32$ at each retained row. Discarding an equation
+with an active row moved to $E$ only decreases this charge. Equations
+without fixed occurrences and with all active rows in $R$ are
+impossible by Section~12.
+
+Use the reduced lists $D_j$ for $j\in E$. When all active rows of an
+equation are exceptional, at most
+\[
+                 O((r+b+1)^3+k(r+b+1))=o(m)
+\]
+proposals are excluded at a step. Here $b=O(k/h)$ and
+$(k/h)^3/m=O(1/(C h^2 L))$. For equations with both exceptional
+and retained active rows, follow Section~13. Its first class still
+consists of one exceptional and three retained occurrences, with no
+fixed occurrence. The labels have exactly the same recovery property.
+All other equations for given active $i\in R$ and $j\in E$ number
+$O((r+b+1)k)$, since a fixed occurrence gives at most $2b$ choices.
+Thus the two estimates needed there become
+\[
+       \mathbb E_j X_i\ll k^2/m,\qquad
+       \mathbb E_j\sum_{i\in R}X'_i\ll (r+b+1)k^2/m\ll1/(CL).
+\]
+The constants are again uniform in $C\ge1$. The same potential
+argument gives mixed charges below $1/32$ per retained row.
+Together with the fixed-endpoint charges the total is below $1/16$.
+Each event involves at most three active retained rows, so Section~14
+completes the proof of Theorem~\ref{fixed}. \hfill$\square$
+
+\newpage\phead{16}{Relation to previous results}
 
 Ruzsa \cite[Theorem 2.2]{ruzsa} constructed a Sidon set in $[1,N]$
 whose sumset contains an interval of length $\gg\sqrt N$. Nathanson
@@ -501,12 +1157,23 @@ also fixes a reflected entry in the same row. Proposition~\ref{bad}
 shows how a mixed sum can defeat every selection even when individual
 lists have energy of order $m^2$.
 
-For two columns considered separately, the related preprint
-\cite{win} gives a list bound $H^2\exp(O(\sqrt{\log H}))$ on sliding
-intervals of length $H$ for targets $2i$. The construction there
-controls each column individually. In the present problem, equality
-between sums from different columns, or between a mixed sum and a
-target, is itself a conflict.
+One ingredient of Section~10 has a precedent in Ruzsa's proof of
+\cite[Theorem~4.1]{ruzsa}. He partitions a modular Sidon set into
+classes, using some with opposite signs and separating ranges to
+obtain a Sidon set in $[0,N]$ with gaps of length $O(\log N)$
+in part of its sumset. Here the
+two parameters for a row must give the difference prescribed by its
+projected target. We use additional coordinates to distinguish the
+types of sums and a separate argument to choose entries on rows
+that cannot keep their labels.
+
+For consecutive targets $2i$, the companion preprint \cite{win}
+gives a bound $k^2\exp(O(\sqrt{\log k}))$ for joint Sidonicity on
+all overlapping intervals of $k$ rows. That argument also works
+for locally distinct targets of diameter $O(k)$, or on one interval
+when the target set $U$ satisfies $|U+U-U-U|=O(k)$.
+Theorem~\ref{assigned} removes the structure assumption for a
+single finite family at the cost of a larger exponent.
 
 Dai and Gan \cite[Lemma 3.2]{dg} use the star construction of
 Section~6 for uniform hypergraphs. Their main theorem produces many
@@ -519,7 +1186,7 @@ is to bound a two-choice codegree by forbidding partial sums, while
 keeping the resulting two-choice conflicts sparse. Lemma~\ref{diag}
 serves both purposes.
 
-\phead{10}{Verification}
+\newpage\phead{17}{Verification}
 
 The Lean 4 module \texttt{SidonCrowds} proves the finite incidence
 bound in Lemma~\ref{diag}. It bounds the number of frequent sums and
@@ -528,17 +1195,48 @@ and both inequalities for bounded differences in Corollary~\ref{length}.
 For Proposition~\ref{bad}, \texttt{blocked} checks the pigeonhole step
 assuming that mixed sums within each class are targets.
 
-The graph reduction, all asymptotic arguments, the matching theorem
-and the construction and sampling estimates of Proposition~\ref{bad}
-are outside the formalization. The accompanying Python checks test
-finite instances of the collision classification, the incidence
-inequalities, the local exclusion rule and the obstruction.
+Four further Lean modules cover parts of the proofs of
+Theorems~\ref{assigned} and~\ref{fixed}.
+
+\begin{itemize}
+\item \texttt{SidonAxes} solves the difference equations on the
+parabola and checks recovery of the two positions from a sum, given
+injectivity and separation of the parameter sets, nonzero axis
+coordinates and the exclusion of the four-term zero sum.
+\item \texttt{SidonArc} proves the two height sums from a layer
+bound and the finite second-moment estimate behind \eqref{arcvar}.
+The input includes the upper bounds on joint probabilities.
+\item \texttt{SidonBudget} proves a potential bound along a path
+of choices from pointwise and average bounds on scaled charges.
+It also proves the numerical local lemma used in Section~14,
+assuming the avoidance recurrence and bounds on probabilities
+and neighbour sums.
+\item \texttt{SidonOffsets} checks that the differences of two
+left or two right labels, or the sum of a left and a right label
+from different rows, determine the total translation given the
+projected targets and the distinctness conditions of Section~15.
+\end{itemize}
+
+The graph reduction, the matching theorem, the construction and
+sampling estimates of Proposition~\ref{bad}, and the asymptotic
+arguments have paper proofs or use the indicated references.
+In particular, Sections~10--15 use a cyclic construction, projection
+and arc probabilities, the classification of conflicts, bounds for
+the charges and independence in a product space outside the Lean
+verification. The selection theorems are not fully formalized.
+
+The Python checks cover finite examples of the incidence estimates,
+the collision classification and the obstruction. Further checks
+test the cyclic construction one coordinate at a time, the parabola
+identities, arc probabilities with rational endpoints, the translation
+and axis counts and the avoidance inequality in finite product spaces. These tests give no
+numerical value for $k_0$.
 
 \textbf{Acknowledgment.}
 OpenAI Codex assisted with the mathematics, writing, formalization
 and checks. This research preprint has not undergone peer review.
 
-\newpage\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{7pt}
+\newpage\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{7pt}
 
 \bibitem{dg} H. Dai and L. Gan,
 \href{https://arxiv.org/abs/2610.28468}
@@ -558,15 +1256,20 @@ See also \href{https://arxiv.org/pdf/2204.08981v4\#page=7}
 {\emph{On a problem of Sidon in additive number theory, and on some
 related problems}}, J. London Math. Soc. \textbf{16} (1941), 212--215.
 
+\bibitem{haight} J. A. Haight,
+\href{https://doi.org/10.1112/S0025579300003685}
+{\emph{Difference covers which have small $k$-sums for any $k$}},
+Mathematika \textbf{20} (1973), 109--118.
+
 \bibitem{jm} Y. Jing and A. Mudgal,
 \href{https://doi.org/10.1007/s00208-024-02932-7}
 {\emph{Finding large additive and multiplicative Sidon sets in sets
 of integers}}, Math. Ann. \textbf{391} (2025), 685--715.
 
 \bibitem{win} lfalive,
-\href{https://github.com/lfalive/math-papers/blob/main/paper/window-rulers/paper.pdf}
+\href{https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf}
 {\emph{Simultaneous Sidon selections on overlapping intervals}},
-research preprint, 19 December 2026.
+research preprint, version 2, 19 December 2026.
 
 \bibitem{mt} J. Ma and Q. Tang,
 \href{https://arxiv.org/abs/2602.23282}
@@ -578,10 +1281,22 @@ arXiv:2602.23282 (2026).
 {\emph{Unique representation bases for the integers}},
 Acta Arith. \textbf{108} (2003), 1--8.
 
+\bibitem{nathhr} M. B. Nathanson,
+\href{https://doi.org/10.1017/9781316650295.011}
+{\emph{The Haight--Ruzsa method for sets with more differences than
+multiple sums}}, in \emph{Connections in Discrete Mathematics},
+Cambridge University Press, 2018, 173--186.
+See also \href{https://arxiv.org/abs/1604.03015v1}{arXiv:1604.03015v1}.
+
 \bibitem{ruzsa} I. Z. Ruzsa,
 \href{https://doi.org/10.4064/aa-77-4-353-359}
 {\emph{Sumsets of Sidon sets}},
 Acta Arith. \textbf{77} (1996), 353--359.
+
+\bibitem{more} I. Z. Ruzsa,
+\href{https://arxiv.org/pdf/1601.04146v1\#page=3}
+{\emph{More differences than multiple sums}},
+arXiv:1601.04146v1 (2016), Section~4, pp.~3--5.
 
 \end{thebibliography}
 \end{document}
