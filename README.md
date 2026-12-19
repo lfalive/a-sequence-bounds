@@ -4,6 +4,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 | Paper | Read | Verify |
 | --- | --- | --- |
+| [Choosing pairs with distinct subset sums in both coordinates](paper/twin-selections/) | [PDF](paper/twin-selections/paper.pdf) · [中文](paper/twin-selections/README.zh.md) | [Lean](paper/twin-selections/lean/) · [Checks](paper/twin-selections/checks/) |
 | [Fourth traces of prime Hankel matrices in short bands](paper/prime-hankel/) | [PDF](paper/prime-hankel/paper.pdf) · [中文](paper/prime-hankel/README.zh.md) | [Lean](paper/prime-hankel/lean/) · [Checks](paper/prime-hankel/checks/) |
 | [Simultaneous Sidon selections on overlapping intervals](paper/window-rulers/) | [PDF](paper/window-rulers/paper.pdf) · [中文](paper/window-rulers/README.zh.md) | [Lean](paper/window-rulers/lean/) · [Checks](paper/window-rulers/checks/) |
 | [A cubic criterion for fourth moments on sifted sets](paper/sifted-fourth/) | [PDF](paper/sifted-fourth/paper.pdf) · [中文](paper/sifted-fourth/README.zh.md) | [Lean](paper/sifted-fourth/lean/) · [Checks](paper/sifted-fourth/checks/) |
@@ -20,6 +21,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 ## Results and scope
 
+- **Distinct subset sums in two columns.** Lists of $32s^5 2^s+1$ pairs per row suffice if each coordinate is injective within each row. The exponential base is sharp. For disjoint lists of prime pairs, $(3/8+\varepsilon)s^2 2^s$ suffice for large $s$. Lean checks the finite bound.
 - **Fourth traces of prime Hankel matrices.** Averaging a four-form sieve over short intervals gives a uniform bound for arbitrary real weights and identifies the typical range of normalized traces. A grid version counts rectangles of prime representations.
 - **Simultaneous Sidon selections.** For all large $k$, arbitrary lists of $k^2\exp(O(\sqrt{\log k}))$ integers suffice to make both $x_i$ and $2i-x_i$ Sidon on every $k$ consecutive rows. The exponent is sharp. Lean verifies pair recovery, finite repair and uniqueness of distances.
 - **Fourth moments on sifted sets.** Under a logarithmic sieve-dimension bound, the sum of cubed forbidden densities characterizes uniform fourth-moment estimates over all placements. For fixed forbidden sets the criterion uses local additive energies. Lean verifies finite parts of the sieve and spectral estimates.
@@ -41,6 +43,8 @@ The papers share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revisi
 ```sh
 lake exe cache get
 lake build
+lake env lean paper/twin-selections/checks/Check.lean
+python paper/twin-selections/checks/exact.py
 lake env lean paper/prime-hankel/checks/Check.lean
 python paper/prime-hankel/checks/exact.py
 lake env lean paper/window-rulers/checks/Check.lean
@@ -71,6 +75,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 
 ## 中文索引
 
+- [从每行选一对数，让两列分别具有互异子集和](paper/twin-selections/README.zh.md) · 反向安排区间使两列都能恢复子集，得到最优指数底数 2。素数对还可用匹配降低多项式因子。
 - [短带上的素数 Hankel 矩阵四阶迹](paper/prime-hankel/README.zh.md) · 将四个素数条件按标签平均，得到对全部实权重成立的四阶迹上界和几乎处处的最佳、最差量级。另给网格矩形的计数界。
 - [重叠窗口中的多列 Sidon 选点](paper/window-rulers/README.zh.md) · 任意候选表有 $k^2\exp(O(\sqrt{\log k}))$ 个元素时，可让两列在每个长度为 $k$ 的窗口内都成为 Sidon 集。结论对充分大的 $k$ 成立，次数 2 最优。
 - [筛集上傅里叶四次矩的立方和判据](paper/sifted-fourth/README.zh.md) · 在对数加权筛维数有界时，任意放置禁类的统一四次矩估计等价于禁类比例的立方和有界。固定放置时，判据改用局部加法能量。

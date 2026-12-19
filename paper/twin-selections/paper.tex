@@ -1,0 +1,709 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Choosing pairs with distinct subset sums in both coordinates},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE NUMBER THEORY \enspace / \enspace DISTINCT SUBSET SUMS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\N}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\linespread{1.12}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+{\LARGE\bfseries\color{ink}Choosing pairs with distinct subset sums\\[3pt]in both coordinates\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+One pair is to be selected from each of $s$ lists. We require
+that each coordinate separately identify any subset of the rows by
+its sum. Assuming both coordinate projections are injective within
+each list, we prove that $32s^5 2^s+1$ pairs per list suffice.
+This gives the sharp exponential base even for lists of prime pairs
+with distinct prescribed sums. The proof assigns narrow target
+intervals to the rows in opposite orders in the two coordinates.
+The areas are equal even though the widths vary exponentially.
+We formalize the finite theorem in Lean~4. For disjoint lists of
+prime pairs, a second argument choosing the order by a matching
+reduces the sufficient size to $(3/8+o(1))s^2 2^s$.
+For disjoint lists of positive integer pairs we obtain
+$O(s^3\log\log s\,2^s)$ by shifting only the smallest labels
+and estimating correlations with GCD sums.
+
+\phead{1}{The two-column problem}
+
+A vector $(a_i)_{i\in S}$ of integers is \emph{dissociated} if
+\[
+ \sum_{i\in A}a_i=\sum_{i\in B}a_i,\quad A,B\subseteq S
+                    \quad\Longrightarrow\quad A=B .
+\]
+Equivalently it has no nonzero relation with coefficients in
+$\{-1,0,1\}$. The empty sum is included.
+
+\begin{thm}\label{main}
+Let $s\ge1$. For each of $s$ rows let $L_i$ be a set of ordered pairs
+of nonnegative integers. Assume both coordinate projections on
+each $L_i$ are injective and
+\begin{equation}\label{size}
+                        |L_i|\ge32s^5 2^s+1 .
+\end{equation}
+There is a choice $(x_i,y_i)\in L_i$ for every row such that both
+$(x_i)$ and $(y_i)$ are dissociated.
+\end{thm}
+
+Different lists may have arbitrary intersections. One example is
+to give an integer $a_i$ in each row and restrict the choices to
+$(x,a_i-x)$, optionally imposing extra conditions such as primality.
+The two coordinates of a pair may coincide. All logarithms without an
+explicit base are natural.
+
+\newpage
+\phead{2}{The scale of the bound}
+
+A basic lower bound comes from lists with all first coordinates
+in $[1,M]$. Dissociation gives $2^s\le sM+1$ by counting sums.
+In fact the bound of Dubroff, Fox and Xu \cite[Theorem 1]{dfx}
+gives
+\[
+                 M\ge(\sqrt{2/\pi}-o(1))\,2^s/\sqrt{s}.
+\]
+Taking $L_i=\{(x,2M+i-x):1\le x\le M\}$ shows that even disjoint
+lists with prescribed, distinct sums require exponential base two.
+
+This base remains necessary with \emph{both entries prime}.
+Put $M=\lfloor2^{s-1}/\sqrt{s}\rfloor$. There are $\gg M^2/(\log
+M)^2$ ordered pairs of odd primes at most $M$. Group them by
+their sum. At least $s$ even sums each receive $\gg M/(\log M)^2$
+pairs. Indeed fewer than $s$ groups above a threshold
+$c M/(\log M)^2$ would give at most $sM+2cM^2/(\log M)^2$ pairs,
+a contradiction for small fixed $c$ by the prime number theorem.
+Use $s$ such groups as the lists. Each has size
+$\gg 2^s/s^{5/2}$, but even the first coordinates cannot be
+dissociated for large $s$ by the cited lower bound.
+
+\textbf{A finite alternative.}
+For positive pairs with prescribed row sums, lists of size
+$3^{s-1}$ also suffice. After $d$ rows are selected, each column
+has at most $(3^d-1)/2$ positive differences between subset sums.
+Indeed the zero coefficient vector contributes nothing, and opposite
+vectors give opposite differences. A new positive entry can destroy
+dissociation only by equalling such a difference. Each difference
+in either column excludes at most one candidate pair. Hence at most
+$3^d-1$ pairs are lost. This argument also works for general
+positive pairs with injective projections.
+
+The two estimates give the following bound with no limiting
+parameters for positive pairs with prescribed sums:
+\begin{equation}\label{minimum}
+                  \min\{3^{s-1},\,32s^5 2^s+1\}.
+\end{equation}
+For $s=10$ the minimum is $19\,683$. The second expression first
+wins at $s=63$. This last comparison can be checked up to $63$,
+and $2(1+1/s)^5<3$ for $s\ge63$.
+
+\phead{3}{Intervals in opposite orders}
+
+We prove Theorem~\ref{main} by finite counting. Retain exactly
+$N=32s^5 2^s+1$ pairs per row. Take a prime $p$ greater than
+$s$ and all coordinates of retained pairs. We will make $p$ large
+in terms of $s$ as well. For an integer $D>0$ put
+\[
+     l_0=0,\quad u_j=l_j+D2^j,\qquad
+     l_{j+1}=l_j+u_j\quad(0\le j<s).
+\]
+Thus $2l_j=jD2^j$ by induction. Write $U=l_s$ and assume $U<p$.
+Take the intervals of residues
+\[
+            I_j=(l_j,u_j]\cap\mathbb Z\subset\mathbb F_p.
+\]
+Any choice of one integer from each interval has distinct subset
+sums: in a putative collision cancel common terms and take the
+largest index remaining. Its entry exceeds the sum of all preceding
+upper endpoints. Moreover all the subset sums belong to $[0,U]$.
+
+For an affine projection $x\mapsto ax+b$ we call $b$ good if
+\[
+          h b\notin[-U,U]\bmod p \qquad(1\le h\le s).
+\]
+At most $2s(U+1)$ intercepts are excluded, since $p>s$.
+If the image of $x_j$ belongs to $I_j$ for all $j$ and $b$ is good,
+the original entries are dissociated. In fact an equality between
+subset sums would give a difference of projected sums congruent
+to the difference of the two cardinalities times $b$. Different
+cardinalities contradict goodness. Equal cardinalities give
+congruent projected sums, hence identical integer sums since $U<p$.
+This identifies the subsets.
+
+Number the rows from $0$ to $s-1$ and prescribe the rectangle
+$I_j\times I_{s-1-j}$ in row $j$. Its cardinality is
+\[
+                    a_j=D^2 2^{s-1},
+\]
+independent of $j$. The second coordinate has the same recovery
+property under the opposite numbering.
+
+\phead{4}{Two finite affine maps}
+
+Take two independent affine maps of $\mathbb F_p$, with both
+coefficients in each map independent uniform residues, allowing
+slope zero. Project all lists with the same maps. The elementary
+pairwise independence used here is also useful in the selection
+of Sidon subsets \cite{affine}. Two different inputs in a single
+coordinate give independent uniform images, since the two
+evaluations determine the coefficients bijectively. By injectivity
+of both projections within a row, the hit indicators for different
+pairs in that row are therefore pairwise independent.
+
+The number of hits in row $j$ has expectation $Na_j/p^2$ and
+variance at most its expectation. The probability of no hit is at
+most $p^2/(Na_j)$ by Chebyshev. Equivalently, of the $p^4$ trials
+at most $p^6/(Na_j)$ miss that row. The formal proof uses
+Cauchy--Schwarz on the trials with a positive number of hits.
+
+Set $b_s=32s^5 2^s$ and $t=2s^2 2^s$. Choose $p$ also satisfying
+$p\ge t(8b_s+2)$ and put $D=\lfloor p/t\rfloor-1$.
+Then $D>8b_s$ and
+\[
+  4s(U+1)=tD+4s\le t(D+1)\le p<t(D+2).
+\]
+In particular $U<p$ and at least half of all intercepts are good.
+The two intercepts are simultaneously good with probability at
+least $1/4$. On the other hand,
+\begin{align*}
+        4s p^2 &<4s t^2(D+2)^2=b_s\,2^{s-1}(D+2)^2\\
+               &\le (b_s+1)2^{s-1}D^2=N a_j,
+\end{align*}
+since $b_s(4D+4)\le8b_sD<D^2$. Thus the probability of any
+miss is strictly less than $1/4$, by summing the unconditional
+probabilities. Some trial has two good intercepts and a hit in
+every row. Pick any such hit per row and apply Section~3 in both
+coordinates. This proves Theorem~\ref{main}.
+
+
+\phead{5}{Free assignment of the labels}
+
+We consider two-column lists with $s$ rows and $N$ candidate pairs
+$(x,y)$ of positive integers per row. Within each row both coordinate
+projections are injective. An ordered pair may occur in at most one row.
+The latter condition holds automatically when $x+y=a_i$ in row $i$
+and the demands $a_i$ are distinct. A selection consists of one pair
+per row. We require all subset sums in each column of the selection to
+be distinct.
+
+\begin{thm}\label{thm:two-hall}
+For every $\varepsilon>0$ and all sufficiently large $s$, such a selection
+exists if
+\[
+ N\ge (24+\varepsilon)s^4 2^s .
+\]
+When both entries of every candidate pair are primes, the sufficient
+bound improves to
+\[
+ N\ge (3/8+\varepsilon)s^2 2^s .
+\]
+\end{thm}
+
+We leave the assignment of the labels to the rows open until after
+the projections are chosen. A single quadratic estimate then handles
+all the obstructions to a perfect matching.
+
+\begin{lem}\label{lem:two-hall}
+Let $H$ be an $s$ by $s$ matrix of nonnegative real numbers, $s\ge1$.
+Write $\mathbf 1$ for the all-ones column vector. For $\mu>0$ put
+$D=H-\mu\mathbf 1\mathbf 1^{\top}$ and
+\[
+ \mathcal V=\|D\|_F^2+\|D\mathbf 1\|_2^2+
+                       \|D^{\top}\mathbf 1\|_2^2 .
+\]
+If the positive entries of $H$ do not support a perfect matching, then
+$\mathcal V\ge s^2\mu^2/(1+1/s)$.
+\end{lem}
+
+\begin{proof}
+Hall's theorem gives an all-zero rectangle with $r$ rows and $t$
+columns, where $r+t=s+1$ and $r,t\ge1$. Indeed, a set of $r$ rows with
+at most $r-1$ neighbours misses at least $s+1-r$ columns. Let $u,v$
+indicate the two index sets and put $u_0=u-(r/s)\mathbf 1$ and
+$v_0=v-(t/s)\mathbf 1$. Expanding gives
+\begin{align*}
+ -rt\mu=u^{\top}Dv
+ &= u_0^{\top}Dv_0
+  +\frac ts\left(u-\frac r{2s}\mathbf 1\right)^{\top}D\mathbf 1\\
+ &\quad+\frac rs\left(v-\frac t{2s}\mathbf 1\right)^{\top}
+                                          D^{\top}\mathbf 1 .
+\end{align*}
+By Cauchy--Schwarz the square of this expression is at most $\mathcal V$
+times the sum of the squared norms of the three coefficient arrays.
+After division by $(rt/s)^2$ that sum is at most
+\[
+ \frac{(s-r)(s-t)}{rt}+\frac1r+\frac1t
+  = 1+\frac1{rt}\le 1+\frac1s .
+\]
+Here $\|u_0\|_2^2=r(s-r)/s$ and
+$\|u-(r/(2s))\mathbf 1\|_2^2\le r$, with the analogous formulas for $v$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-hall}]
+In the general case take $T=1/(4s)$. In the prime case take $T=s/(s+1)$.
+For $0\le j<s$ set
+\[
+ w_j=\frac{2^j T}{s\,2^{s-1}},\qquad
+ \ell_j=\sum_{h<j}u_h,\qquad u_j=\ell_j+w_j .
+\]
+Since $\ell_{j+1}=2\ell_j+w_j$, we have
+$\ell_s=T$ and $u_{s-1}=(s+1)T/(2s)\le 1/2$.
+The open intervals $(\ell_j,u_j)$ and their negatives therefore give
+pairwise disjoint arcs modulo one. Write
+\[
+ A_j=(\ell_j,u_j)\cup(-u_j,-\ell_j),\quad B_j=A_{s-1-j},\quad
+ W_j=2w_j,\quad V_j=W_{s-1-j}.
+\]
+The areas of the rectangles $A_j\times B_j$ are all equal to
+\[
+ p=W_jV_j=\frac{8T^2}{s^2 2^s},\qquad
+ \sum_j(W_j+V_j)<\frac{8T}{s}.
+\]
+
+Work in $\mathbb R/\mathbb Z$ with normalized Haar measure.
+Choose independent uniform slopes $\alpha,\gamma$ and project a pair to
+$(\alpha x+\beta,\gamma y+\delta)$. In the general case $\beta,\delta$
+are independent uniform shifts, also independent of the slopes. We call
+the shifts admissible if
+\[
+ \|q\beta\|_{\mathbb R/\mathbb Z}>T,\qquad
+ \|q\delta\|_{\mathbb R/\mathbb Z}>T\qquad(1\le q\le s),
+\]
+where the norm denotes distance to the nearest integer. This has
+probability at least $(1-2sT)^2=1/4$ by the union bound and independence.
+In the prime case both shifts are zero and we impose no restriction.
+
+After retaining $n$ pairs in each row as specified below, let $H_{ij}$
+count the pairs in row $i$ whose image lies in $A_j\times B_j$.
+A perfect matching in the support gives one hit for each label and
+one for each row. To check the first column, suppose that a nontrivial
+signed sum with coefficients in $\{-1,0,1\}$ vanishes. Apply the projection
+to its terms and take the signed sum of the representatives in the arcs.
+Its absolute value lies strictly between $0$ and $T$. Indeed the largest
+label used contributes in absolute value more than the sum of all
+preceding upper endpoints, and $\sum_j u_j=T$. The signed sum must
+equal $q\beta$ modulo one, where $q$ is the sum of the coefficients.
+For $q=0$ or zero shift this is impossible since $T<1$, and otherwise
+it contradicts admissibility. The proof for the second column uses the
+reversed order. These signed relations include every possible collision
+between two distinct subset sums.
+
+Each individual hit has probability $p$. Set $\mu=np$, so that
+$\mathbb E H_{ij}=\mu$. We claim in both cases that
+\begin{equation}\label{eq:two-moment}
+ \mathbb E\mathcal V\le (3+o(1))s^2\mu .
+\end{equation}
+All expectations here are unconditional. The three terms in
+$\mathbb E\mathcal V$ are the sums of the variances of the cell counts,
+row totals and column totals, respectively. In each family the
+contribution from individual indicators is at most $s^2\mu$.
+For the row totals we use one indicator per candidate for hitting
+the union of the rectangles, of probability $sp$ by disjointness.
+We now bound the contributions from ordered pairs of different candidates.
+
+\smallskip
+\textit{Arbitrary lists.}
+Take $n=N$. For distinct integers $x,x'$, the two values
+$\alpha x+\beta,\alpha x'+\beta$ are independent and uniform. Indeed
+their difference is uniform and the first value is uniform conditional
+on $\alpha$. The other coordinate has the same property independently.
+Thus two different candidates in the same row make independent hits,
+also for the union of rectangles. In a column total, a pair of candidates
+from different rows with both coordinates different also has covariance
+zero. If the first coordinates agree, the second coordinates differ, so
+the joint probability for label $j$ is $W_jV_j^2=pV_j$. If the second
+coordinates agree, it is $pW_j$. For each ordered pair of distinct rows
+there are at most $n$ pairs of each type by injectivity. Thus the excess
+over the indicator terms is at most
+\[
+ s^2 n p\sum_j(W_j+V_j)=o(s^2\mu).
+\]
+
+\smallskip
+\textit{Prime lists.}
+Put $P=N/\sqrt{s}$ and discard pairs having either endpoint below $P$.
+By injectivity at most $2P$ pairs are lost per row. Retain exactly
+$n=N-\lceil 2P\rceil$ in each row, so that $n=(1-o(1))N$.
+For distinct primes $x,x'\ge P$ and two unions $A,A'$ of at most two
+arcs each, of lengths $a,a'$, we have
+\begin{equation}\label{eq:two-grid}
+ \mathbb P(\alpha x\in A,\ \alpha x'\in A')
+ \le aa'+\frac{2}{P}\min(a,a').
+\end{equation}
+Conditional on $\alpha x=z$, the value of $\alpha x'$ is uniform on
+a translate of the grid of mesh $1/x$ since $(x,x')=1$.
+At most $xa'+2$ grid points fall in $A'$. Integrate over $z\in A$
+and interchange the roles of the primes to obtain~\eqref{eq:two-grid}.
+
+First consider two candidates having both coordinates different and
+a common target label $j$. By independence of the slopes and
+\eqref{eq:two-grid}, the excess of the joint probability over $p^2$
+is at most
+\[
+ (W_j^2+2W_j/P)(V_j^2+2V_j/P)-p^2
+ =p\left(\frac{2(W_j+V_j)}P+\frac4{P^2}\right).
+\]
+In the sum of the cell variances and also in the sum of the column
+variances, these terms contribute at most
+\[
+ O\left(s^2 n^2 p\left(\frac1{sP}+\frac{s}{P^2}\right)\right)
+ =o(s^2\mu).
+\]
+In fact $n/P\le\sqrt s$ and $ns/P^2\le s^2/N=o(1)$.
+In the column variances the additional pairs sharing the first
+coordinate have joint probability at most
+$W_j(V_j^2+2V_j/P)=p(V_j+2/P)$. Interchanging coordinates gives
+$p(W_j+2/P)$ for pairs sharing the second coordinate. As in the general
+case the two types are disjoint, with at most $n$ of each per ordered
+pair of distinct rows. The extra contribution is at most
+\[
+ s^2np\left(\sum_j(W_j+V_j)+4s/P\right)=o(s^2\mu).
+\]
+
+Finally, in a row total we must consider two different candidates
+with \emph{arbitrary} target labels $j,h$. Both coordinates differ
+and~\eqref{eq:two-grid} bounds the excess over $p^2$ by
+\begin{align*}
+ &\frac2P\big(\min(W_j,W_h)V_jV_h+\min(V_j,V_h)W_jW_h\big)
+ +\frac4{P^2}\min(W_j,W_h)\min(V_j,V_h)\\
+ &\hspace{20mm}\le p\left(\frac{2(V_h+W_h)}P+\frac4{P^2}\right).
+\end{align*}
+Summing over $j,h$ gives the excess over $(sp)^2$ for the union.
+The resulting bound in all row variances together is
+\[
+ O\left(sn^2p\left(\frac1P+\frac{s^2}{P^2}\right)\right)
+ =o(s^2\mu).
+\]
+This proves~\eqref{eq:two-moment} uniformly in the input lists.
+
+By Lemma~\ref{lem:two-hall} and Markov's inequality the probability
+of matching failure is at most $(3+o(1))/\mu$. In the general case
+$\mu=N/(2s^4 2^s)\ge12+\varepsilon/2$, so this probability is strictly
+less than $1/4$ for large $s$. Some matching therefore occurs with
+admissible shifts. In the prime case
+$\mu=8n/((s+1)^2 2^s)\ge 3+8\varepsilon-o(1)$, so the failure
+probability is strictly less than one. This proves both assertions.
+\end{proof}
+
+\phead{6}{Shifting only the smallest labels}
+
+The real-variable estimates in this section use the theorem of
+Bondarenko and Seip on critical GCD sums \cite{BSgcd}. We keep the
+two-column list hypotheses of Theorem~\ref{thm:two-hall}.
+
+\begin{thm}\label{thm:two-gcd}
+Assume positive integral pairs, injective projections within each
+row and no ordered pair shared by two rows. There is an absolute
+$C$ such that these lists admit a selection with distinct subset sums in both columns if
+\[
+ N\ge C s^3\log\log s\,2^s
+\]
+and $s$ is sufficiently large.
+\end{thm}
+
+\begin{lem}\label{lem:two-gcd}
+For $s$ sufficiently large write $L=\log s$, $B=\sqrt{s\log L/L}$ and
+$G(a,b)=\gcd(a,b)/\sqrt{ab}$. If $U,U'$ are sets of at most
+$n\le 3^s$ positive integers each, then, for an absolute constant $K$,
+\[
+ \sum_{a\in U,\,b\in U'}G(a,b)\le n e^{KB},\qquad
+ \sum_{a\in U,\,b\in U'}G(a,b)^{2-2/L}\ll n L^2 .
+\]
+In addition, the sum of $G(a,b)^2$ over those pairs with
+some prime $p>s^{16}$ dividing the reduced numerator or denominator
+of $a/b$ is $O(n/s^3)$.
+\end{lem}
+
+\begin{proof}
+Enlarge to $U\cup U'$ and use the critical GCD sum bound of
+Bondarenko and Seip \cite[Theorem 1]{BSgcd} for the first estimate.
+Indeed the union has size at most $2n\le 2\cdot 3^s$, so their
+exponent $O(\sqrt{\log(2n)\log_3(2n)/\log_2(2n)})$ is $O(B)$
+for large $n$, with bounded $n$ immediate. Here only, $\log_r$
+denotes the $r$-fold iterated natural logarithm.
+For the second, let $\mathcal P$ be the finite set of primes dividing
+the elements of this union. Assign independent uniform complex units
+$z_p$ to its primes and extend completely multiplicatively.
+Set $\sigma=1-1/L$ and
+\[
+ F=\sum_{a\in U\cup U'}z_a,\qquad
+ Z=\prod_{p\in\mathcal P}(1-z_p p^{-\sigma})^{-1}.
+\]
+Expanding the geometric series at each prime gives
+\[
+ \mathbb E |FZ|^2=
+ \prod_{p\in\mathcal P}(1-p^{-2\sigma})^{-1}
+ \sum_{a,b\in U\cup U'}G(a,b)^{2\sigma}.
+\]
+For primes up to $s^4$ the product defining $Z$ has absolute value
+$O(L)$. Indeed Mertens' product estimate gives this bound with exponent
+$1$, and the change in its logarithmic upper bound is
+\[
+ O\left(1+\sum_{p\le s^4}\frac{p^{1/L}-1}p\right)
+ \ll 1+\frac1L\sum_{p\le s^4}\frac{\log p}p\ll1
+\]
+by Mertens' first theorem. The remaining product has bounded $2s$-norm.
+For each $p>s^4$ we have
+\[
+ \mathbb E |1-z_p p^{-\sigma}|^{-2s}
+ =\sum_{j\ge0}\binom{s+j-1}j^2p^{-2j\sigma}
+ \le(1-s^2p^{-2\sigma})^{-1},
+\]
+since $\binom{s+j-1}j\le s^j$, and
+$s^2\sum_{m>s^4}m^{-2\sigma}=o(1)$. Thus $\|Z\|_{2s}\ll L$.
+Also $\|F\|_2^2\le 2n$ and $\|F\|_\infty\le 2n$, so that
+$\|F\|_{2s/(s-1)}^2\le (2n)^{1+1/s}\ll n$.
+H\"older's inequality proves the second estimate.
+
+For the last assertion let $\sigma=1$ and normalize each factor
+$|1-z_p/p|^{-2}$ by multiplying by $1-p^{-2}$. The product has
+Fourier coefficients $G(a,b)^2$ at the characters $z_a\overline{z_b}$.
+Restricting the primes to $p\le s^{16}$ retains exactly those
+coefficients whose reduced ratio is supported there.
+The restricted product is $O(L^2)$ by Mertens' theorem. The product
+of the normalized factors with $p>s^{16}$ differs from $1$ in
+$s$-norm by $O(s^{-4})$. Indeed consider
+\[
+ H(w)=\prod_{\substack{p\in\mathcal P\\p>s^{16}}}(1-wz_p/p)^{-1}.
+\]
+On $|w|=s^4$ the same binomial estimate gives $\|H(w)\|_{2s}\le 2$
+since $s^{10}\sum_{m>s^{16}}m^{-2}=o(1)$. Cauchy's integral formula
+and the triangle inequality bound the $2s$-norm of the coefficient of
+$w^k$ by $2s^{-4k}$. Thus $\|H(1)-1\|_{2s}\ll s^{-4}$, giving the
+claimed estimate for $|H(1)|^2$ and its normalized version.
+Integrating the difference of the two products against $|F|^2$ and
+applying H\"older as above proves the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-gcd}]
+Retain exactly $n=\lceil C s^3\log L\,2^s\rceil\le 3^s$ pairs per
+row. Choose $d=\lceil (K+2)B/\log 2\rceil$ and $T=1/(4d)$.
+Use the arcs of Theorem~\ref{thm:two-hall} with this $T$. For a hit
+at label $j$ test
+\[
+ \alpha x+\mathbf 1_{j<d}\beta\in A_j,\qquad
+ \gamma y+\mathbf 1_{s-1-j<d}\delta\in B_j ,
+\]
+with all four variables independent uniform modulo one.
+Only $d$ selected entries per coordinate use a shift, so the same
+signed-sum argument requires admissibility for $1\le q\le d$ only.
+This event has probability at least $1/4$. Again the expected cell
+count is $\mu=np$. We show that
+\begin{equation}\label{eq:two-gcd-V}
+ \mathbb E\mathcal V\ll s^2\mu L .
+\end{equation}
+Since $\mu=n/(2d^2s^2 2^s)\gg C L$ with an absolute implied constant,
+the Hall argument then proves the result for $C$ large enough.
+
+\paragraph{Two tests in one coordinate.}
+Consider distinct endpoints $a,b$ and labels $j,h$ for the first
+coordinate. If at least one test uses the shift, the tests are
+independent. Indeed this follows from the affine calculation when
+both use the shift, and otherwise by conditioning on the slope.
+When both are unshifted, write $a/b=m/l$ in lowest terms and put
+\[
+ M(a,b)=\max(m,l),\qquad
+ E_{jh}(a,b)=\big(\mathbb P(\alpha a\in A_j,\alpha b\in A_h)-W_jW_h\big)_+ .
+\]
+The grid argument of \eqref{eq:two-grid} after cancelling the common
+factor gives
+\begin{align*}
+ E_{jh}(a,b)
+ &\le 2\min(W_j/m,W_h/l)\\
+ &=2\sqrt{W_j W_h}\,G(a,b)\,
+   2^{-|j-h-\log_2(a/b)|/2}.
+\end{align*}
+Set $E_{jh}=0$ if either test uses a shift. Use $E'_{jh}$ for the
+second coordinate, with $W$ replaced by $V$ and $j-h$ by $h-j$.
+In particular $E_{jj}(a,b)\le 2W_j/M(a,b)$.
+
+\paragraph{A gain for equal central labels.}
+For $j\ge d$ and $a\ne b$ put
+$Q_j(a,b)=E_{jj}(a,b)/(2W_j)$ and put $Q_j=0$ for $j<d$.
+We claim
+\[
+ Q_j(a,b)\ll 1/j,\qquad
+ \sum_{\substack{a\in U,\,b\in U'\\a\ne b}}Q_j(a,b)^2\ll n L/j
+ \qquad(d\le j\le s-1-d).
+\]
+Indeed put $R=\exp(4L^2)$. Pairs with $M>R$ satisfy $Q_j\le1/R$
+and contribute at most
+\[
+ R^{-1/L}\sum_{a\in U,\,b\in U'}G(a,b)^{2-2/L}
+ \ll n L^2/s^4 ,
+\]
+since $ml\ge M$ and $Q_j\le 1/M\le G(a,b)$.
+Pairs with a prime above $s^{16}$ in the reduced ratio cost
+$O(n/s^3)$ by the last part of Lemma~\ref{lem:two-gcd}.
+For the remaining pairs with $M\le R$ we have $2R u_j<1$ since $u_j\ll 2^{-d}$ and
+$d/L^2\to\infty$. If $Q_j>0$, representatives $z,z'$ in the signed
+intervals of label $j$ satisfy $lz-mz'\in\mathbb Z$. This integer
+must vanish. As $\ell_j=jw_j/2$, this forces
+\[
+ 1\le |m-l|\le 2M/j.
+\]
+Thus $Q_j\le 2/j$. For fixed $a$ and $M$ there are at most $4M/j$
+possible ordered choices of $m,l$, each determining $b$.
+Summing $4/(Mj)$ over the allowed $M$ proves the claim since
+\[
+ \sum_{\substack{M\ge1\\p\mid M\ \Rightarrow\ p\le s^{16}}}\frac1M
+ =\prod_{p\le s^{16}}(1-1/p)^{-1}\ll L.
+\]
+The pointwise bound follows from the same argument for all $M\le R$
+without any prime restriction.
+The corresponding statements for $Q'_j=E'_{jj}/(2V_j)$ use
+$k=s-1-j$ in place of $j$. For every $j\ge d$, including the
+noncentral labels, Lemma~\ref{lem:two-gcd} gives
+\[
+ \sum_{\substack{a\in U,\,b\in U'\\a\ne b}}Q_j(a,b)\le n e^{KB},
+\]
+with the same estimate for $Q'_j$ whenever $k\ge d$.
+
+\paragraph{Column and cell variances.}
+Fix an ordered pair of rows, possibly equal. Take different candidates
+$(x,y),(x',y')$ in these rows. If both endpoints differ, the excess of
+the joint probability at label $j$ over $p^2$ is bounded above by
+\[
+ p\big(2V_j Q_j(x,x')+2W_j Q'_j(y,y')
+            +4Q_j(x,x')Q'_j(y,y')\big).
+\]
+The first two terms summed over all such candidates and labels are
+$O(np)$ by the last estimate, since
+$\sum_{j\ge d}V_j+\sum_{k\ge d}W_j\ll 2^{-d}$.
+The product occurs only at central labels and by Cauchy--Schwarz
+its total contribution is at most
+\[
+ O\left(np L\sum_{j=d}^{s-1-d}
+                    \frac{1}{\sqrt{j(s-1-j)}}\right)=O(npL)
+\]
+by the squared bounds and injectivity in each row.
+
+At most $n$ pairs share $x$, and they have distinct second coordinates.
+Their joint probability is at most $p(V_j+2Q'_j(y,y'))$.
+For any $k\ge d$ we have
+$Q'_j\le 2/k+2u_k$. Indeed if $2Mu_k<1$, the argument with the
+representatives still gives $1\le 2M/k$ for a positive excess.
+Otherwise $1/M\le 2u_k$. For $k<d$ the excess vanishes. Since
+$\sum u_k=T$, the shared-$x$ contribution sums to $O(np L)$ over all
+labels for the fixed row pair. The same bound holds for shared $y$.
+Thus the off-diagonal contributions to the column variances total
+$O(s^2npL)$, and the cell estimate follows by considering equal rows
+only. The indicator terms in these two families cost at most $2s^2np$.
+
+\paragraph{Row variances.}
+For two different candidates in a fixed row both endpoints differ.
+For any $j,h$ the joint probability exceeds $p^2$ by at most
+\[
+ V_jV_h E_{jh}(x,x')+W_jW_h E'_{jh}(y,y')
+                  +E_{jh}(x,x')E'_{jh}(y,y').
+\]
+For the first term sum over $j,h\ge d$ using the grid bound and
+$\sum_{j\ge d}\sqrt{V_j}\ll 2^{-d/2}$, obtaining
+$O(p2^{-d} G(x,x'))$. The second term is symmetric. Both give
+$O(np)$ after summation over candidates by Lemma~\ref{lem:two-gcd}.
+For the product write
+$Q_{jh}(a,b)=E_{jh}(a,b)/(2\sqrt{W_jW_h})$. We show that
+\[
+ \sum_{j,h}\sum_{\substack{a,b\in U\\a\ne b}} Q_{jh}(a,b)^2\ll snL ,
+\]
+with the analogous result in the second coordinate. This suffices
+by Cauchy--Schwarz since
+$E_{jh}E'_{jh}=4pQ_{jh}Q'_{jh}$.
+
+For fixed $a,b$ and either index fixed, summing the geometric factor
+from the grid bound over the other index gives $O(G(a,b)^2)$ for the
+sum of squares. Hence the contribution with either label outside
+$[d,s-1-d]$ is $O(d n L^2)$ by Lemma~\ref{lem:two-gcd}. The same
+geometric bound summed over $j$ handles the exceptional pairs
+$M>R$ or with a prime above $s^{16}$ in the reduced ratio, at a cost
+$O(sn(L^2/s^4+1/s^3))$ as above.
+
+For the remaining labels take $j\ge h$ by symmetry. The representatives
+satisfy $lz=mz'$ exactly as before, now with $z$ in the arcs for $j$
+and $z'$ in the arcs for $h$. Therefore a positive excess requires
+\[
+ 2^{j-h}\frac{j}{h+2}\le\frac ml
+ \le 2^{j-h}\frac{j+2}{h}.
+\]
+In particular $j-h=O(L^2)$ since $M\le R$. For fixed $a,l$ the
+number of possible $m$ is $O(1+2^{j-h}l j/h^2)$ by the interval
+length. Each determines $b$ and contributes at most
+$G(a,b)^2=1/(ml)\ll 2^{h-j}/l^2$. For the interval length term
+use the sharper $1/(ml)\ll 2^{h-j}h/(jl^2)$.
+Summation over $l$ with all prime factors at most $s^{16}$ now gives
+$O(2^{h-j}+L/h)$ per $a$. The first term sums to $O(s)$ over the
+labels. The second sums to $O(L^4)$ since there are $O(L^2)$ choices
+of $j$ for each $h$. This proves the required squared bound.
+
+A single candidate hits at most two labels since the first-coordinate
+arcs are disjoint within each shift class. Its squared number of hits
+has expectation at most $2sp$. This deals with all diagonal terms.
+
+Summing over the $s$ rows completes~\eqref{eq:two-gcd-V}.
+\end{proof}
+
+
+
+\phead{7}{Scope and verification}
+
+The order of growth of the worst list size is $2^{s+o(s)}$ even
+when all entries are prime and the prescribed sums are distinct.
+Our bounds leave a polynomial gap. In particular, the
+construction of Section~2 does not show that a typical prime list
+is hard. None of the selection arguments guarantees a prescribed
+number of representations of an individual even integer.
+
+{\raggedright The Lean~4 module \texttt{TwinSelections} formalizes the finite proof.
+Its theorem \texttt{TwoDecoders.reversed\_lists} establishes
+Theorem~\ref{main}. The
+prescribed-sum specialization with bound~\eqref{minimum} is
+\texttt{TwoDecoders.paired}. Its greedy branch uses an explicit
+cover of all positive differences. The affine branch counts misses
+with \texttt{TwinHits.miss}, using the evaluation bijections of
+\cite{affine}. The elementary counting obstruction is
+\texttt{TwoDecoders.possibilities}. The analytic lower bound and
+Sections~5--6 are mathematical arguments outside the formalization.
+The companion script checks finite instances of the interval,
+projection, matching and intersection estimates.\par}
+
+\textit{Disclosure.} Research preprint, not peer reviewed.
+OpenAI Codex assisted with the arguments, writing, implementation
+and checks.
+
+\begin{thebibliography}{9}
+\bibitem{BSgcd} A. Bondarenko and K. Seip,
+\emph{GCD sums and complete sets of square-free numbers},
+\href{https://arxiv.org/abs/1402.0249}{arXiv:1402.0249}.
+\bibitem{dfx} Q. Dubroff, J. Fox and M. W. Xu,
+\emph{A note on the Erd\H{o}s distinct subset sums problem},
+\href{https://arxiv.org/abs/2006.12988}{arXiv:2006.12988}.
+\bibitem{affine} lfalive,
+\emph{Sidon subsets of arbitrary sets by random affine maps},
+\href{https://github.com/lfalive/math-papers/tree/main/paper/sidon-subsets}
+{preprint and Lean source}, 2026.
+\end{thebibliography}
+\end{document}

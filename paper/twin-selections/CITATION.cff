@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the preprint and include the proof commit for reproducibility."
+type: software
+title: "Simultaneous dissociated selections from two-column lists in Lean 4"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "distinct subset sums"
+  - "dissociated sets"
+  - "GCD sums"
+  - "matchings"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Choosing pairs with distinct subset sums in both coordinates"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/twin-selections/paper.pdf"
