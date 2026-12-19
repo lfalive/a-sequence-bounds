@@ -4,6 +4,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 | Paper | Read | Verify |
 | --- | --- | --- |
+| [Sidon selections of pairs with prescribed sums](paper/sidon-pairs/) | [PDF](paper/sidon-pairs/paper.pdf) · [中文](paper/sidon-pairs/README.zh.md) | [Lean](paper/sidon-pairs/lean/) · [Checks](paper/sidon-pairs/checks/) |
 | [Sliding Sidon sequences with independent block translations](paper/translated-rulers/) | [PDF](paper/translated-rulers/paper.pdf) · [中文](paper/translated-rulers/README.zh.md) | [Lean](paper/translated-rulers/lean/) · [Checks](paper/translated-rulers/checks/) |
 | [Binary cubes in sets sifted by odd primes](paper/xor-cubes/) | [PDF](paper/xor-cubes/paper.pdf) · [中文](paper/xor-cubes/README.zh.md) | [Lean](paper/xor-cubes/lean/) · [Checks](paper/xor-cubes/checks/) |
 | [Choosing pairs with distinct subset sums in both coordinates](paper/twin-selections/) | [PDF](paper/twin-selections/paper.pdf) · [中文](paper/twin-selections/README.zh.md) | [Lean](paper/twin-selections/lean/) · [Checks](paper/twin-selections/checks/) |
@@ -23,6 +24,7 @@ Preprints and verification material by **lfalive**. Each paper has its own direc
 
 ## Results and scope
 
+- **Pairs with prescribed sums.** For all sufficiently large $k$, lists of $Ck^3/\log k$ entries suffice to select pairs for $k$ distinct targets with all $2k$ endpoints Sidon together. Weak Sidon lists need only $C'k^{3/2}/\sqrt{\log k}$. Lean verifies the finite incidence estimates used to control conflicts. The asymptotic argument uses the Delcourt–Postle matching theorem.
 - **Translated windows.** For eight simultaneous slopes, each block admits $32H^2+8H$ independent translations modulo $256H^2$. A sharp recurrence for coordinated choices allows $96H+3$ missing odd classes per row under the stated rule. Lean verifies the smaller family of $8H^2$ translations and the sufficient conditions for an infinite coordinated choice. A separate list construction gives circular spacing $2H+2$ for pair sums and an asymptotically sharp cell count. The least modulus for stability under integer perturbations of oscillation $H$ is $(2+o(1))H^3$ without lists.
 - **Binary cubes.** In dense subsets of odd-prime indices, each dependent vertex saves a factor $O_d(1/\sqrt{\log H})$ in the completion probability. A second prime condition gives a further saving. Lean verifies the three-dimensional counting identity and the exceptional-set bound.
 - **Distinct subset sums in two columns.** Lists of $32s^5 2^s+1$ pairs per row suffice if each coordinate is injective within each row. The exponential base is sharp. For disjoint lists of prime pairs, $(3/8+\varepsilon)s^2 2^s$ suffice for large $s$. Lean checks the finite bound.
@@ -47,6 +49,8 @@ The papers share the pinned [Lean toolchain](lean-toolchain) and [Mathlib revisi
 ```sh
 lake exe cache get
 lake build
+lake env lean paper/sidon-pairs/checks/Check.lean
+python paper/sidon-pairs/checks/exact.py
 lake env lean paper/translated-rulers/checks/Check.lean
 python paper/translated-rulers/checks/exact.py
 python paper/translated-rulers/checks/profile.py
@@ -86,6 +90,7 @@ Each directory contains `README.md`, `README.zh.md`, `paper.pdf`, `paper.tex`, `
 
 ## 中文索引
 
+- [指定行和的 Sidon 配对选择](paper/sidon-pairs/README.zh.md) · 对充分大的 $k$，每行有 $Ck^3/\log k$ 个候选即可为 $k$ 个不同目标各选一对数，使全部 $2k$ 个端点共同构成 Sidon 集。弱 Sidon 表只需 $C'k^{3/2}/\sqrt{\log k}$ 个候选。Lean 已核验有限计数界，渐近论证使用 Delcourt–Postle 匹配定理。
 - [可逐块独立平移的滑动窗口 Sidon 序列](paper/translated-rulers/README.zh.md) · 八个斜率共用每块 $32H^2+8H$ 种独立平移。按低位规则协调时，每行可缺 $96H+3$ 个奇数余类，且门槛精确。另一个列表构造使二项和的圆周间距至少为 $2H+2$，所需格数的渐近首项最优。自由选点且允许每窗振幅 $H$ 的任意整数扰动时，最小模数为 $(2+o(1))H^3$。
 - [从每行选一对数，让两列分别具有互异子集和](paper/twin-selections/README.zh.md) · 反向安排区间使两列都能恢复子集，得到最优指数底数 2。素数对还可用匹配降低多项式因子。
 - [短带上的素数 Hankel 矩阵四阶迹](paper/prime-hankel/README.zh.md) · 将四个素数条件按标签平均，得到对全部实权重成立的四阶迹上界和几乎处处的最佳、最差量级。另给网格矩形的计数界。

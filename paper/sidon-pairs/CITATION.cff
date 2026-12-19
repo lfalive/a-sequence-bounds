@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the preprint and include the proof commit for reproducibility."
+type: software
+title: "Finite incidence bounds for Sidon selections of pairs in Lean 4"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "Sidon sets"
+  - "additive energy"
+  - "independent transversals"
+  - "hypergraph matchings"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Sidon selections of pairs with prescribed sums"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/sidon-pairs/paper.pdf"

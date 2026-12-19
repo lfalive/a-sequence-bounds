@@ -1,0 +1,587 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Sidon selections of pairs with prescribed sums},pdfauthor={lfalive},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace PRESCRIBED SUMS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
+\linespread{1.12}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}Sidon selections of pairs with prescribed sums\par}
+\medskip
+{\large lfalive}\hfill{\small 19 December 2026}
+\medskip
+
+\textbf{Abstract.}
+Given $k$ distinct integers $t_i$, we choose $x_i$ from a prescribed
+list and take both $x_i$ and $t_i-x_i$. For all sufficiently large $k$,
+lists of size $Ck^3/\log k$ suffice to make the $2k$ entries distinct
+and Sidon, including sums across columns. If each nonzero difference
+in a list has bounded multiplicity, $C'k^{3/2}/\sqrt{\log k}$ suffices.
+We control the number of completions of two fixed choices by forbidding
+a small collection of partial sums, then apply a matching theorem of
+Delcourt and Postle. The criterion uses additive energy and a second
+bound on differences. At the stated energy threshold the second bound
+is automatic for list sizes above $k^{2+\eta}$ for fixed $\eta>0$.
+A construction shows why it cannot simply be dropped at size $k^2/16$.
+
+\phead{1}{Selecting both endpoints}
+
+A finite sequence is \emph{Sidon} if sums of two entries determine
+the unordered pair of positions, with repetitions allowed. In
+particular, the entries are distinct. Row $i$ has a target $t_i\in\Z$
+and a finite list $A_i\subset\Z$. An entry $x_i\in A_i$ gives the pair
+\[
+                         (x_i,\ t_i-x_i).
+\]
+We seek a selection for which the entire sequence of endpoints is
+Sidon. For example, $(1,9)$ and $(3,7)$ would give the same total, so
+distinct targets are necessary. Even with distinct targets, $(1,10)$
+and $(3,12)$ fail since $1+12=3+10$. Each column in this example is
+Sidon on its own.
+
+Lists may overlap without restriction. Several selections are
+\emph{disjoint in each row} if the entries $x_i$ used in row $i$ are
+all distinct across the selections. If a list offers both orientations
+of a pair, these count as different entries. Sidonicity is required
+separately within each selection.
+
+\textbf{A gap for arbitrary lists.}
+For a lower bound on unrestricted list length take $A_i=\{1,\ldots,m\}$ and $t_i=m+i$.
+All $2k$ endpoints lie in $[1,m+k]$. The classical Sidon bound
+\cite{et} gives $m\ge4k^2-O(k^{3/2})$. Indeed for a Sidon set of size
+$s=2k$ in $[1,L]$ count sums with $1,\ldots,b$.
+Each ordered pair of distinct shifts causes at most one collision,
+so Cauchy--Schwarz gives $s^2b^2\le(L+b)(sb+b(b-1))$.
+Take $b=\lceil s^{3/2}\rceil$. If every listed entry must be the
+smaller endpoint, use the same lists with $t_i=2m+i$. The same
+argument in $[1,2m+k]$ gives $m\ge2k^2-O(k^{3/2})$.
+In both models we leave a gap between a quadratic lower bound and
+the sufficient $Ck^3/\log k$.
+
+\newpage\phead{2}{A criterion for almost full use of every list}
+
+For a finite set $A\subset\Z$ put
+\[
+ r_A(d)=|\{(x,y)\in A^2:x-y=d\}|,\qquad E(A)=\sum_d r_A(d)^2.
+\]
+The second quantity counts ordered solutions of $x+y=z+w$ in $A$.
+For a finite set $U\subset\Z$ define
+\[
+ X_A(U)=\sum_{\substack{s,t\in U\\s\ne t}}r_A(s-t).
+\]
+It counts off-diagonal collisions among translates of $A$ by $U$.
+Both quantities are invariant under replacing $A$ by $\pm A+h$.
+
+Let $\Gamma$ be a nonempty simple graph on finitely or countably many
+rows. We require the endpoints on each clique to be Sidon. Write
+$N[i]$ for the closed neighbourhood of $i$. Targets must be distinct
+on adjacent rows. The complete graph gives the original problem.
+
+\begin{thm}\label{main}
+Fix $0<\delta\le 1/4$ and $0<\eps<1$. There are $c>0$ and $k_0$
+depending only on $\delta,\eps$ such that the following holds for
+integers $k\ge k_0$. Suppose $|N[i]|\le k$ and $|A_i|=m$ for every
+row, with $1\le m\le k^3$. Adjacent rows must have distinct targets.
+Assume for every $i$ that
+\begin{equation}\label{two}
+ E(A_i)\le c\,\frac{m^4\log k}{k^3},\qquad
+ X_{A_i}(U)\le \frac{m^3}{k^{2+\delta}}
+       \quad(U\subset\Z,\ |U|\le k).
+\end{equation}
+There are at least $\lceil(1-\eps)m\rceil$ selections, disjoint in
+each row, each satisfying the Sidon condition on every clique.
+\end{thm}
+
+Here and below $\log$ is natural. All size guarantees are asymptotic.
+The constants and the starting point depend on the matching theorem
+in Section~6. The argument gives no small numerical threshold.
+
+\textbf{Overlapping intervals.}
+For rows indexed by the positive integers, join distinct rows at
+distance less than $H$. The cliques lie in intervals of $H$ consecutive
+rows, and every such interval is a clique. We may take $k=2H-1$.
+Thus a single selection works consistently on all intervals. Targets
+may recur at distance at least $H$, with no restriction on their size.
+
+\textbf{Why two bounds?}
+Energy controls the total number of four-row conflicts, but a fixed
+pair of choices could occur in many of them. The bound on $X$ lets
+us forbid such pairs at a low cost in each row. We use it again for
+mixed sums that coincide with a prescribed target.
+
+\newpage\phead{3}{Consequences and the role of list length}
+
+\begin{cor}\label{length}
+For each fixed $\eps\in(0,1)$ and sufficiently large $k$ the conclusion
+of Theorem~\ref{main} holds for equal list sizes $m$ in either regime
+below. Here $m$ has no upper bound. The constant $C_\eps$ is independent
+of $b\ge1$, which may grow with $k$.
+\[
+\begin{array}{ll}
+\toprule
+\text{Lists}&\text{Sufficient size}\\
+\midrule
+\text{Arbitrary}&m\ge C_\eps k^3/\log k\\
+r_{A_i}(d)\le b\ \text{for all }d\ne0
+  &m\ge C_\eps\sqrt{b k^3/\log k}\\
+\bottomrule
+\end{array}
+\]
+The second assertion includes weak Sidon lists, in which sums of two
+distinct elements determine the unordered pair. One can then take $b=2$.
+\end{cor}
+
+\begin{proof}
+Take $\delta=1/4$. If $m\le k^3$, use $E(A_i)\le m^3$ and
+$X_{A_i}(U)\le k^2m$ for arbitrary lists. In the second regime
+\[
+ E(A_i)\le m^2+bm(m-1),\qquad X_{A_i}(U)\le bk^2.
+\]
+Substitution in \eqref{two} works with sufficiently large constants.
+For the second regime, uniformly for $b\ge1$,
+\[
+ \frac{m^3/k^{2+1/4}}{b k^2}\ge C_\eps^3\frac{\sqrt b\, k^{1/4}}{(\log k)^{3/2}}\longrightarrow\infty.
+\]
+In a weak Sidon list any two pairs realising a fixed positive difference have to intersect. The
+edges of that length form disjoint paths, so at most two such edges
+can be pairwise intersecting. Negative differences have the same counts.
+
+Let $m_0$ be the ceiling of the smaller applicable threshold. Partition
+each list into corresponding pieces of equal sizes across rows, each size
+between $m_0$ and $2m_0-1$, by putting any remainder in the last
+piece. These sizes are at most $k^3$ for large $k$. Apply the result to
+each piece separately and pool the selections.
+\end{proof}
+
+For unequal lengths we can first truncate all lists to the shortest
+length, preserving the difference bound. In particular a single
+selection exists at the displayed thresholds with $\eps=1/2$.
+
+\textbf{Energy alone for longer lists.}
+Cauchy--Schwarz gives $X_A(U)\le\sqrt{E(U)E(A)}$. Since
+$E(U)\le k^3$, the first bound in \eqref{two} yields
+$X_A(U)\le m^2\sqrt{c\log k}$. For $k^{2+\eta}\le m\le k^3$ and
+fixed $\eta>0$ this implies the second bound for any fixed
+$0<\delta<\min(\eta,1/4)$. Section~8 gives a failure at a constant
+multiple of $k^2$, locating the transition in the exponent of $k$.
+
+\newpage\phead{4}{Which choices can collide?}
+
+First take a finite graph. The vertices of a conflict hypergraph
+$\HH$ are labelled choices $(i,x_i)$. Each edge specifies a forbidden
+set of choices on distinct rows forming a clique. We construct the
+edges using the following tests. Write $x,y,z,w$ for arbitrary
+endpoints of the chosen pairs in rows $i,j,h,l$, respectively. Each
+endpoint can be the listed entry or its complement.
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Rows fixed & Equalities to exclude\\
+\midrule
+One & $2x=t_a$ for $a\in N[i]$\\
+Two & $x=y$, \quad $3x=t_i+y$, \quad $3y=t_j+x$, \quad $2(x+y)=t_i+t_j$\\
+    & $x+y=t_a$ for $a\in N[i]\cap N[j]$\\
+Three & $2x=y+z$, \quad $2x+y=t_i+z$, with all row orders\\
+Four & $x+y=z+w$, with all three pairings\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The one-row tests remove at most $2k$ choices in each row, including
+any pair with equal endpoints. For the remaining tests insert the
+specified set of choices as a hyperedge. In a test involving a target
+$t_a$ we need no choice in row $a$. Its two endpoints always sum to
+$t_a$. The neighbourhood conditions put that row and the tested rows
+in a common clique.
+
+\textbf{Completeness.}
+After excluding equal endpoints, a nontrivial equality of sums
+cannot have a common endpoint on the two sides. A sum using both
+endpoints of a row gives its target. Two such targets cannot coincide
+within a clique. A collision with a double or a sum from different
+rows is covered by the first or second test size.
+
+Otherwise, with just two rows, two equal doubles would repeat an
+endpoint. A double against a sum using one entry from each row yields
+$2x=(t_i-x)+y$ or its reverse in the row labels. Two sums using the
+same two rows must use complementary endpoints in both rows. With
+three rows the repeated row gives either a double or a complementary
+pair on opposite sides. Four rows give the last test. This accounts
+for all failures.
+
+In a three-row relation the absolute coefficients of the listed
+entries are $2,1,1$. In a four-row relation they are all $1$. After
+fixing the rows, orientations and all but one entry, the remaining
+entry is determined. This observation alone will be too weak when
+two entries of a four-row relation are fixed.
+
+\newpage\phead{5}{Forbidding partial sums with many completions}
+
+For lists $A,B$ of size $m$, write $R_{A,B}(u)$ for the number of
+pairs $(a,b)\in A\times B$ with $a+b=u$.
+
+\begin{lem}\label{diag}
+If $L=\sum_{u\in U}R_{A,B}(u)$, then
+\[
+ L^2\le m\big(L+X_B(U)\big).
+\]
+Consequently $L\le P:=m+m^2/k^{1+\delta/2}$ whenever $|U|\le k$
+and $B$ satisfies the second bound in \eqref{two}.
+\end{lem}
+\begin{proof}
+Put $Z(a)=\sum_{u\in U}1_B(u-a)$. By Cauchy--Schwarz,
+$L^2\le m\sum_{a\in A} Z(a)^2$. The diagonal terms in the latter
+sum contribute exactly $L$. Only for the off-diagonal terms extend
+the sum over $a$ to all of $\Z$, giving $X_B(U)$. If $L>m$, then
+$(L-m)^2\le L(L-m)\le m X_B(U)$.
+\end{proof}
+
+Extending the diagonal as well would replace $L$ on the right by
+$m|U|$. This would introduce an error of order $m\sqrt{k}$ in the
+bound on $L$, which is too large at the shorter list sizes.
+
+For each edge $ij$ of $\Gamma$, form the labelled family $\BB_{ij}$
+of the four signed lists $\pm A_a,\ \pm(t_a-A_a)$ for every
+$a\in N[i]\cap N[j]$. Keep all labels even if lists coincide. Set
+\[
+ F_{ij}(u)=\sum_{A,B\in\BB_{ij}}R_{A,B}(u),\qquad
+ \theta=\frac{m^2}{k^{\delta/4}},\qquad
+ W_{ij}=\{u:F_{ij}(u)\ge\theta\}.
+\]
+We sum over ordered pairs of labels, allowing equality. Thus
+$F_{ij}$ is even. Since $E(A_i)\ge m^2$, \eqref{two} implies
+$m\ge k^{7/5}$ for large $k$. For $|U|\le k$, Lemma~\ref{diag} gives
+\[
+ \sum_{u\in U}F_{ij}(u)\le16k^2P,\qquad
+ \frac{16k^2P}{k\theta}
+ =16\left(\frac{k^{1+\delta/4}}m+k^{-\delta/4}\right)=o(1).
+\]
+Taking $U$ to consist of $k$ elements of $W_{ij}$ would contradict
+this bound. Hence $|W_{ij}|<k$.
+
+Forbid the choices in rows $i,j$ if \emph{any} signed sum
+$\pm x\pm y$ of their endpoints belongs to $W_{ij}$. This adds at
+most $16P$ forbidden pairs for the two rows by Lemma~\ref{diag}.
+Discard every larger edge containing a forbidden pair. An independent
+selection in this new hypergraph still passes all earlier tests.
+
+Write $\Delta_{a,j}$ for the largest number of $a$-edges containing
+a fixed $j$-set of vertices. We claim
+\begin{equation}\label{paircut}
+                           \Delta_{4,2}\le 16\theta.
+\end{equation}
+A forbidden pair has no remaining four-row extension. For any other
+pair in a four-row edge, move all terms to one side. The two fixed
+rows give one of at most $16$ signed sums $u$. The remaining two rows
+lie in $N[i]\cap N[j]$ and contribute $-u$. Each signed endpoint map
+is injective on its row, so their choices are counted by
+$F_{ij}(-u)=F_{ij}(u)<\theta$. This proves \eqref{paircut}.
+Solving for just the last variable would give only $O(k^2m)$,
+which need not be smaller than $m^2$.
+
+\newpage\phead{6}{A matching theorem for the conflict hypergraph}
+
+\textbf{Matching input.}
+The following form of the Delcourt--Postle theorem
+\cite[Definitions 1.6, 1.14--1.15 and Theorem 1.16]{dp} suffices.
+Let $\HH$ be a finite hypergraph partitioned into one or more parts,
+with edges of sizes $2,3,4$ meeting each part at most once. Put $\Delta_a=\Delta_{a,1}$.
+For fixed $0<\beta<1$ there is an $\alpha>0$ such that, for every
+sufficiently large integer $D$, it suffices that each part have size
+at least $(1+D^{-\alpha})D$ and
+\begin{equation}\label{dp}
+ \begin{split}
+ \Delta_a&\le\alpha D^{a-1}\log D\quad (2\le a\le4),\\
+ \Delta_{a,j}&\le D^{a-j-\beta}\quad(2\le j<a\le4),\qquad
+ \Delta_2\le D^{1-\beta}.
+ \end{split}
+\end{equation}
+Then there are $D$ pairwise disjoint independent transversals.
+
+An independent transversal contains one vertex from each part and
+contains no edge of $\HH$. To obtain the assertion, form a bipartite
+graph $G$ with parts $L$ and $R$. For each part of $\HH$, put a star
+centre in $L$ and attach a private leaf in $R$ for each vertex of
+that part. Identify $V(\HH)$ with $E(G)$ by mapping a vertex to its
+leaf edge, as in \cite[Lemma 3.2]{dg}.
+
+We may discard every conflict strictly containing another conflict.
+This preserves independent transversals and can only decrease the
+degrees and codegrees. Each remaining conflict is a matching of $G$
+because its members are in different parts. Thus $\HH$ is a configuration hypergraph for $G$.
+The graph $G$ has codegrees at most one, leaf degrees one and the
+required lower bound on the centre degrees. The two additional
+codegree conditions in \cite{dp} follow as well.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item The common two-degree counts common neighbours of two
+vertices in the graph of two-element conflicts. It is at most the
+degree of either vertex in that graph.
+\item For an edge $e$ of $G$ and a vertex $v$ outside $e$, count
+two-element conflicts containing $e$ and an edge incident with $v$.
+This is at most the number of two-element conflicts containing $e$.
+\end{itemize}
+Both quantities are therefore bounded by $\Delta_2$.
+The cited theorem with
+$r=2$, $g=4$ gives $D$ edge-disjoint matchings covering all centres
+and avoiding every conflict. Each matching now gives one independent
+transversal, and edge-disjointness gives disjoint transversals.
+
+\newpage\phead{7}{Degree estimates and proof of Theorem \ref{main}}
+
+Set $E=\max_i E(A_i)$. For each row sum the degrees in edges of size
+$a$ and divide by the original list size $m$, giving deleted vertices
+degree zero. The resulting averages satisfy
+\begin{equation}\label{avg}
+\begin{array}{ccl}
+\toprule
+a& \text{Bound on average degree}& \text{After substitution}\\
+\midrule
+2 & O(kP/m) & O(m k^{-\delta/2})\\
+3 & O(k^2\sqrt{E/m}) & O(m^2\sqrt{k\log k/m})\\
+4 & O(k^3 E/m) & O(c m^3\log k)\\
+\bottomrule
+\end{array}
+\end{equation}
+For the first line, the set of targets for each pair of rows has
+size at most $k$. Use Lemma~\ref{diag} for these targets and for
+$W_{ij}$. Each remaining two-row equation has at most $m$ solutions
+per orientation. There are at most $k$ choices of the other row.
+
+For signed lists $A,B$, expanding the square gives
+\[
+             \sum_u R_{A,B}(u)^2
+             =\sum_d r_A(d)r_B(d)\le E.
+\]
+In a three-row equation the variable with coefficient of magnitude
+two gives $m$ distinct values for a sum of the other two signed
+entries. Their total number of representations is at most
+$\sqrt{mE}$. In a four-row equation compare two sum counts by
+Cauchy--Schwarz to obtain at most $E$ solutions. There are only
+constantly many equations per set of rows and at most $k^{a-1}$
+ways to complete a given row to an $a$-clique. This proves \eqref{avg}.
+
+For each $a$ discard choices whose degree exceeds $12/\eps$ times
+the corresponding upper bound. In each row the three tests discard
+at most $\eps m/4$ choices altogether. The one-row exclusions cost at
+most $2k=o(m)$. At least $(1-\eps/2)m$ choices remain. The maximum
+degrees now obey \eqref{avg} with constants depending on $\eps$.
+Also
+\[
+ \Delta_{3,2}=O(k),\qquad \Delta_{4,3}=O(k),\qquad
+ \Delta_{4,2}\le16\theta.
+\]
+The first two estimates follow by choosing the last row and solving
+for its entry. The last is \eqref{paircut}.
+
+Take $\beta=\delta/24$, $D=\lceil(1-\eps)m\rceil$ and choose $\alpha$
+as in Section~6. We have $(1-\eps/2)m\ge(1+D^{-\alpha})D$ for large
+$k$. Since $k^{7/5}\le m\le k^3$,
+\[
+ k=o(D^{1-\beta}),\quad
+ m k^{-\delta/2}\le m^{1-\delta/6}=o(D^{1-\beta}),\quad
+ \theta\le m^{2-\delta/12}=o(D^{2-\beta}).
+\]
+These estimates verify the codegree and two-edge bounds in
+\eqref{dp}. The degree in triples is $o(D^2)$. The degree in quadruples
+is at most $C_\eps c m^3\log k$ with $C_\eps$ independent of $c$.
+Choose $c\le1$ sufficiently small that this is at most
+$\alpha D^3\log D$. All estimates then hold for sufficiently large
+$k$, uniformly in the number of rows. The matching input proves the
+finite assertion.
+
+For countably many rows order the $D$ selections on each finite
+initial segment of an enumeration. Take a diagonal subsequence
+stabilising on each row, possible since lists are finite. All cliques
+are finite, so the limit has both required properties.\hfill$\square$
+
+\newpage\phead{8}{When the energy bound does not suffice}
+
+\begin{prop}\label{bad}
+Let $k=4n$, $n\ge2$, and $1\le m\le k^2/16$. There is a common list
+$A$ of size $m$ with
+\begin{equation}\label{smallenergy}
+ E(A)\le 6m^2+128\,m^4/k^3
+\end{equation}
+and $k$ distinct positive even targets for which no selection makes
+all $2k$ endpoints Sidon. Every available pair consists of positive
+odd integers, with the listed entry smaller than its complement.
+\end{prop}
+
+\begin{proof}
+Take $B=\{3^a:0\le a<n\}$, $Y=\{0,\ldots,n-1\}$ and $R=2n$.
+Define a set of $M=n^2$ entries by
+\[
+               A_0=\{1+2(Rb+y):b\in B,\ y\in Y\}.
+\]
+Choose an even integer $N>2\max A_0$. Let $t_j=N+2j$ for
+$1\le j\le4n$. All first entries lie below $N/2$ and all
+complements above it.
+
+Among the $2n$ rows $n<j\le3n$, some two distinct rows $i,j$
+must choose the same $b$. Their mixed sum
+\[
+              x_i+(t_j-x_j)=t_{j+y_i-y_j}
+\]
+is a target since $1\le j+y_i-y_j\le4n$. A sum from distinct rows
+has equalled the sum of the two entries of a single row. This
+obstruction persists in every subset of $A_0$.
+
+In base three $B$ is Sidon, so $E(B)=2n^2-n$. As $2(n-1)<R$, sums
+of low digits have no carry and
+\[
+ E(A_0)=E(B)E(Y)\le2n^5=128 M^4/k^3.
+\]
+Choose a uniform $m$-subset $A$ of $A_0$. A quadruple of distinct
+entries survives with probability at most $(m/M)^4$, by sampling
+without replacement. In any $m$-set, solutions $a+b=c+d$ with a
+repeated coordinate number at most $6m^2$. For each of six equalities
+of positions, the repeated value and one other value determine
+the remaining entry. Taking expectations proves that some $A$
+satisfies \eqref{smallenergy}.
+\end{proof}
+
+For every fixed $c>0$ and sufficiently large multiples $k$ of four,
+the first inequality in \eqref{two} holds in these examples for every
+integer
+\[
+         \sqrt{12/c}\,k^{3/2}/\sqrt{\log k}\le m\le k^2/16.
+\]
+Indeed the first term in \eqref{smallenergy} uses at most half of
+the allowance, as does the second once $c\log k\ge256$.
+In particular, at $m\asymp k^{3/2}$ even $E(A)=O(m^2)$ is
+insufficient. This does not contradict Corollary~\ref{length}, whose
+second part bounds each nonzero difference separately.
+
+For a direct check of the missing hypothesis at $m=M$, let $U$
+consist of the $n$ integers $2y$ with $y\in Y$. Differences within
+$U$ are too short to cross two distinct blocks in $A_0$. Hence
+\[
+  X_{A_0}(U)=n\big(E(Y)-n^2\big),\qquad E(Y)=(2n^3+n)/3.
+\]
+This has order $n^4$, whereas $M^3/k^{2+\delta}$ has order
+$n^{4-\delta}$.
+
+\newpage\phead{9}{Relation to previous results}
+
+Ruzsa \cite[Theorem 2.2]{ruzsa} constructed a Sidon set in $[1,N]$
+whose sumset contains an interval of length $\gg\sqrt N$. Nathanson
+\cite{nath} constructed sets of integers representing every integer
+uniquely as a sum of two elements. These problems leave the summands
+free. Here each target comes with a prescribed list, and all selected
+representations must be disjoint in their endpoints within a clique.
+
+Jing and Mudgal \cite[Section 6]{jm} use energy estimates to extract
+large Sidon subsets from a single set. Ma and Tang \cite{mt} show
+that among weak Sidon sets of size $n$ the minimum possible size of
+a largest Sidon subset is $\lceil(n+1)/2\rceil$. In our setting each choice
+also fixes a reflected entry in the same row. Proposition~\ref{bad}
+shows how a mixed sum can defeat every selection even when individual
+lists have energy of order $m^2$.
+
+For two columns considered separately, the related preprint
+\cite{win} gives a list bound $H^2\exp(O(\sqrt{\log H}))$ on sliding
+intervals of length $H$ for targets $2i$. The construction there
+controls each column individually. In the present problem, equality
+between sums from different columns, or between a mixed sum and a
+target, is itself a conflict.
+
+Dai and Gan \cite[Lemma 3.2]{dg} use the star construction of
+Section~6 for uniform hypergraphs. Their main theorem produces many
+independent transversals under a bound on the average degree in
+each part and weaker codegree assumptions. We use the original
+nonuniform theorem of Delcourt and Postle \cite{dp} to accommodate
+pairs, triples and quadruples together. The logarithmic allowance in
+\eqref{dp} comes from their theorem. The step specific to the lists
+is to bound a two-choice codegree by forbidding partial sums, while
+keeping the resulting two-choice conflicts sparse. Lemma~\ref{diag}
+serves both purposes.
+
+\phead{10}{Verification}
+
+The Lean 4 module \texttt{SidonCrowds} proves the finite incidence
+bound in Lemma~\ref{diag}. It bounds the number of frequent sums and
+the cost of forbidding them. It also proves a degree trimming estimate
+and both inequalities for bounded differences in Corollary~\ref{length}.
+For Proposition~\ref{bad}, \texttt{blocked} checks the pigeonhole step
+assuming that mixed sums within each class are targets.
+
+The graph reduction, all asymptotic arguments, the matching theorem
+and the construction and sampling estimates of Proposition~\ref{bad}
+are outside the formalization. The accompanying Python checks test
+finite instances of the collision classification, the incidence
+inequalities, the local exclusion rule and the obstruction.
+
+\textbf{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, writing, formalization
+and checks. This research preprint has not undergone peer review.
+
+\newpage\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{7pt}
+
+\bibitem{dg} H. Dai and L. Gan,
+\href{https://arxiv.org/abs/2610.28468}
+{\emph{Independent transversals in hypergraphs with low codegrees}},
+arXiv:2610.28468 (2026).
+
+\bibitem{dp} M. Delcourt and L. Postle,
+\href{https://doi.org/10.1112/jlms.70660}
+{\emph{Finding an almost perfect matching in a hypergraph avoiding
+forbidden submatchings}},
+J. London Math. Soc. (2) \textbf{114} (2026), no.~2, e70660.
+See also \href{https://arxiv.org/pdf/2204.08981v4\#page=7}
+{arXiv:2204.08981v4, pp.~6--7}.
+
+\bibitem{et} P. Erd\H{o}s and P. Tur\'an,
+\href{https://doi.org/10.1112/jlms/s1-16.4.212}
+{\emph{On a problem of Sidon in additive number theory, and on some
+related problems}}, J. London Math. Soc. \textbf{16} (1941), 212--215.
+
+\bibitem{jm} Y. Jing and A. Mudgal,
+\href{https://doi.org/10.1007/s00208-024-02932-7}
+{\emph{Finding large additive and multiplicative Sidon sets in sets
+of integers}}, Math. Ann. \textbf{391} (2025), 685--715.
+
+\bibitem{win} lfalive,
+\href{https://github.com/lfalive/math-papers/blob/main/paper/window-rulers/paper.pdf}
+{\emph{Simultaneous Sidon selections on overlapping intervals}},
+research preprint, 19 December 2026.
+
+\bibitem{mt} J. Ma and Q. Tang,
+\href{https://arxiv.org/abs/2602.23282}
+{\emph{Largest Sidon subsets in weak Sidon sets}},
+arXiv:2602.23282 (2026).
+
+\bibitem{nath} M. B. Nathanson,
+\href{https://doi.org/10.4064/aa108-1-1}
+{\emph{Unique representation bases for the integers}},
+Acta Arith. \textbf{108} (2003), 1--8.
+
+\bibitem{ruzsa} I. Z. Ruzsa,
+\href{https://doi.org/10.4064/aa-77-4-353-359}
+{\emph{Sumsets of Sidon sets}},
+Acta Arith. \textbf{77} (1996), 353--359.
+
+\end{thebibliography}
+\end{document}
